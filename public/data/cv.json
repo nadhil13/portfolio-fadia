@@ -1,0 +1,19 @@
+{
+  "title": "MY CV",
+  "note": "the full version ✦",
+  "text": "Everything on this page, in two pages: work experience, education, organizations and skills.",
+  "meta": "PDF · 2 pages · in Indonesian",
+  "open_label": "Open CV ↗",
+  "download_label": "Download PDF ↓",
+  "pdf": "/media/cv/CV-Fadia-Salsabil-Arsy.pdf",
+  "pages": [
+    {
+      "image": "/media/cv/cv-page-1.jpg",
+      "alt": "CV of Fadia Salsabil Arsy, page 1"
+    },
+    {
+      "image": "/media/cv/cv-page-2.jpg",
+      "alt": "CV of Fadia Salsabil Arsy, page 2"
+    }
+  ]
+}

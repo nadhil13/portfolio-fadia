@@ -1554,6 +1554,7 @@
         flex-direction: column;
         gap: 14px;
         min-width: 0;
+        container-type: inline-size;
       }
 
       .folder-meta {
@@ -1579,7 +1580,8 @@
 
       .folder-title {
         margin: 0;
-        font-size: clamp(34px, 4.6vw, 68px);
+        /* cqi keeps the longest word ("INTERNSHIPS") inside the text column */
+        font-size: min(clamp(34px, 4.6vw, 68px), 10.6cqi);
         line-height: 0.92;
         color: var(--fg);
       }
@@ -1684,6 +1686,104 @@
         height: 100%;
         object-fit: cover;
         display: block;
+      }
+
+      @media (min-width: 761px) and (max-width: 920px) {
+        .roles { display: none; }
+      }
+
+      /* CV (#cv) */
+      .cv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 48px;
+        align-items: center;
+        margin-top: 34px;
+      }
+
+      .cv-text {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.5;
+        max-width: 42ch;
+      }
+
+      .cv-meta {
+        margin: 14px 0 24px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .cv-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .cv-pages {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        padding: 26px 0 30px;
+      }
+
+      .cv-page {
+        position: relative;
+        width: min(46%, 300px);
+        padding: 0;
+        border: 0;
+        background: #ffffff;
+        box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.12);
+        cursor: zoom-in;
+        transform: rotate(-3deg);
+        transition: transform 0.35s var(--ease);
+      }
+
+      .cv-page + .cv-page {
+        margin-left: -6%;
+        margin-top: 26px;
+        transform: rotate(3.5deg);
+      }
+
+      .cv-page:hover,
+      .cv-page:focus-visible {
+        transform: rotate(0deg) translateY(-8px);
+        z-index: 2;
+      }
+
+      .cv-page img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1240 / 1754;
+      }
+
+      .cv-page::before {
+        content: '';
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        width: 92px;
+        height: 25px;
+        margin-left: -46px;
+        background: rgba(222, 211, 178, 0.88);
+        transform: rotate(-2deg);
+      }
+
+      @media (max-width: 760px) {
+        .cv-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .cv-page { width: 52%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cv-page { transition: none; }
       }
 
       /* Shared Lightbox (<dialog>) */
@@ -1814,6 +1914,30 @@
 
       .lightbox-nav[hidden] {
         display: none;
+      }
+
+      @media (max-width: 1024px) {
+        dialog.lightbox[open] {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-content: center;
+          justify-items: center;
+          gap: 14px;
+        }
+        .lightbox-stage,
+        .lightbox-caption {
+          grid-column: 1 / -1;
+        }
+        .lightbox-stage { order: 1; }
+        .lightbox-nav {
+          order: 2;
+          position: static;
+          transform: none;
+        }
+        .lightbox-prev { justify-self: end; }
+        .lightbox-next { justify-self: start; }
+        .lightbox-caption { order: 3; }
+        .lightbox-img { max-height: 68vh; }
       }
 
       /* Let's Connect (#contact) & Mascot */
@@ -2961,7 +3085,6 @@
       #certificates {
         padding-top: 84px;
         padding-bottom: 96px;
-        overflow-x: clip;
       }
 
       .cert-ribbon {
@@ -3727,8 +3850,6 @@
           height: 40px;
           font-size: 18px;
         }
-        .lightbox-prev { left: 10px; }
-        .lightbox-next { right: 10px; }
         .journey-stage {
           height: 350px;
         }
@@ -3947,7 +4068,8 @@
         }
 
         .route-sheet {
-          aspect-ratio: 335 / 860;
+          aspect-ratio: auto;
+          height: clamp(860px, 130vw, 1000px);
         }
 
         .route-card {
@@ -4182,6 +4304,7 @@
       <section id="partners" class="band partners-band" data-torn="both" data-section="partners"></section>
       <section id="route" class="sec" data-section="route"></section>
       <section id="work" class="sec" data-section="work"></section>
+      <section id="cv" class="sec" data-section="cv" hidden></section>
       <section id="help" class="sec" data-section="help"></section>
       <section id="testimonial" class="sec" data-section="testimonial" hidden></section>
       <section id="skills" class="sec" data-section="skills"></section>
@@ -4209,6 +4332,7 @@
           'partners',
           'route',
           'work',
+          'cv',
           'help',
           'testimonial',
           'skills',
@@ -4882,8 +5006,23 @@
             const vw = window.innerWidth;
             const vh = window.innerHeight;
             const m = vw <= 760;
-            const R = vw * (m ? 0.34 : 0.25);
-            const baseH = vh * (m ? 0.52 : 0.84);
+            const baseH = vh * (m ? 0.52 : vw < 1150 ? 0.72 : 0.84);
+            let shiftX = 0;
+            let R = vw * (m ? 0.34 : 0.25);
+            if (!m) {
+              // Keep the left side figure clear of the info card
+              let half = 0;
+              chars.forEach((img) => {
+                const size = Number(slides[Number(img.dataset.index)]?.size) || 0.62;
+                const ratio = (img.naturalWidth || 900) / (img.naturalHeight || 1300);
+                half = Math.max(half, Math.min(baseH * size * ratio, vw * 0.94) / 2);
+              });
+              const halfSide = half * 0.342;
+              const cardRight = vw * 0.04 + Math.min(330, vw * 0.31) + 14;
+              R = Math.max(Math.min(R, vw / 2 - cardRight - 20 - halfSide), half + halfSide * 0.2);
+              // Narrow desktops: nudge the figures right instead of hiding one
+              shiftX = Math.max(0, Math.min(64, cardRight + 8 - (vw / 2 - R - halfSide)));
+            }
 
             // Compute target lean for the front figure on desktop
             let targetLeanX = 0;
@@ -4914,7 +5053,7 @@
               const height = Math.min(baseH * size, (vw * 0.94 * natH) / natW);
 
               const th = ((i - currentPos) / N) * Math.PI * 2;
-              const x = Math.sin(th) * R;
+              const x = Math.sin(th) * R + shiftX;
               const depth = (Math.cos(th) + 1) / 2;
               const scale = 0.2 + Math.pow(depth, 2.5) * 0.8;
               const lift = m ? 0.08 : 0.58 - 0.36 * size;
@@ -5779,7 +5918,7 @@
             const count = stops.length;
             if (mobile) {
               return stops.map((_, i) => ({
-                fx: i % 2 === 0 ? 0.11 : 0.17,
+                fx: (i % 2 === 0 ? 37 : 57) / (sheet.clientWidth || 335),
                 fy: 0.055 + i * 0.122,
               }));
             }
@@ -5864,8 +6003,9 @@
           let currentMode = null;
           const renderRouteGeometry = () => {
             const mobile = window.innerWidth <= 760;
-            const W = mobile ? 335 : 1200;
-            const H = mobile ? 860 : 500;
+            // On small screens draw in real pixels so the line always meets the stops
+            const W = mobile ? Math.round(sheet.clientWidth) || 335 : 1200;
+            const H = mobile ? Math.round(sheet.clientHeight) || 860 : 500;
             const fracs = computeStops(mobile);
             const pts = fracs.map((f) => ({ x: f.fx * W, y: f.fy * H }));
             const sheetW = sheet.clientWidth || W;
@@ -5879,8 +6019,9 @@
               }
             });
 
-            if (currentMode === mobile) return;
-            currentMode = mobile;
+            const mode = `${W}x${H}`;
+            if (currentMode === mode) return;
+            currentMode = mode;
 
             svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
             const d = buildPathD(pts, mobile);
@@ -6103,6 +6244,53 @@
         };
 
         // How I Can Help (#help) — Green cutting mat & interactive card fan
+        const buildCv = (cv) => {
+          const section = document.getElementById('cv');
+          if (!section) return;
+          const pdf = safeUrl(cv?.pdf);
+          if (!pdf) {
+            section.innerHTML = '';
+            section.hidden = true;
+            return;
+          }
+          const title = String(cv.title || '').trim();
+          const pages = (Array.isArray(cv.pages) ? cv.pages : [])
+            .map((pg) => ({ src: safeUrl(pg?.image), title: String(pg?.alt || '').trim(), meta: '' }))
+            .filter((pg) => pg.src);
+          const fileName = pdf.split('/').pop();
+
+          section.innerHTML = `
+            <div class="sec-head reveal">
+              ${title ? `<h2 class="h">${esc(title)}</h2>` : ''}
+              ${cv.note ? `<p class="sec-note">${esc(cv.note)}</p>` : ''}
+            </div>
+            <div class="cv-grid reveal">
+              <div>
+                ${cv.text ? `<p class="cv-text">${esc(cv.text)}</p>` : ''}
+                ${cv.meta ? `<p class="cv-meta">${esc(cv.meta)}</p>` : ''}
+                <div class="cv-actions">
+                  ${cv.open_label ? `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">${esc(cv.open_label)}</a>` : ''}
+                  ${cv.download_label ? `<a class="btn ghost" href="${esc(pdf)}" download="${esc(fileName)}">${esc(cv.download_label)}</a>` : ''}
+                </div>
+              </div>
+              <div class="cv-pages">
+                ${pages
+                  .map(
+                    (pg, i) => `
+                      <button type="button" class="cv-page" data-cv-page="${i}" aria-label="Zoom in: ${esc(pg.title)}">
+                        <img src="${esc(pg.src)}" alt="${esc(pg.title)}" width="1240" height="1754" loading="lazy" />
+                      </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `;
+          section.hidden = false;
+          section.querySelectorAll('[data-cv-page]').forEach((btn) => {
+            btn.addEventListener('click', () => openLightbox(pages, Number(btn.dataset.cvPage) || 0));
+          });
+        };
+
         const buildHelp = (site, help, contact) => {
           const section = document.getElementById('help');
           if (!section || !Array.isArray(help) || !help.length) {
@@ -7154,6 +7342,9 @@
             shelfWrap.hidden = true;
             readerWrap.hidden = false;
             readerOpen = true;
+            readerWrap.tabIndex = -1;
+            readerWrap.style.outline = 'none';
+            readerWrap.focus({ preventScroll: true });
 
             const clampedSpread = Math.max(0, Math.min(maxSpread, requestedSpread));
             mobilePage = Math.max(0, Math.min(mobileTotal - 1, clampedSpread));
@@ -7688,6 +7879,7 @@
           buildPartners(data.site, data.partners);
           buildRoute(data.route);
           buildWork(data.site, data.work);
+          buildCv(data.cv);
           buildHelp(data.site, data.help, data.contact);
           buildTestimonial(data.testimonial);
           buildSkills(data.site, data.skills);
