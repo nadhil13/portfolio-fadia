@@ -2129,6 +2129,14 @@
         box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.24), 0 4px 10px rgba(0, 0, 0, 0.08);
       }
 
+      .sticky-note.reveal {
+        transform: translateY(26px) rotate(-1.5deg);
+      }
+
+      .sticky-note.reveal.is-visible {
+        transform: translateY(0) rotate(-1.5deg);
+      }
+
       .sticky-tape {
         position: absolute;
         top: -14px;
@@ -2175,6 +2183,450 @@
         transform: rotate(-8deg);
         white-space: nowrap;
         pointer-events: none;
+      }
+
+      /* Skills (#skills) — Paper Sheets & Walking Tool Characters */
+      #skills {
+        padding-top: 84px;
+        padding-bottom: 96px;
+      }
+
+      .skills-grid {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        align-items: start;
+      }
+
+      .sheet {
+        position: relative;
+        background: #FFFFFF;
+        color: var(--ink);
+        padding: 30px;
+        box-shadow: 0 20px 38px -20px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.06);
+        transform: rotate(var(--rot, 0deg));
+      }
+
+      .sheet.reveal {
+        transform: translateY(26px) rotate(var(--rot, 0deg));
+      }
+
+      .sheet.reveal.is-visible {
+        transform: translateY(0) rotate(var(--rot, 0deg));
+      }
+
+      .sheet.is-wide {
+        grid-column: 1 / -1;
+      }
+
+      .sheet-tape {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        width: 100px;
+        height: 24px;
+        transform: translateX(-50%) rotate(-1deg);
+        background: rgba(226, 214, 186, 0.72);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        pointer-events: none;
+      }
+
+      .sheet-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid var(--ink);
+        margin-bottom: 22px;
+      }
+
+      .sheet-title {
+        margin: 0;
+        font-size: clamp(20px, 2.2vw, 28px);
+        line-height: 1.05;
+        color: var(--ink);
+      }
+
+      .sheet-num {
+        font-family: 'Caveat', cursive;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 0.9;
+        color: var(--accent);
+        flex: 0 0 auto;
+      }
+
+      .sheet-wide-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 36px;
+        align-items: start;
+      }
+
+      .sheet-part + .sheet-part {
+        margin-top: 24px;
+      }
+
+      .sheet-wide-cols .sheet-part + .sheet-part {
+        margin-top: 0;
+      }
+
+      .sheet-sub {
+        margin: 0 0 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      /* Walking Tool Characters */
+      .crew-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px 14px;
+        align-items: flex-start;
+        padding: 8px 0 6px;
+      }
+
+      .walker {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 68px;
+        gap: 4px;
+        cursor: default;
+      }
+
+      .walker:nth-child(even) {
+        margin-top: 30px;
+      }
+
+      .walker-rig {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.22s var(--ease);
+      }
+
+      .walker:hover .walker-rig {
+        transform: translateY(-7px) rotate(-6deg);
+      }
+
+      .walker-body {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        animation: walker-bob 0.5s steps(1) infinite;
+        animation-delay: var(--delay, 0s);
+      }
+
+      .walker-body::before {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border-radius: 13px;
+        background: var(--tc, var(--accent));
+        filter: url(#fuzz);
+        z-index: 0;
+      }
+
+      .walker-tile {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        border-radius: 11px;
+        background: var(--tc, var(--accent));
+        color: #FFFFFF;
+        display: grid;
+        place-items: center;
+        font-family: 'Archivo', system-ui, sans-serif;
+        font-variation-settings: 'wdth' 115;
+        font-weight: 900;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .walker-tile img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .walker-legs {
+        width: 30px;
+        height: 18px;
+        display: block;
+        margin-top: -1px;
+        overflow: visible;
+      }
+
+      .walker-legs .pose-a {
+        animation: walker-pose-a 0.5s steps(1) infinite;
+        animation-delay: var(--delay, 0s);
+      }
+
+      .walker-legs .pose-b {
+        opacity: 0;
+        animation: walker-pose-b 0.5s steps(1) infinite;
+        animation-delay: var(--delay, 0s);
+      }
+
+      #skills.is-paused .walker-body,
+      #skills.is-paused .walker-legs .pose-a,
+      #skills.is-paused .walker-legs .pose-b {
+        animation-play-state: paused;
+      }
+
+      @keyframes walker-bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-2px); }
+      }
+
+      @keyframes walker-pose-a {
+        0%, 49.9% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+
+      @keyframes walker-pose-b {
+        0%, 49.9% { opacity: 0; }
+        50%, 100% { opacity: 1; }
+      }
+
+      .walker-name {
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        color: var(--ink);
+        word-break: break-word;
+      }
+
+      /* Badges */
+      .badges-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .skill-badge {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 12px 16px;
+        background: #FFFFFF;
+        border: 2px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--accent);
+        min-width: 110px;
+      }
+
+      .skill-badge-big {
+        font-family: 'Archivo', system-ui, sans-serif;
+        font-variation-settings: 'wdth' 125;
+        font-weight: 900;
+        font-size: 24px;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .skill-badge-lbl {
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--ink-soft);
+      }
+
+      /* Hard skills list */
+      .hard-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .hard-list li {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        font-size: 13.5px;
+        line-height: 1.42;
+      }
+
+      .hard-num {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+
+      .hard-body strong {
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      .hard-body span {
+        color: var(--ink-soft);
+      }
+
+      /* Soft skills chips + tooltips */
+      .soft-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      .sheet.is-wide .soft-part {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1.5px dashed rgba(17, 17, 17, 0.16);
+      }
+
+      .soft-chip {
+        position: relative;
+        appearance: none;
+        border: 0;
+        background: var(--ink);
+        color: #FFFFFF;
+        padding: 8px 14px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: transform 0.16s var(--ease);
+      }
+
+      .soft-chip:nth-child(3n+2) {
+        background: var(--accent);
+        color: #FFFFFF;
+      }
+
+      .soft-chip:nth-child(odd) {
+        transform: rotate(-1.2deg);
+      }
+
+      .soft-chip:hover,
+      .soft-chip:focus-visible,
+      .soft-chip.is-open {
+        transform: translateY(-2px) rotate(0deg);
+        z-index: 6;
+      }
+
+      .soft-tip {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 9px);
+        transform: translateX(-50%) translateY(4px);
+        background: #111111;
+        color: #FBFAF6;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        padding: 7px 11px;
+        border-radius: 6px;
+        width: max-content;
+        max-width: min(220px, 68vw);
+        white-space: normal;
+        text-align: center;
+        box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
+      }
+
+      .soft-tip::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: #111111;
+      }
+
+      .soft-chip:hover .soft-tip,
+      .soft-chip:focus-visible .soft-tip,
+      .soft-chip.is-open .soft-tip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .walker-body,
+        .walker-legs .pose-a,
+        .walker-legs .pose-b {
+          animation: none !important;
+        }
+        .walker-legs .pose-a {
+          opacity: 1 !important;
+        }
+        .walker-legs .pose-b {
+          opacity: 0 !important;
+        }
+      }
+
+      /* Mid-page CTA (#cta) — White Note */
+      #cta {
+        padding: 36px 20px 64px;
+      }
+
+      .cta-note {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 30px;
+        background: #FFFFFF;
+        color: var(--ink);
+        transform: rotate(-0.8deg);
+        box-shadow: 0 20px 38px -20px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .cta-note.reveal {
+        transform: translateY(26px) rotate(-0.8deg);
+      }
+
+      .cta-note.reveal.is-visible {
+        transform: translateY(0) rotate(-0.8deg);
+      }
+
+      .cta-hand {
+        margin: 0;
+        font-family: 'Caveat', cursive;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--accent);
+      }
+
+      .cta-line {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--ink);
+        max-width: 44ch;
+      }
+
+      .cta-note .btn {
+        margin-top: 6px;
       }
 
       [hidden] {
@@ -2232,6 +2684,23 @@
 
         .mat-note {
           display: none;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .sheet,
+        .sheet.reveal,
+        .sheet.reveal.is-visible {
+          transform: none;
+          padding: 24px 20px;
+        }
+
+        .sheet-wide-cols {
+          grid-template-columns: 1fr;
+          gap: 24px;
         }
       }
 
@@ -2563,7 +3032,7 @@
       <section id="help" class="sec" data-section="help"></section>
       <section id="testimonial" class="sec" data-section="testimonial" hidden></section>
       <section id="skills" class="sec" data-section="skills"></section>
-      <section id="cta" class="band" data-section="site"></section>
+      <section id="cta" data-section="site"></section>
       <section id="certificates" class="sec" data-section="certificates"></section>
       <section id="journey" class="sec" data-section="journey"></section>
       <section id="contact" class="sec" data-section="contact"></section>
@@ -4644,6 +5113,220 @@
           );
         };
 
+        // Skills section (#skills) — Paper sheets & walking tool characters
+        const buildSkills = (site, skills) => {
+          const section = document.getElementById('skills');
+          const sheets = Array.isArray(skills?.sheets) ? skills.sheets : [];
+          if (!section || !sheets.length) {
+            if (section) section.hidden = true;
+            return;
+          }
+
+          const secMeta = site?.sections?.skills || {};
+          const title = secMeta.title || '';
+          const note = secMeta.note || '';
+          const rotations = [-1, 1.2, 0.8, -1];
+
+          const renderCrew = (label, tools) => {
+            if (!Array.isArray(tools) || !tools.length) return '';
+            const items = tools
+              .map((t, idx) => {
+                const color = t.color || '#0B6E69';
+                const delay = (-0.13 * (idx % 7)).toFixed(2);
+                const inner = t.logo
+                  ? renderImg(t.logo, t.name || '', { loading: 'lazy' })
+                  : `<span>${esc(t.letters || (t.name || '').slice(0, 2))}</span>`;
+                return `
+                  <div class="walker" style="--tc:${esc(color)};--delay:${delay}s;">
+                    <div class="walker-rig">
+                      <div class="walker-body">
+                        <div class="walker-tile">${inner}</div>
+                      </div>
+                      <svg class="walker-legs" viewBox="0 0 30 18" aria-hidden="true">
+                        <g class="pose-a" fill="none" stroke="${esc(color)}" stroke-width="3.6" stroke-linecap="round">
+                          <path d="M10 1 L7 15 L3 15" />
+                          <path d="M20 1 L23 14 L27 14" />
+                        </g>
+                        <g class="pose-b" fill="none" stroke="${esc(color)}" stroke-width="3.6" stroke-linecap="round">
+                          <path d="M10 1 L13 15 L9 15" />
+                          <path d="M20 1 L17 15 L21 15" />
+                        </g>
+                      </svg>
+                    </div>
+                    <span class="walker-name">${esc(t.name || '')}</span>
+                  </div>`;
+              })
+              .join('');
+            return `
+              <div class="sheet-part">
+                ${label ? `<h4 class="sheet-sub">${esc(label)}</h4>` : ''}
+                <div class="crew-row">${items}</div>
+              </div>`;
+          };
+
+          const renderBadges = (label, badges) => {
+            if (!Array.isArray(badges) || !badges.length) return '';
+            const items = badges
+              .map(
+                (b) => `
+                  <div class="skill-badge">
+                    ${b.big ? `<span class="skill-badge-big">${esc(b.big)}</span>` : ''}
+                    ${b.label ? `<span class="skill-badge-lbl">${esc(b.label)}</span>` : ''}
+                  </div>`
+              )
+              .join('');
+            return `
+              <div class="sheet-part">
+                ${label ? `<h4 class="sheet-sub">${esc(label)}</h4>` : ''}
+                <div class="badges-row">${items}</div>
+              </div>`;
+          };
+
+          const renderHard = (label, hard) => {
+            if (!Array.isArray(hard) || !hard.length) return '';
+            const items = hard
+              .map(
+                (h, idx) => `
+                  <li>
+                    <span class="hard-num">${pad2(idx + 1)}</span>
+                    <div class="hard-body">
+                      ${h.title ? `<strong>${esc(h.title)}</strong> ` : ''}
+                      ${h.text ? `<span>${esc(h.text)}</span>` : ''}
+                    </div>
+                  </li>`
+              )
+              .join('');
+            return `
+              <div class="sheet-part">
+                <h4 class="sheet-sub">${esc(label || 'HARD SKILLS')}</h4>
+                <ol class="hard-list">${items}</ol>
+              </div>`;
+          };
+
+          const renderSoft = (soft, sheetIdx) => {
+            if (!Array.isArray(soft) || !soft.length) return '';
+            const chips = soft
+              .map((entry, idx) => {
+                const name = Array.isArray(entry) ? entry[0] : entry?.name || '';
+                const desc = Array.isArray(entry) ? entry[1] : entry?.explanation || '';
+                if (!name) return '';
+                const tipId = `soft-tip-${sheetIdx}-${idx}`;
+                return `
+                  <button type="button" class="soft-chip"${desc ? ` aria-describedby="${tipId}"` : ''}>
+                    <span>${esc(name)}</span>
+                    ${desc ? `<span class="soft-tip" role="tooltip" id="${tipId}">${esc(desc)}</span>` : ''}
+                  </button>`;
+              })
+              .join('');
+            return `<div class="sheet-part soft-part"><div class="soft-wrap">${chips}</div></div>`;
+          };
+
+          const sheetsHtml = sheets
+            .map((sheet, i) => {
+              const isWide = Boolean(sheet.wide);
+              const rot = isWide ? 0 : rotations[i % rotations.length];
+              const crewHtml = renderCrew(sheet.crew_label || '', sheet.tools);
+              const badgesHtml = renderBadges(sheet.badges_label || '', sheet.badges);
+              const hardHtml = renderHard(sheet.hard_label, sheet.hard);
+              const softHtml = renderSoft(sheet.soft, i);
+
+              const bodyHtml = isWide
+                ? `<div class="sheet-wide-cols">
+                     <div>${crewHtml}${badgesHtml}</div>
+                     <div>${hardHtml}</div>
+                   </div>
+                   ${softHtml}`
+                : `${crewHtml}${badgesHtml}${hardHtml}${softHtml}`;
+
+              return `
+                <article class="sheet reveal${isWide ? ' is-wide' : ''}" style="--rot:${rot}deg;">
+                  <span class="sheet-tape" aria-hidden="true"></span>
+                  <div class="sheet-head">
+                    <h3 class="sheet-title wide">${esc(sheet.title || '')}</h3>
+                    <span class="sheet-num" aria-hidden="true">${pad2(i + 1)}</span>
+                  </div>
+                  ${bodyHtml}
+                </article>`;
+            })
+            .join('');
+
+          section.innerHTML = `
+            <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden;">
+              <defs>
+                <filter id="fuzz" x="-25%" y="-25%" width="150%" height="150%">
+                  <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+            </svg>
+            <div class="sec-head reveal">
+              ${title ? `<h2 class="h">${esc(title)}</h2>` : ''}
+              ${note ? `<p class="sec-note">${esc(note)}</p>` : ''}
+            </div>
+            <div class="skills-grid">${sheetsHtml}</div>
+          `;
+
+          // Soft chip tap/click tooltip toggle
+          const closeAllTips = (except) => {
+            section.querySelectorAll('.soft-chip.is-open').forEach((c) => {
+              if (c !== except) c.classList.remove('is-open');
+            });
+          };
+          section.querySelectorAll('.soft-chip').forEach((chip) => {
+            chip.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const willOpen = !chip.classList.contains('is-open');
+              closeAllTips(chip);
+              chip.classList.toggle('is-open', willOpen);
+            });
+          });
+          document.addEventListener('click', () => closeAllTips(null));
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllTips(null);
+          });
+
+          // Pause walking animations off-screen
+          section.classList.add('is-paused');
+          if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  section.classList.toggle('is-paused', !entry.isIntersecting);
+                });
+              },
+              { rootMargin: '120px 0px' }
+            );
+            io.observe(section);
+          } else {
+            section.classList.remove('is-paused');
+          }
+        };
+
+        // Mid-page CTA (#cta) — White note
+        const buildCta = (site) => {
+          const section = document.getElementById('cta');
+          const cta = site?.cta;
+          if (!section) return;
+          const note = String(cta?.note || '').trim();
+          const line = String(cta?.line || '').trim();
+          const btnLabel = String(cta?.button_label || '').trim();
+          const btnUrl = safeUrl(cta?.button_url || '');
+          if (!note && !line && !(btnLabel && btnUrl)) {
+            section.innerHTML = '';
+            section.hidden = true;
+            return;
+          }
+          const ext = btnUrl && /^https?:/i.test(btnUrl) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          section.innerHTML = `
+            <div class="cta-note reveal">
+              ${note ? `<p class="cta-hand">${esc(note)}</p>` : ''}
+              ${line ? `<p class="cta-line">${esc(line)}</p>` : ''}
+              ${btnLabel && btnUrl ? `<a class="btn" href="${esc(btnUrl)}"${ext}>${esc(btnLabel)}</a>` : ''}
+            </div>
+          `;
+          section.hidden = false;
+        };
+
         const init = async () => {
           const data = await loadAllData();
 
@@ -4671,6 +5354,8 @@
           buildWork(data.site, data.work);
           buildHelp(data.site, data.help, data.contact);
           buildTestimonial(data.testimonial);
+          buildSkills(data.site, data.skills);
+          buildCta(data.site);
           renderFooter(data.site);
 
           applyTornEdges(document);
