@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Administration & Data",
+    "who": "Companies & teams",
+    "where": "Office",
+    "icon": "🗂️",
+    "image": "/media/help/administration.jpg",
+    "image_focus": "50% 50%",
+    "role": "Documents, data entry, reconciliation and reports",
+    "stat": "1+ yr",
+    "stat_label": "in insurance administration",
+    "button_label": "Email me",
+    "button_url": "mailto:fadiaarssy@gmail.com?subject=Administration%20role",
+    "tags": [
+      "Data entry",
+      "SOP checks",
+      "Reporting",
+      "Archiving"
+    ],
+    "color": "#0B6E69"
+  },
+  {
+    "title": "Private Tutoring",
+    "who": "Students & parents",
+    "where": "Education",
+    "icon": "📚",
+    "image": "/media/help/tutoring.jpg",
+    "image_focus": "50% 50%",
+    "role": "Personal lessons and exam preparation",
+    "stat": "90%",
+    "stat_label": "reached their target grade",
+    "button_label": "Ask about lessons",
+    "button_url": "mailto:fadiaarssy@gmail.com?subject=Private%20tutoring",
+    "tags": [
+      "Personal approach",
+      "Quizzes",
+      "Progress reports"
+    ],
+    "color": "#C2410C"
+  },
+  {
+    "title": "Master of Ceremony",
+    "who": "Event organizers",
+    "where": "Formal events",
+    "icon": "🎤",
+    "image": "/media/help/mc.jpg",
+    "image_focus": "50% 50%",
+    "role": "Hosting for formal events",
+    "stat": "",
+    "stat_label": "",
+    "button_label": "Invite me",
+    "button_url": "mailto:fadiaarssy@gmail.com?subject=MC%20for%20an%20event",
+    "tags": [
+      "Formal events",
+      "Public speaking",
+      "Grooming"
+    ],
+    "color": "#BE185D"
+  },
+  {
+    "title": "Social Media & Content",
+    "who": "Small businesses",
+    "where": "Digital",
+    "icon": "📱",
+    "image": "/media/help/content.jpg",
+    "image_focus": "50% 50%",
+    "role": "Consistent content made with Canva and CapCut",
+    "stat": "3 mo",
+    "stat_label": "to grow a small shop's reach",
+    "button_label": "Email me",
+    "button_url": "mailto:fadiaarssy@gmail.com?subject=Social%20media%20content",
+    "tags": [
+      "Canva",
+      "CapCut",
+      "Videography"
+    ],
+    "color": "#6D3FC0"
+  }
+]

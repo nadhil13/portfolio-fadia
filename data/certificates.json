@@ -1,0 +1,164 @@
+[
+  {
+    "title": "Technical Guidance: Bank Teller Certification Scheme, Level III",
+    "issuer": "LPK LPPI",
+    "date": "May 2025",
+    "detail": "Covers the teller role, start-of-day, customer transaction and end-of-day processes.",
+    "image": "/media/certificates/teller-lppi-2025.jpg",
+    "category": "Finance & admin",
+    "featured": true
+  },
+  {
+    "title": "Admin General Executive, full course",
+    "issuer": "Talenesia",
+    "date": "May 2025",
+    "detail": "Declared passed.",
+    "image": "/media/certificates/admin-general-executive-talenesia-2025.jpg",
+    "category": "Finance & admin",
+    "featured": true
+  },
+  {
+    "title": "Microsoft Office Computer Training",
+    "issuer": "LPK Mediatama Web Indonesia",
+    "date": "7 Feb 2024",
+    "detail": "Declared competent under the institution's standard, basic to advanced units.",
+    "image": "/media/certificates/microsoft-office-mediatama-2024.jpg",
+    "category": "Data & digital",
+    "featured": true
+  },
+  {
+    "title": "Intro to Data Analytics",
+    "issuer": "RevoU",
+    "date": "1 Mar 2024",
+    "detail": "Two-week online mini course.",
+    "image": "/media/certificates/data-analytics-revou-2024.jpg",
+    "category": "Data & digital",
+    "featured": true
+  },
+  {
+    "title": "Kampus Mengajar, batch 2 (2021)",
+    "issuer": "Ministry of Education, Culture, Research and Technology",
+    "date": "14 Feb 2022",
+    "detail": "Completed as a teacher, 2 August to 17 December 2021.",
+    "image": "/media/certificates/kampus-mengajar-2-2022.jpg",
+    "category": "Programs & community",
+    "featured": true
+  },
+  {
+    "title": "International Volunteer, Malaysia Chapter",
+    "issuer": "Youth.ID",
+    "date": "14–17 Jan 2025",
+    "detail": "Certificate of participation in the program.",
+    "image": "/media/certificates/international-volunteer-malaysia-2025.jpg",
+    "category": "Programs & community",
+    "featured": true
+  },
+  {
+    "title": "Intro to Digital Marketing",
+    "issuer": "RevoU",
+    "date": "15 Mar 2024",
+    "detail": "Two-week online mini course.",
+    "image": "/media/certificates/digital-marketing-revou-2024.jpg",
+    "category": "Data & digital",
+    "featured": false
+  },
+  {
+    "title": "Basic of HR: recruitment for beginners",
+    "issuer": "Ioda Academy",
+    "date": "Nov 2024",
+    "detail": "Three interactive sessions.",
+    "image": "/media/certificates/basic-of-hr-ioda-2024.jpg",
+    "category": "Career & business",
+    "featured": false
+  },
+  {
+    "title": "Basic of Sales & Business Development",
+    "issuer": "Ioda Academy",
+    "date": "Nov 2024",
+    "detail": "Finding B2B and B2G clients and partners, three interactive sessions.",
+    "image": "/media/certificates/sales-business-development-ioda-2024.jpg",
+    "category": "Career & business",
+    "featured": false
+  },
+  {
+    "title": "Syariah untuk Semua (Sharia for Everyone)",
+    "issuer": "Muamalat Institute",
+    "date": "23 Nov 2024",
+    "detail": "Attended.",
+    "image": "/media/certificates/syariah-untuk-semua-muamalat-2024.jpg",
+    "category": "Finance & admin",
+    "featured": false
+  },
+  {
+    "title": "Preparing to Workplace: passing job entry tests",
+    "issuer": "Muamalat Institute",
+    "date": "10 Dec 2024",
+    "detail": "Attended.",
+    "image": "/media/certificates/preparing-to-workplace-muamalat-2024.jpg",
+    "category": "Career & business",
+    "featured": false
+  },
+  {
+    "title": "Job Search Strategy class",
+    "issuer": "Talenesia",
+    "date": "5 Dec 2024",
+    "detail": "Professional class on competing in a tight job market.",
+    "image": "/media/certificates/strategi-dapat-kerja-talenesia-2024.jpg",
+    "category": "Career & business",
+    "featured": false
+  },
+  {
+    "title": "HR Admin vs Executive Admin: career class",
+    "issuer": "Talenesia",
+    "date": "30 Dec 2024",
+    "detail": "Professional class comparing the two career paths.",
+    "image": "/media/certificates/admin-hr-vs-executive-talenesia-2024.jpg",
+    "category": "Career & business",
+    "featured": false
+  },
+  {
+    "title": "Upgrading Skills, SPEAKin Community batch 1",
+    "issuer": "SPEAKin",
+    "date": "15 Dec 2024",
+    "detail": "Participant: mindset and personal branding as a public speaker.",
+    "image": "/media/certificates/speakin-batch-1-2024.jpg",
+    "category": "Programs & community",
+    "featured": false
+  },
+  {
+    "title": "Pre-training Webinar: General OHS Expert (K3)",
+    "issuer": "PT Centra Artha Prima Indonesia",
+    "date": "20 Dec 2024",
+    "detail": "Introductory webinar, not a K3 expert certification.",
+    "image": "/media/certificates/webinar-k3-capi-2024.jpg",
+    "category": "Career & business",
+    "featured": false
+  },
+  {
+    "title": "Journal publication: flavonoids as a botanical pesticide",
+    "issuer": "Embrio",
+    "date": "2023",
+    "detail": "Original title: Pemanfaatan Flavonoid Sebagai Pestisida Nabati.",
+    "image": "",
+    "category": "Awards & publication",
+    "featured": false
+  },
+  {
+    "title": "Semifinalist, 6th West Sumatra Elementary Mathematics Competition",
+    "issuer": "HMJ Matematika FMIPA UNP",
+    "date": "2012",
+    "detail": "Held 31 March and 7–8 April 2012.",
+    "image": "/media/certificates/math-semifinalist-2012.jpg",
+    "category": "Awards & publication",
+    "featured": false
+  },
+  {
+    "title": "Operetta participant",
+    "issuer": "Department of Performing Arts Education, UNP",
+    "date": "22 May 2014",
+    "detail": "Took part in the operetta “Yang disayang jangan sampai hilang”.",
+    "image": "/media/certificates/operetta-2014.jpg",
+    "category": "Awards & publication",
+    "featured": false
+  }
+]

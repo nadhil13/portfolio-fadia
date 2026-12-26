@@ -1,0 +1,70 @@
+{
+  "title": "THE ROUTE SO FAR",
+  "note": "tap a stop ✦",
+  "stops": [
+    {
+      "year": "2019",
+      "title": "Universitas Negeri Padang",
+      "detail": "BSc Biology, GPA 3.56/4.00",
+      "period": "Jul 2019 – Aug 2023",
+      "work_item": 0,
+      "color": "#1F5C99"
+    },
+    {
+      "year": "2020",
+      "title": "Small business (UMKM)",
+      "detail": "Owner-operator",
+      "period": "Oct 2020 – Aug 2021",
+      "work_item": 4,
+      "color": "#BE185D"
+    },
+    {
+      "year": "2021",
+      "title": "Kampus Mengajar, batch 2",
+      "detail": "Teacher and treasurer",
+      "period": "Aug – Dec 2021",
+      "work_item": 3,
+      "color": "#C2410C"
+    },
+    {
+      "year": "2021",
+      "title": "BBPOM",
+      "detail": "Intern, drug testing lab",
+      "period": "Dec 2021 – Jan 2022",
+      "work_item": 5,
+      "color": "#274E37"
+    },
+    {
+      "year": "2022",
+      "title": "LPHP & PAH",
+      "detail": "Intern, plant pest lab",
+      "period": "Jul – Aug 2022",
+      "work_item": 5,
+      "color": "#274E37"
+    },
+    {
+      "year": "2023",
+      "title": "Private Tutor",
+      "detail": "Lessons and exam preparation",
+      "period": "Nov 2023 – Mar 2025",
+      "work_item": 2,
+      "color": "#8A5A00"
+    },
+    {
+      "year": "2024",
+      "title": "Neighborhood (RT) board",
+      "detail": "Administration and communication",
+      "period": "Jan 2024 – now",
+      "work_item": 0,
+      "color": "#6D3FC0"
+    },
+    {
+      "year": "2025",
+      "title": "PT Asuransi Umum Videi",
+      "detail": "Insurance administration",
+      "period": "Apr 2025 – now",
+      "work_item": 1,
+      "color": "#0B6E69"
+    }
+  ]
+}

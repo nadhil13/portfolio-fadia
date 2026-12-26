@@ -1,0 +1,56 @@
+{
+  "photo": "/media/profile.jpg",
+  "photo_alt": "Portrait of Fadia Salsabil Arsy wearing a black hijab and black blazer",
+  "photo_caption": "psst… tap the photo 👋",
+  "bubble": "hi there! 👋",
+  "signature": "Fadia Salsabil Arsy",
+  "statement": "I keep documents, data and people in sync, whether it is an insurance claim, a classroom or a neighborhood community.",
+  "greeting": "Hi, I'm Fadia! Nice to meet you.",
+  "paragraphs": [
+    "I work in general insurance administration at PT Asuransi Umum Videi. I verify policies and claims in CareApps, keep digital archives in order, and coordinate between banks, customers and our internal team.",
+    "Before insurance I tutored privately, taught through Kampus Mengajar, and ran a small business of my own. Each job came down to the same things: careful records, clear communication and following through."
+  ],
+  "education": [
+    {
+      "title": "Universitas Negeri Padang",
+      "detail": "BSc Biology · GPA 3.56/4.00",
+      "period": "Jul 2019 – Aug 2023"
+    },
+    {
+      "title": "Talenesia Bootcamp",
+      "detail": "Admin General Executive program",
+      "period": "Jan 2025 – May 2025"
+    }
+  ],
+  "tag_colors": [
+    "#0B6E69",
+    "#C2410C",
+    "#6D3FC0",
+    "#BE185D"
+  ],
+  "tag_rows": [
+    {
+      "label": "Community",
+      "tags": [
+        "Neighborhood (RT) board, since 2024",
+        "International volunteer, Indonesia–Malaysia",
+        "Modelling & personal grooming class, 2026"
+      ]
+    },
+    {
+      "label": "Trained in",
+      "tags": [
+        "Bank teller scheme, level III",
+        "Admin General Executive",
+        "Microsoft Office"
+      ]
+    },
+    {
+      "label": "Languages",
+      "tags": [
+        "Indonesian (native)",
+        "English (intermediate)"
+      ]
+    }
+  ]
+}

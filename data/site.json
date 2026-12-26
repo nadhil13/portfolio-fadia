@@ -1,0 +1,104 @@
+{
+  "lang": "en",
+  "page_title": "Fadia Salsabil Arsy | Insurance Administration, Educator, MC",
+  "meta_description": "Portfolio of Fadia Salsabil Arsy: general insurance administration, teaching, community work and event hosting.",
+  "name_short": "FADIA",
+  "name_full": "Fadia Salsabil Arsy",
+  "topline_left": "ADMIN / EDUCATOR / VOLUNTEER / MC",
+  "topline_right": "2026",
+  "hero_note": [
+    "hi, I'm",
+    "Fadia Salsabil Arsy"
+  ],
+  "hero_buttons": [
+    {
+      "label": "See my work ↓",
+      "url": "#work"
+    },
+    {
+      "label": "How I can help",
+      "url": "#help"
+    }
+  ],
+  "nav": [
+    {
+      "label": "About",
+      "url": "#hello"
+    },
+    {
+      "label": "Work",
+      "url": "#work"
+    },
+    {
+      "label": "How I help",
+      "url": "#help"
+    },
+    {
+      "label": "Skills",
+      "url": "#skills"
+    },
+    {
+      "label": "Certificates",
+      "url": "#certificates"
+    },
+    {
+      "label": "Journey",
+      "url": "#journey"
+    }
+  ],
+  "nav_button": {
+    "label": "Say hello",
+    "url": "#contact"
+  },
+  "sections": {
+    "hello": {
+      "title": "HELLO"
+    },
+    "partners": {
+      "title": "WHERE I'VE WORKED & LEARNED",
+      "note": "grateful for every one ✦"
+    },
+    "work": {
+      "title": "WORK",
+      "note": "what I've done so far ✦"
+    },
+    "help": {
+      "title": "HOW I CAN HELP",
+      "note": "pick a card ✦",
+      "mat_note_left": "four ways to work together ↘",
+      "mat_note_right": "↙ tap a card to bring it front",
+      "footer_line": "Prefer email?"
+    },
+    "skills": {
+      "title": "SKILLS",
+      "note": "many hats, one person ✦"
+    },
+    "certificates": {
+      "title": "CERTIFICATES",
+      "note": "still learning ✦",
+      "ribbon_label": "17 certificates, 2012 to 2025"
+    },
+    "journey": {
+      "title": "THE JOURNEY",
+      "note": "one scrapbook a year, pick one ✦"
+    },
+    "contact": {
+      "title": "LET'S CONNECT",
+      "note": "a role, a class, an event, or just say hi :)"
+    }
+  },
+  "cta": {
+    "note": "liked what you see?",
+    "line": "Need someone careful with documents and good with people?",
+    "button_label": "See how I can help →",
+    "button_url": "#help"
+  },
+  "band_portrait": "",
+  "mascot": {
+    "image": "/media/mascot.svg",
+    "alt": "A fuzzy yellow folder character hugging a letter",
+    "bubble": "got something for me? ✉"
+  },
+  "footer_left": "© 2026 Fadia Salsabil Arsy",
+  "footer_right": "✸ Admin · Educator · Volunteer · MC"
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Asuransi Umum Videi",
+    "period": "APR 2025 – NOW",
+    "role": "INSURANCE ADMINISTRATION",
+    "tagline": "Keeping policies and claims accurate from first document to final settlement.",
+    "points": [
+      {
+        "bold": "Verification.",
+        "text": "Enters and checks policy and claim records in CareApps, following company procedure."
+      },
+      {
+        "bold": "Claims review.",
+        "text": "Assesses eligibility against documents and policy terms, then reconciles the data."
+      },
+      {
+        "bold": "Coordination.",
+        "text": "Connects banks, customers and the internal team, and follows up on questions and complaints."
+      }
+    ],
+    "link_label": "",
+    "link_url": "",
+    "image": "/media/work/videi.jpg",
+    "image_alt": "Illustration of a checked document",
+    "image_focus": "50% 50%",
+    "image_ratio": "wide",
+    "background": "#0B6E69",
+    "text_color": "#FFFFFF",
+    "highlight": "#FFD66B",
+    "tilt": 2
+  },
+  {
+    "title": "Private Tutor",
+    "period": "NOV 2023 – MAR 2025",
+    "role": "EDUCATION",
+    "tagline": "Lessons built around what each student actually needs.",
+    "points": [
+      {
+        "bold": "90% hit their target.",
+        "text": "Nine in ten students reached their target grade within three months."
+      },
+      {
+        "bold": "Digital materials.",
+        "text": "Prepared lessons and exam practice with Quizzy and learning videos."
+      },
+      {
+        "bold": "Follow-up.",
+        "text": "Tracked progress and gave regular feedback, managing schedules independently."
+      }
+    ],
+    "link_label": "",
+    "link_url": "",
+    "image": "/media/work/tutor.jpg",
+    "image_alt": "Illustration of an open book",
+    "image_focus": "50% 50%",
+    "image_ratio": "wide",
+    "background": "#F2C14E",
+    "text_color": "#111111",
+    "highlight": "#A3320B",
+    "tilt": -2
+  },
+  {
+    "title": "Kampus Mengajar",
+    "period": "AUG – DEC 2021",
+    "role": "TEACHER & TREASURER",
+    "tagline": "A government teaching program, in the classroom and in the accounts.",
+    "points": [
+      {
+        "bold": "Interactive media.",
+        "text": "Created learning materials for literacy, numeracy and digital skills."
+      },
+      {
+        "bold": "Helping teachers.",
+        "text": "Supported students and senior teachers who found the technology difficult."
+      },
+      {
+        "bold": "Treasurer.",
+        "text": "Verified transactions, managed the budget and reported finances in Excel."
+      }
+    ],
+    "link_label": "VIEW CERTIFICATE ↗",
+    "link_url": "/media/certificates/kampus-mengajar-2-2022.jpg",
+    "image": "/media/work/kampus-mengajar.jpg",
+    "image_alt": "Illustration of a graduation cap",
+    "image_focus": "50% 50%",
+    "image_ratio": "wide",
+    "background": "#B93C0A",
+    "text_color": "#FFFFFF",
+    "highlight": "#FFD66B",
+    "tilt": 1.5
+  },
+  {
+    "title": "Small Business",
+    "period": "OCT 2020 – AUG 2021",
+    "role": "UMKM OWNER",
+    "tagline": "Running everything myself, from the first order to the cash book.",
+    "points": [
+      {
+        "bold": "95% satisfaction.",
+        "text": "Kept customer satisfaction at 95% with quick, helpful responses."
+      },
+      {
+        "bold": "Operations.",
+        "text": "Handled orders, stock, sales and customer service, online and offline."
+      },
+      {
+        "bold": "Books and content.",
+        "text": "Recorded cash flow in Excel and grew market reach in three months with consistent content."
+      }
+    ],
+    "link_label": "",
+    "link_url": "",
+    "image": "/media/work/umkm.jpg",
+    "image_alt": "Illustration of a small shop",
+    "image_focus": "50% 50%",
+    "image_ratio": "wide",
+    "background": "#F3B8CB",
+    "text_color": "#111111",
+    "highlight": "#A3124B",
+    "tilt": -1.5
+  },
+  {
+    "title": "Laboratory Internships",
+    "period": "DEC 2021 – AUG 2022",
+    "role": "BBPOM · LPHP",
+    "tagline": "Two labs where careful measurement and clean reports mattered every day.",
+    "points": [
+      {
+        "bold": "BBPOM.",
+        "text": "Ran dissolution and drug content tests, and compiled results for more than 80 samples a day."
+      },
+      {
+        "bold": "LPHP & PAH.",
+        "text": "Observed and identified plant pests, and entered about 85% of the findings into reports."
+      },
+      {
+        "bold": "Field work.",
+        "text": "Helped propagate biological control agents and supported outreach and quality checks."
+      }
+    ],
+    "link_label": "",
+    "link_url": "",
+    "image": "/media/work/laboratory.jpg",
+    "image_alt": "Illustration of a laboratory flask",
+    "image_focus": "50% 50%",
+    "image_ratio": "wide",
+    "background": "#274E37",
+    "text_color": "#FFFFFF",
+    "highlight": "#F2C14E",
+    "tilt": 2
+  }
+]

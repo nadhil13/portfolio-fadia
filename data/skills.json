@@ -1,0 +1,379 @@
+{
+  "overview_tools": [
+    {
+      "name": "CareApps",
+      "color": "#0B6E69",
+      "logo": "",
+      "letters": "CA"
+    },
+    {
+      "name": "Excel",
+      "color": "#217346",
+      "logo": "/logos/excel.svg",
+      "letters": ""
+    },
+    {
+      "name": "Word",
+      "color": "#2B579A",
+      "logo": "/logos/word.svg",
+      "letters": ""
+    },
+    {
+      "name": "PowerPoint",
+      "color": "#C43E1C",
+      "logo": "/logos/powerpoint.svg",
+      "letters": ""
+    },
+    {
+      "name": "Outlook",
+      "color": "#0F6CBD",
+      "logo": "/logos/outlook.svg",
+      "letters": ""
+    },
+    {
+      "name": "Google Workspace",
+      "color": "#1A66D6",
+      "logo": "/logos/google.svg",
+      "letters": ""
+    },
+    {
+      "name": "Canva",
+      "color": "#008C95",
+      "logo": "/logos/canva.svg",
+      "letters": ""
+    },
+    {
+      "name": "CapCut",
+      "color": "#111111",
+      "logo": "",
+      "letters": "Cc"
+    },
+    {
+      "name": "Miro",
+      "color": "#1E1E1E",
+      "logo": "/logos/miro.svg",
+      "letters": ""
+    },
+    {
+      "name": "Tableau",
+      "color": "#1F5C99",
+      "logo": "/logos/tableau.svg",
+      "letters": ""
+    }
+  ],
+  "overview_link": "see all skills ↓",
+  "sheets": [
+    {
+      "title": "Insurance & Office Administration",
+      "crew_label": "MY CREW ✦",
+      "tools": [
+        {
+          "name": "CareApps",
+          "color": "#0B6E69",
+          "logo": "",
+          "letters": "CA"
+        },
+        {
+          "name": "Excel",
+          "color": "#217346",
+          "logo": "/logos/excel.svg",
+          "letters": ""
+        },
+        {
+          "name": "Word",
+          "color": "#2B579A",
+          "logo": "/logos/word.svg",
+          "letters": ""
+        },
+        {
+          "name": "Outlook",
+          "color": "#0F6CBD",
+          "logo": "/logos/outlook.svg",
+          "letters": ""
+        }
+      ],
+      "hard": [
+        {
+          "title": "Policy and claims administration",
+          "text": "Enter, verify and monitor records from submission to settlement."
+        },
+        {
+          "title": "Document verification",
+          "text": "Check completeness and compliance with company procedure."
+        },
+        {
+          "title": "Data reconciliation",
+          "text": "Compare records and correct mismatches before they become problems."
+        },
+        {
+          "title": "Digital archiving",
+          "text": "Keep reports and files organized and easy to find."
+        },
+        {
+          "title": "Service handling",
+          "text": "Answer questions and complaints from customers and partners."
+        }
+      ],
+      "soft": [
+        [
+          "Accuracy",
+          "Careful with details, names and numbers"
+        ],
+        [
+          "Coordination",
+          "Keeps banks, customers and teams aligned"
+        ],
+        [
+          "Integrity",
+          "Handles documents and money responsibly"
+        ]
+      ],
+      "badges": []
+    },
+    {
+      "title": "Educator & Tutor",
+      "crew_label": "MY TEACHING CREW ✦",
+      "tools": [
+        {
+          "name": "PowerPoint",
+          "color": "#C43E1C",
+          "logo": "/logos/powerpoint.svg",
+          "letters": ""
+        },
+        {
+          "name": "Google Forms",
+          "color": "#7248B9",
+          "logo": "/logos/googleforms.svg",
+          "letters": ""
+        },
+        {
+          "name": "Quizzy",
+          "color": "#8854C0",
+          "logo": "",
+          "letters": "Qz"
+        },
+        {
+          "name": "Videography",
+          "color": "#B3261E",
+          "logo": "",
+          "letters": "Vd"
+        }
+      ],
+      "hard": [
+        {
+          "title": "Lesson planning",
+          "text": "Build materials around each student's needs."
+        },
+        {
+          "title": "Digital learning media",
+          "text": "Create quizzes, videos and interactive content."
+        },
+        {
+          "title": "Assessment",
+          "text": "Measure progress and adjust the approach."
+        },
+        {
+          "title": "Technology support",
+          "text": "Help students and teachers get comfortable with digital tools."
+        }
+      ],
+      "soft": [
+        [
+          "Patience",
+          "Explains things until they are clear"
+        ],
+        [
+          "Clear communication",
+          "Structured and easy to follow"
+        ],
+        [
+          "Self-discipline",
+          "Manages schedules and materials independently"
+        ]
+      ],
+      "badges": []
+    },
+    {
+      "title": "Community, Volunteer & MC",
+      "crew_label": "",
+      "tools": [],
+      "hard": [
+        {
+          "title": "Event hosting",
+          "text": "Master of ceremony for formal events."
+        },
+        {
+          "title": "Neighborhood administration",
+          "text": "Letters, reports, member data and archives."
+        },
+        {
+          "title": "Program finance",
+          "text": "Budgeting, transaction checks and financial reports as treasurer."
+        },
+        {
+          "title": "Facilitation",
+          "text": "Prepared learning materials and evaluation reports as a volunteer."
+        }
+      ],
+      "soft": [
+        [
+          "Confidence",
+          "Comfortable speaking in front of people"
+        ],
+        [
+          "Adaptability",
+          "Works well in diverse teams"
+        ],
+        [
+          "Professional grooming",
+          "Trained in service etiquette and body language"
+        ]
+      ],
+      "badges_label": "OUT THERE",
+      "badges": [
+        {
+          "big": "MC",
+          "label": "formal events"
+        },
+        {
+          "big": "RT",
+          "label": "neighborhood board since 2024"
+        },
+        {
+          "big": "ID–MY",
+          "label": "international volunteer"
+        }
+      ]
+    },
+    {
+      "title": "Small Business & Content",
+      "crew_label": "MY CREW ✦",
+      "tools": [
+        {
+          "name": "Canva",
+          "color": "#008C95",
+          "logo": "/logos/canva.svg",
+          "letters": ""
+        },
+        {
+          "name": "CapCut",
+          "color": "#111111",
+          "logo": "",
+          "letters": "Cc"
+        },
+        {
+          "name": "Social media",
+          "color": "#C13584",
+          "logo": "",
+          "letters": "@"
+        },
+        {
+          "name": "Excel",
+          "color": "#217346",
+          "logo": "/logos/excel.svg",
+          "letters": ""
+        }
+      ],
+      "hard": [
+        {
+          "title": "Order and stock management",
+          "text": "Kept products available and orders moving."
+        },
+        {
+          "title": "Basic bookkeeping",
+          "text": "Invoices, transactions and simple cash flow in Excel."
+        },
+        {
+          "title": "Content strategy",
+          "text": "Consistent, interactive posts that widened market reach."
+        },
+        {
+          "title": "Customer care",
+          "text": "Responsive service with a problem-solving approach."
+        }
+      ],
+      "soft": [
+        [
+          "Initiative",
+          "Ran every part of the business"
+        ],
+        [
+          "Problem solving",
+          "Finds a workable answer quickly"
+        ],
+        [
+          "Customer focus",
+          "Listens first, then acts"
+        ]
+      ],
+      "badges": []
+    },
+    {
+      "title": "Data & Digital Tools",
+      "crew_label": "MY CREW ✦",
+      "tools": [
+        {
+          "name": "Google Workspace",
+          "color": "#1A66D6",
+          "logo": "/logos/google.svg",
+          "letters": ""
+        },
+        {
+          "name": "Excel",
+          "color": "#217346",
+          "logo": "/logos/excel.svg",
+          "letters": ""
+        },
+        {
+          "name": "Tableau",
+          "color": "#1F5C99",
+          "logo": "/logos/tableau.svg",
+          "letters": ""
+        },
+        {
+          "name": "Miro",
+          "color": "#1E1E1E",
+          "logo": "/logos/miro.svg",
+          "letters": ""
+        },
+        {
+          "name": "PowerPoint",
+          "color": "#C43E1C",
+          "logo": "/logos/powerpoint.svg",
+          "letters": ""
+        }
+      ],
+      "wide": true,
+      "hard_label": "HOW I USE THEM",
+      "hard": [
+        {
+          "title": "Collect",
+          "text": "Google Forms and Sheets to gather clean data."
+        },
+        {
+          "title": "Check",
+          "text": "Excel to verify, reconcile and summarize."
+        },
+        {
+          "title": "Show",
+          "text": "Tableau and PowerPoint to turn numbers into something readable."
+        },
+        {
+          "title": "Plan together",
+          "text": "Miro to map ideas and tasks with a team."
+        }
+      ],
+      "soft": [
+        [
+          "Digital literacy",
+          "Learns new systems quickly"
+        ],
+        [
+          "Analytical thinking",
+          "Looks for the pattern behind the data"
+        ]
+      ],
+      "badges": []
+    }
+  ]
+}

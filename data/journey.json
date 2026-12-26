@@ -1,0 +1,122 @@
+[
+  {
+    "year": 2025,
+    "color": "#0B6E69",
+    "cover": "/media/certificates/admin-general-executive-talenesia-2025.jpg",
+    "photos": [
+      {
+        "image": "/media/certificates/international-volunteer-malaysia-2025.jpg",
+        "caption": "January: volunteer program, Malaysia",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/certificates/teller-lppi-2025.jpg",
+        "caption": "May: bank teller scheme",
+        "pair_with_next": true
+      },
+      {
+        "image": "/media/certificates/admin-general-executive-talenesia-2025.jpg",
+        "caption": "May: passed General Executive",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "color": "#6D3FC0",
+    "cover": "/media/certificates/microsoft-office-mediatama-2024.jpg",
+    "photos": [
+      {
+        "image": "/media/certificates/microsoft-office-mediatama-2024.jpg",
+        "caption": "February: Microsoft Office",
+        "pair_with_next": true
+      },
+      {
+        "image": "/media/certificates/data-analytics-revou-2024.jpg",
+        "caption": "March: data analytics",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/certificates/digital-marketing-revou-2024.jpg",
+        "caption": "March: digital marketing",
+        "pair_with_next": true
+      },
+      {
+        "image": "/media/certificates/syariah-untuk-semua-muamalat-2024.jpg",
+        "caption": "November: sharia basics",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/certificates/basic-of-hr-ioda-2024.jpg",
+        "caption": "November: HR basics",
+        "pair_with_next": true
+      },
+      {
+        "image": "/media/certificates/sales-business-development-ioda-2024.jpg",
+        "caption": "November: sales and BD",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/certificates/strategi-dapat-kerja-talenesia-2024.jpg",
+        "caption": "December: job strategy",
+        "pair_with_next": true
+      },
+      {
+        "image": "/media/certificates/preparing-to-workplace-muamalat-2024.jpg",
+        "caption": "December: entry tests",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/certificates/speakin-batch-1-2024.jpg",
+        "caption": "December: public speaking",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/certificates/webinar-k3-capi-2024.jpg",
+        "caption": "December: K3 webinar",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/certificates/admin-hr-vs-executive-talenesia-2024.jpg",
+        "caption": "December: admin career class",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
+    "year": 2022,
+    "color": "#C2410C",
+    "cover": "/media/certificates/kampus-mengajar-2-2022.jpg",
+    "photos": [
+      {
+        "image": "/media/certificates/kampus-mengajar-2-2022.jpg",
+        "caption": "Kampus Mengajar, taught in 2021",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
+    "year": 2014,
+    "color": "#BE185D",
+    "cover": "/media/certificates/operetta-2014.jpg",
+    "photos": [
+      {
+        "image": "/media/certificates/operetta-2014.jpg",
+        "caption": "Took part in an operetta",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
+    "year": 2012,
+    "color": "#1F5C99",
+    "cover": "/media/certificates/math-semifinalist-2012.jpg",
+    "photos": [
+      {
+        "image": "/media/certificates/math-semifinalist-2012.jpg",
+        "caption": "Math competition semifinalist",
+        "pair_with_next": false
+      }
+    ]
+  }
+]
