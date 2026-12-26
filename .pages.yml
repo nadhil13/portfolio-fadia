@@ -1,0 +1,631 @@
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: site
+    label: Site settings & headings
+    type: file
+    path: public/data/site.json
+    fields:
+      - name: lang
+        label: Language code
+        type: string
+      - name: page_title
+        label: Page title
+        type: string
+      - name: meta_description
+        label: Meta description
+        type: text
+      - name: name_short
+        label: Short name (hero & header)
+        type: string
+      - name: name_full
+        label: Full name
+        type: string
+      - name: topline_left
+        label: Hero topline (left)
+        type: string
+      - name: topline_right
+        label: Hero topline (right)
+        type: string
+      - name: hero_note
+        label: Hero note lines
+        type: string
+        list: true
+      - name: hero_buttons
+        label: Hero buttons
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: nav
+        label: Navigation links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: nav_button
+        label: Navigation button
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: sections
+        label: Section headings & notes
+        type: object
+        fields:
+          - name: hello
+            label: Hello section
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+          - name: partners
+            label: Where I've worked & learned
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Note
+                type: string
+          - name: work
+            label: Work section
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Note
+                type: string
+          - name: help
+            label: How I can help
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Note
+                type: string
+              - name: mat_note_left
+                label: Cutting mat note (left)
+                type: string
+              - name: mat_note_right
+                label: Cutting mat note (right)
+                type: string
+              - name: footer_line
+                label: Footer line above email
+                type: string
+          - name: skills
+            label: Skills section
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Note
+                type: string
+          - name: certificates
+            label: Certificates section
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Note
+                type: string
+              - name: ribbon_label
+                label: Ribbon caption
+                type: string
+          - name: journey
+            label: The Journey section
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Note
+                type: string
+          - name: contact
+            label: Contact section
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Note
+                type: string
+      - name: cta
+        label: Mid-page call to action
+        type: object
+        fields:
+          - name: note
+            label: Caveat note
+            type: string
+          - name: line
+            label: Headline
+            type: string
+          - name: button_label
+            label: Button label
+            type: string
+          - name: button_url
+            label: Button URL
+            type: string
+      - name: band_portrait
+        label: Band portrait (optional)
+        type: image
+      - name: mascot
+        label: Contact mascot
+        type: object
+        fields:
+          - name: image
+            label: Mascot SVG image
+            type: image
+          - name: alt
+            label: Alt text
+            type: string
+          - name: bubble
+            label: Speech bubble text
+            type: string
+      - name: footer_left
+        label: Footer text (left)
+        type: string
+      - name: footer_right
+        label: Footer text (right)
+        type: string
+
+  - name: hero
+    label: Hero slides
+    type: file
+    path: public/data/hero.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: meta
+        label: Category / meta
+        type: string
+      - name: desc
+        label: Description
+        type: text
+      - name: color
+        label: Slide color (hex)
+        type: string
+      - name: cutout
+        label: Cutout image
+        type: image
+      - name: size
+        label: Cutout size scale
+        type: number
+
+  - name: hello
+    label: Statement & Hello
+    type: file
+    path: public/data/hello.json
+    fields:
+      - name: photo
+        label: Portrait photo
+        type: image
+      - name: photo_alt
+        label: Photo alt text
+        type: string
+      - name: photo_caption
+        label: Polaroid caption
+        type: string
+      - name: bubble
+        label: Speech bubble text
+        type: string
+      - name: signature
+        label: Signature text
+        type: string
+      - name: statement
+        label: Statement sentence
+        type: text
+      - name: greeting
+        label: Greeting
+        type: string
+      - name: paragraphs
+        label: Bio paragraphs
+        type: text
+        list: true
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: School / program
+            type: string
+          - name: detail
+            label: Degree / detail
+            type: string
+          - name: period
+            label: Period
+            type: string
+      - name: tag_colors
+        label: Tag colors (hex)
+        type: string
+        list: true
+      - name: tag_rows
+        label: Tag rows
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Row label
+            type: string
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+
+  - name: partners
+    label: Where I've worked & learned
+    type: file
+    path: public/data/partners.json
+    fields:
+      - name: row_1
+        label: Top marquee row
+        type: string
+        list: true
+      - name: row_2
+        label: Bottom marquee row
+        type: string
+        list: true
+
+  - name: route
+    label: The route so far
+    type: file
+    path: public/data/route.json
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: note
+        label: Note
+        type: string
+      - name: stops
+        label: Route stops
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: Year
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: detail
+            label: Detail
+            type: string
+          - name: period
+            label: Period
+            type: string
+          - name: work_item
+            label: Linked work folder number (0 for none)
+            type: number
+          - name: color
+            label: Stop color (hex)
+            type: string
+
+  - name: work
+    label: Work folders
+    type: file
+    path: public/data/work.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: period
+        label: Period
+        type: string
+      - name: role
+        label: Role label
+        type: string
+      - name: tagline
+        label: Tagline
+        type: text
+      - name: points
+        label: Bullet points
+        type: object
+        list: true
+        fields:
+          - name: bold
+            label: Lead-in (bold)
+            type: string
+          - name: text
+            label: Description
+            type: text
+      - name: link_label
+        label: Optional button label
+        type: string
+      - name: link_url
+        label: Optional button URL or file path
+        type: string
+      - name: image
+        label: Folder image
+        type: image
+      - name: image_alt
+        label: Image alt text
+        type: string
+      - name: image_focus
+        label: Image focus (object-position)
+        type: string
+      - name: image_ratio
+        label: Image ratio
+        type: select
+        options:
+          values:
+            - wide
+            - "4:3"
+            - square
+      - name: background
+        label: Background color (hex)
+        type: string
+      - name: text_color
+        label: Text color (hex)
+        type: string
+      - name: highlight
+        label: Highlight color (hex)
+        type: string
+      - name: tilt
+        label: Tilt angle (deg)
+        type: number
+
+  - name: help
+    label: How I can help cards
+    type: file
+    path: public/data/help.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: who
+        label: Who it's for
+        type: string
+      - name: where
+        label: Where / context
+        type: string
+      - name: icon
+        label: Icon / emoji
+        type: string
+      - name: image
+        label: Card image
+        type: image
+      - name: image_focus
+        label: Image focus (object-position)
+        type: string
+      - name: role
+        label: Role description
+        type: string
+      - name: stat
+        label: Big stat (leave empty to hide)
+        type: string
+      - name: stat_label
+        label: Stat label
+        type: string
+      - name: button_label
+        label: Button label
+        type: string
+      - name: button_url
+        label: Button URL
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: color
+        label: Card color (hex)
+        type: string
+
+  - name: testimonial
+    label: Testimonial
+    type: file
+    path: public/data/testimonial.json
+    fields:
+      - name: label
+        label: Sticky note label
+        type: string
+      - name: quote
+        label: Quote (leave empty to hide section)
+        type: text
+      - name: name
+        label: Name
+        type: string
+      - name: role
+        label: Role
+        type: string
+
+  - name: skills
+    label: Skills & tools
+    type: file
+    path: public/data/skills.json
+    fields:
+      - name: overview_tools
+        label: Overview tools (Hello section)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: color
+            label: Tile color (hex)
+            type: string
+          - name: logo
+            label: Logo path (optional)
+            type: string
+          - name: letters
+            label: Fallback letters (if no logo)
+            type: string
+      - name: overview_link
+        label: Overview link label
+        type: string
+      - name: sheets
+        label: Skill sheets
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Sheet title
+            type: string
+          - name: wide
+            label: Span full width
+            type: boolean
+          - name: crew_label
+            label: Tools label
+            type: string
+          - name: tools
+            label: Tools
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Name
+                type: string
+              - name: color
+                label: Tile color (hex)
+                type: string
+              - name: logo
+                label: Logo path (optional)
+                type: string
+              - name: letters
+                label: Fallback letters (if no logo)
+                type: string
+          - name: hard_label
+            label: Hard skills label (optional)
+            type: string
+          - name: hard
+            label: Hard skills
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: text
+                label: Description
+                type: text
+          # Nested [label, tooltip] pairs: keep hidden in form view to preserve the exact array structure in JSON.
+          - name: soft
+            label: Soft skills
+            type: string
+            hidden: true
+          - name: badges_label
+            label: Badges label (optional)
+            type: string
+          - name: badges
+            label: Badges
+            type: object
+            list: true
+            fields:
+              - name: big
+                label: Short text
+                type: string
+              - name: label
+                label: Description
+                type: string
+
+  - name: certificates
+    label: Certificates
+    type: file
+    path: public/data/certificates.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: issuer
+        label: Issuer
+        type: string
+      - name: date
+        label: Date
+        type: string
+      - name: detail
+        label: Detail
+        type: text
+      - name: image
+        label: Certificate image
+        type: image
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - "Finance & admin"
+            - "Data & digital"
+            - "Programs & community"
+            - "Career & business"
+            - "Awards & publication"
+      - name: featured
+        label: Featured under All
+        type: boolean
+
+  - name: journey
+    label: The Journey (year scrapbooks)
+    type: file
+    path: public/data/journey.json
+    list: true
+    fields:
+      - name: year
+        label: Year
+        type: number
+      - name: color
+        label: Cover color (hex)
+        type: string
+      - name: cover
+        label: Cover image
+        type: image
+      - name: photos
+        label: Scrapbook pages / photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo / certificate image
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+          - name: pair_with_next
+            label: Pair with next photo on the same page
+            type: boolean
+
+  - name: contact
+    label: Contact buttons
+    type: file
+    path: public/data/contact.json
+    list: true
+    fields:
+      - name: label
+        label: Button label
+        type: string
+      - name: url
+        label: "URL (mailto: or https://)"
+        type: string
