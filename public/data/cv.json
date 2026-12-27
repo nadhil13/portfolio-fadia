@@ -5,14 +5,14 @@
   "meta": "PDF · 2 pages · in Indonesian",
   "open_label": "Open CV ↗",
   "download_label": "Download PDF ↓",
-  "pdf": "/media/cv/CV-Fadia-Salsabil-Arsy-2026.pdf",
+  "pdf": "/media/cv/CV-Fadia-Salsabil-Arsy.pdf",
   "pages": [
     {
-      "image": "/media/cv/cv-2026-page-1.jpg",
+      "image": "/media/cv/cv-dec-2026-page-1.jpg",
       "alt": "CV of Fadia Salsabil Arsy, page 1"
     },
     {
-      "image": "/media/cv/cv-2026-page-2.jpg",
+      "image": "/media/cv/cv-dec-2026-page-2.jpg",
       "alt": "CV of Fadia Salsabil Arsy, page 2"
     }
   ]
