@@ -1635,6 +1635,12 @@
         line-height: 1.48;
       }
 
+      .folder-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 26px;
+      }
+
       .folder-link {
         align-self: flex-start;
         margin-top: 6px;
@@ -6154,6 +6160,12 @@
                     }
                   }
 
+                  const gallery = (Array.isArray(item.gallery) ? item.gallery : []).filter((g) => g && safeUrl(g.image));
+                  if (gallery.length) {
+                    linkHtml += `<button type="button" class="folder-link" data-gallery="${i}">${esc(item.gallery_label || 'SEE PHOTOS ↗')}</button>`;
+                  }
+                  if (linkHtml) linkHtml = `<div class="folder-links">${linkHtml}</div>`;
+
                   const imgHtml = renderImg(item.image, item.image_alt || item.title || '', {
                     style: `object-position:${focus};`,
                   });
@@ -6202,6 +6214,16 @@
           section.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
             btn.addEventListener('click', () => {
               openLightbox(btn.dataset.lightboxSrc, btn.dataset.lightboxCaption || '');
+            });
+          });
+
+          section.querySelectorAll('[data-gallery]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const item = work[Number(btn.dataset.gallery)] || {};
+              openLightbox(
+                (item.gallery || []).map((g) => ({ src: g.image, title: g.caption || item.title || '', meta: '' })),
+                0
+              );
             });
           });
 

@@ -367,6 +367,20 @@ content:
       - name: link_url
         label: Optional button URL or file path
         type: string
+      - name: gallery_label
+        label: Optional gallery button label
+        type: string
+      - name: gallery
+        label: Optional gallery (opens in the viewer)
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: caption
+            label: Caption
+            type: string
       - name: image
         label: Folder image
         type: image

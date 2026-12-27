@@ -87,7 +87,34 @@
     "background": "#5B2A86",
     "text_color": "#FFFFFF",
     "highlight": "#FFD66B",
-    "tilt": 1.5
+    "tilt": 1.5,
+    "gallery_label": "SEE 6 PHOTOS ↗",
+    "gallery": [
+      {
+        "image": "/media/volunteer/drawing-circle.jpg",
+        "caption": "Drawing together in a small group"
+      },
+      {
+        "image": "/media/volunteer/poster.jpg",
+        "caption": "With the finished drawings"
+      },
+      {
+        "image": "/media/volunteer/group.jpg",
+        "caption": "Group photos with the children and volunteers"
+      },
+      {
+        "image": "/media/volunteer/lesson.jpg",
+        "caption": "Sitting with a small group"
+      },
+      {
+        "image": "/media/volunteer/discussion.jpg",
+        "caption": "Alongside a fellow volunteer"
+      },
+      {
+        "image": "/media/volunteer/poster-2.jpg",
+        "caption": "One more with the poster"
+      }
+    ]
   },
   {
     "title": "Kampus Mengajar",
@@ -177,6 +204,33 @@
     "background": "#274E37",
     "text_color": "#FFFFFF",
     "highlight": "#F2C14E",
-    "tilt": 2
+    "tilt": 2,
+    "gallery_label": "SEE REPORT PAGES ↗",
+    "gallery": [
+      {
+        "image": "/media/reports/bbpom-report-cover.jpg",
+        "caption": "BBPOM internship report, cover"
+      },
+      {
+        "image": "/media/reports/bbpom-report-lab-1.jpg",
+        "caption": "BBPOM report: preparing the mobile phase, then sonication"
+      },
+      {
+        "image": "/media/reports/bbpom-report-lab-2.jpg",
+        "caption": "BBPOM report: filling volumetric flasks and measuring pH"
+      },
+      {
+        "image": "/media/reports/lphp-report-cover.jpg",
+        "caption": "LPHP & PAH internship report, cover"
+      },
+      {
+        "image": "/media/reports/lphp-report-fungi.jpg",
+        "caption": "LPHP report: Trichoderma and Beauveria cultures"
+      },
+      {
+        "image": "/media/reports/lphp-report-rice.jpg",
+        "caption": "LPHP report: pest and disease symptoms on rice"
+      }
+    ]
   }
 ]

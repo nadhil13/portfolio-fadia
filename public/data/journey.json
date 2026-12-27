@@ -20,6 +20,21 @@
         "pair_with_next": false
       },
       {
+        "image": "/media/volunteer/drawing-circle.jpg",
+        "caption": "Drawing together",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/volunteer/poster.jpg",
+        "caption": "The finished drawings",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/volunteer/group.jpg",
+        "caption": "Everyone together",
+        "pair_with_next": false
+      },
+      {
         "image": "/media/journey/volunteer-universiti-malaya.jpg",
         "caption": "With the team, Universiti Malaya",
         "pair_with_next": false
@@ -123,6 +138,16 @@
       {
         "image": "/media/journey/bbpom-lab.jpg",
         "caption": "Inside the BBPOM lab",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/reports/bbpom-report-cover.jpg",
+        "caption": "BBPOM internship report",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/reports/lphp-report-cover.jpg",
+        "caption": "LPHP & PAH report",
         "pair_with_next": false
       },
       {
