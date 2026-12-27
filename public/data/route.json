@@ -15,7 +15,7 @@
       "title": "Small business (UMKM)",
       "detail": "Owner-operator",
       "period": "Oct 2020 – Aug 2021",
-      "work_item": 4,
+      "work_item": 5,
       "color": "#BE185D"
     },
     {
@@ -23,7 +23,7 @@
       "title": "Kampus Mengajar, batch 2",
       "detail": "Teacher and treasurer",
       "period": "Aug – Dec 2021",
-      "work_item": 3,
+      "work_item": 4,
       "color": "#C2410C"
     },
     {
@@ -31,7 +31,7 @@
       "title": "BBPOM",
       "detail": "Intern, drug testing lab",
       "period": "Dec 2021 – Jan 2022",
-      "work_item": 5,
+      "work_item": 6,
       "color": "#274E37"
     },
     {
@@ -39,7 +39,7 @@
       "title": "LPHP & PAH",
       "detail": "Intern, plant pest lab",
       "period": "Jul – Aug 2022",
-      "work_item": 5,
+      "work_item": 6,
       "color": "#274E37"
     },
     {
@@ -57,6 +57,14 @@
       "period": "Jan 2024 – now",
       "work_item": 0,
       "color": "#6D3FC0"
+    },
+    {
+      "year": "2025",
+      "title": "International Volunteer",
+      "detail": "Teaching in Kuala Lumpur",
+      "period": "Nov 2024 – Jan 2025",
+      "work_item": 3,
+      "color": "#5B2A86"
     },
     {
       "year": "2025",

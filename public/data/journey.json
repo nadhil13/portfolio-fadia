@@ -2,11 +2,31 @@
   {
     "year": 2025,
     "color": "#0B6E69",
-    "cover": "/media/certificates/admin-general-executive-talenesia-2025.jpg",
+    "cover": "/media/work/volunteer.jpg",
     "photos": [
       {
-        "image": "/media/certificates/international-volunteer-malaysia-2025.jpg",
-        "caption": "January: volunteer program, Malaysia",
+        "image": "/media/work/volunteer.jpg",
+        "caption": "January: lesson in Kuala Lumpur",
+        "pair_with_next": true
+      },
+      {
+        "image": "/media/certificates/international-volunteer-malaysia-participant-2025.jpg",
+        "caption": "January: volunteer certificate",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/journey/volunteer-lesson.jpg",
+        "caption": "Explaining, one slide at a time",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/journey/volunteer-universiti-malaya.jpg",
+        "caption": "With the team, Universiti Malaya",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/journey/volunteer-matic.jpg",
+        "caption": "Team selfies at MaTiC",
         "pair_with_next": false
       },
       {
@@ -84,10 +104,27 @@
     ]
   },
   {
+    "year": 2023,
+    "color": "#274E37",
+    "cover": "/media/certificates/journal-embrio-2023.jpg",
+    "photos": [
+      {
+        "image": "/media/certificates/journal-embrio-2023.jpg",
+        "caption": "First published paper",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
     "year": 2022,
     "color": "#C2410C",
     "cover": "/media/certificates/kampus-mengajar-2-2022.jpg",
     "photos": [
+      {
+        "image": "/media/journey/bbpom-lab.jpg",
+        "caption": "Inside the BBPOM lab",
+        "pair_with_next": false
+      },
       {
         "image": "/media/certificates/kampus-mengajar-2-2022.jpg",
         "caption": "Kampus Mengajar, taught in 2021",

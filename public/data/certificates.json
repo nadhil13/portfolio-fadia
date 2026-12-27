@@ -33,7 +33,7 @@
     "detail": "Two-week online mini course.",
     "image": "/media/certificates/data-analytics-revou-2024.jpg",
     "category": "Data & digital",
-    "featured": true
+    "featured": false
   },
   {
     "title": "Kampus Mengajar, batch 2 (2021)",
@@ -46,11 +46,20 @@
   },
   {
     "title": "International Volunteer, Malaysia Chapter",
-    "issuer": "Youth.ID",
+    "issuer": "Youth Indonesia & Semangat Muda Indonesia Foundation",
     "date": "14–17 Jan 2025",
-    "detail": "Certificate of participation in the program.",
-    "image": "/media/certificates/international-volunteer-malaysia-2025.jpg",
+    "detail": "Participant. Signed by the principal of the Indonesian School of Kuala Lumpur.",
+    "image": "/media/certificates/international-volunteer-malaysia-participant-2025.jpg",
     "category": "Programs & community",
+    "featured": true
+  },
+  {
+    "title": "Journal publication: flavonoids as a botanical pesticide",
+    "issuer": "Jurnal Embrio, vol. 15 no. 1, pp. 36–45",
+    "date": "2023",
+    "detail": "First author. Literature review: Pemanfaatan Flavonoid Sebagai Bahan Pestisida Nabati.",
+    "image": "/media/certificates/journal-embrio-2023.jpg",
+    "category": "Awards & publication",
     "featured": true
   },
   {
@@ -132,15 +141,6 @@
     "detail": "Introductory webinar, not a K3 expert certification.",
     "image": "/media/certificates/webinar-k3-capi-2024.jpg",
     "category": "Career & business",
-    "featured": false
-  },
-  {
-    "title": "Journal publication: flavonoids as a botanical pesticide",
-    "issuer": "Embrio",
-    "date": "2023",
-    "detail": "Original title: Pemanfaatan Flavonoid Sebagai Pestisida Nabati.",
-    "image": "",
-    "category": "Awards & publication",
     "featured": false
   },
   {

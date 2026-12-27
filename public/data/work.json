@@ -60,6 +60,36 @@
     "tilt": -2
   },
   {
+    "title": "International Volunteer",
+    "period": "NOV 2024 – JAN 2025",
+    "role": "KUALA LUMPUR · MALAYSIA",
+    "tagline": "Joined the Malaysia chapter in Kuala Lumpur, 14–17 January 2025.",
+    "points": [
+      {
+        "bold": "Small-group lessons.",
+        "text": "Sat down with children for laptop lessons and drawing activities."
+      },
+      {
+        "bold": "Preparation.",
+        "text": "Prepared learning materials and program evaluation reports."
+      },
+      {
+        "bold": "Feedback.",
+        "text": "Collected participant feedback and suggested improvements to the program."
+      }
+    ],
+    "link_label": "VIEW CERTIFICATE ↗",
+    "link_url": "/media/certificates/international-volunteer-malaysia-participant-2025.jpg",
+    "image": "/media/work/volunteer.jpg",
+    "image_alt": "Fadia smiling during a small-group lesson with another volunteer in Kuala Lumpur",
+    "image_focus": "50% 40%",
+    "image_ratio": "wide",
+    "background": "#5B2A86",
+    "text_color": "#FFFFFF",
+    "highlight": "#FFD66B",
+    "tilt": 1.5
+  },
+  {
     "title": "Kampus Mengajar",
     "period": "AUG – DEC 2021",
     "role": "TEACHER & TREASURER",
@@ -127,21 +157,21 @@
     "points": [
       {
         "bold": "BBPOM.",
-        "text": "Ran dissolution and drug content tests, and compiled results for more than 80 samples a day."
+        "text": "Ran dissolution and drug content tests, including an HPLC assay of metformin tablets, and compiled results for more than 80 samples a day."
       },
       {
         "bold": "LPHP & PAH.",
-        "text": "Observed and identified plant pests, and entered about 85% of the findings into reports."
+        "text": "Identified pests and diseases on rice and fruit crops, and entered about 85% of the findings into reports."
       },
       {
-        "bold": "Field work.",
-        "text": "Helped propagate biological control agents and supported outreach and quality checks."
+        "bold": "Biological control.",
+        "text": "Prepared growth media and counted spores of Trichoderma and Beauveria, two fungi used to protect crops."
       }
     ],
-    "link_label": "",
-    "link_url": "",
+    "link_label": "READ MY PUBLISHED PAPER ↗",
+    "link_url": "https://ojs.unitas-pdg.ac.id/index.php/embrio/article/view/884",
     "image": "/media/work/laboratory.jpg",
-    "image_alt": "Illustration of a laboratory flask",
+    "image_alt": "Amber volumetric flasks in an ultrasonic bath at the BBPOM laboratory",
     "image_focus": "50% 50%",
     "image_ratio": "wide",
     "background": "#274E37",

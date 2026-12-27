@@ -703,6 +703,15 @@
         transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
       }
 
+      /* Narrow desktops: smaller labels stay clear of the front figure */
+      @media (min-width: 761px) and (max-width: 1150px) {
+        .role-btn {
+          font-size: 10px;
+          min-height: 38px;
+          padding: 8px 11px;
+        }
+      }
+
       .role-btn:hover {
         transform: rotate(0deg) translate(-2px, -2px);
         box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.26);
@@ -1373,6 +1382,14 @@
         overflow: visible;
       }
 
+      /* Tablets: narrower cards wrap more, so the sheet needs more height */
+      @media (min-width: 761px) and (max-width: 1150px) {
+        .route-sheet {
+          aspect-ratio: auto;
+          height: 490px;
+        }
+      }
+
       .route-svg {
         position: absolute;
         inset: 0;
@@ -1418,7 +1435,7 @@
         left: 0;
         top: 22px;
         transform: translateX(-50%);
-        width: 210px;
+        width: min(210px, var(--stop-w, 210px));
         text-align: center;
         color: var(--ink);
         text-decoration: none;
@@ -1580,8 +1597,8 @@
 
       .folder-title {
         margin: 0;
-        /* cqi keeps the longest word ("INTERNSHIPS") inside the text column */
-        font-size: min(clamp(34px, 4.6vw, 68px), 10.6cqi);
+        /* --title-fit (set per folder) keeps the longest word inside the text column */
+        font-size: min(clamp(28px, 4.6vw, 68px), var(--title-fit, 10.6cqi));
         line-height: 0.92;
         color: var(--fg);
       }
@@ -4069,7 +4086,7 @@
 
         .route-sheet {
           aspect-ratio: auto;
-          height: clamp(860px, 130vw, 1000px);
+          height: calc(clamp(860px, 130vw, 1000px) * var(--route-scale, 1));
         }
 
         .route-card {
@@ -5056,11 +5073,12 @@
               const x = Math.sin(th) * R + shiftX;
               const depth = (Math.cos(th) + 1) / 2;
               const scale = 0.2 + Math.pow(depth, 2.5) * 0.8;
-              const lift = m ? 0.08 : 0.58 - 0.36 * size;
+              const lift = m ? 0.08 : 0.58 - 0.36 * size + (vw < 1150 ? 0.06 : 0);
               const y = -vh * (Math.pow(Math.sin(th), 2) * lift + (1 - depth) * (m ? 0.05 : 0.1));
               const blur = Math.min(1, (1 - depth) * 2) * 1.2 + Math.max(0, 0.5 - depth) * 3;
               const zIndex = Math.round(depth * 100);
-              const opacity = 0.75 + Math.min(1, depth * 2) * 0.25;
+              // The figure at the very back fades out behind the front one
+              const opacity = (0.75 + Math.min(1, depth * 2) * 0.25) * Math.min(1, depth / 0.3);
               const isFront = depth > 0.9;
 
               const ox = isFront ? leanX : 0;
@@ -5919,7 +5937,7 @@
             if (mobile) {
               return stops.map((_, i) => ({
                 fx: (i % 2 === 0 ? 37 : 57) / (sheet.clientWidth || 335),
-                fy: 0.055 + i * 0.122,
+                fy: ((0.055 + i * 0.122) * 8) / Math.max(8, count),
               }));
             }
             if (count === 8) {
@@ -6003,9 +6021,15 @@
           let currentMode = null;
           const renderRouteGeometry = () => {
             const mobile = window.innerWidth <= 760;
+            sheet.style.setProperty('--route-scale', String(Math.max(8, stops.length) / 8));
+            // Cards never grow wider than the gap between two stops
+            const perRow = Math.max(2, Math.ceil(stops.length / 2));
+            sheet.style.setProperty('--stop-w', `${Math.floor((sheet.clientWidth * 0.74) / (perRow - 1)) - 6}px`);
             // On small screens draw in real pixels so the line always meets the stops
             const W = mobile ? Math.round(sheet.clientWidth) || 335 : 1200;
-            const H = mobile ? Math.round(sheet.clientHeight) || 860 : 500;
+            const H = mobile
+              ? Math.round(sheet.clientHeight) || 860
+              : Math.round((1200 * sheet.clientHeight) / (sheet.clientWidth || 1200)) || 500;
             const fracs = computeStops(mobile);
             const pts = fracs.map((f) => ({ x: f.fx * W, y: f.fy * H }));
             const sheetW = sheet.clientWidth || W;
@@ -6153,7 +6177,7 @@
                                  </div>`
                               : ''
                           }
-                          <h3 class="folder-title wide">${esc(item.title || '')}</h3>
+                          <h3 class="folder-title wide" style="--title-fit: ${Math.min(10.6, 116 / Math.max(1, ...String(item.title || '').split(/\s+/).map((t) => t.length))).toFixed(2)}cqi">${esc(item.title || '')}</h3>
                           ${item.tagline ? `<p class="folder-tagline">${esc(item.tagline)}</p>` : ''}
                           ${pointsHtml}
                           ${linkHtml}

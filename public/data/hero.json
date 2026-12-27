@@ -4,31 +4,31 @@
     "meta": "ADMINISTRATION",
     "desc": "Policy and claims administration at PT Asuransi Umum Videi: verifying documents, reconciling data and coordinating with banks and customers.",
     "color": "#0B6E69",
-    "cutout": "/media/hero/insurance.png",
-    "size": 0.62
+    "cutout": "/media/hero/insurance.webp",
+    "size": 1
   },
   {
     "title": "EDUCATOR & TUTOR",
     "meta": "EDUCATION",
     "desc": "Private tutor for over a year and a Kampus Mengajar teacher, using quizzes, video and interactive media to help students learn on their own.",
     "color": "#C2410C",
-    "cutout": "/media/hero/educator.png",
-    "size": 0.62
+    "cutout": "/media/hero/educator.webp",
+    "size": 1
   },
   {
     "title": "COMMUNITY & VOLUNTEER",
     "meta": "COMMUNITY",
-    "desc": "Runs neighborhood administration in Padang and joined an international volunteer program across Indonesia and Malaysia.",
+    "desc": "Runs neighborhood administration in Padang and taught children in small groups as an international volunteer in Kuala Lumpur.",
     "color": "#6D3FC0",
-    "cutout": "/media/hero/community.png",
-    "size": 0.62
+    "cutout": "/media/hero/community.webp",
+    "size": 1
   },
   {
     "title": "MASTER OF CEREMONY",
     "meta": "EVENTS",
     "desc": "Hosts formal events, backed by public speaking and professional grooming classes.",
     "color": "#BE185D",
-    "cutout": "/media/hero/mc.png",
-    "size": 0.62
+    "cutout": "/media/hero/mc.webp",
+    "size": 1
   }
 ]
