@@ -221,6 +221,12 @@ content:
       - name: cutout_small
         label: Cutout, small version for phones
         type: image
+      - name: cutout_width
+        label: Cutout width in pixels
+        type: number
+      - name: cutout_small_width
+        label: Small version width in pixels
+        type: number
       - name: sticker
         label: Outline and shadow already in the picture (turn off for a plain cutout)
         type: boolean

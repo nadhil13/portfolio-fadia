@@ -4,39 +4,47 @@
     "meta": "ADMINISTRATION",
     "desc": "Policy and claims administration at PT Asuransi Umum Videi: verifying documents, reconciling data and coordinating with banks and customers.",
     "color": "#0B6E69",
-    "cutout": "/media/hero/insurance-sticker.webp",
+    "cutout": "/media/hero/insurance-portrait.webp",
     "size": 1,
-    "cutout_small": "/media/hero/insurance-sticker-sm.webp",
-    "sticker": true
+    "cutout_small": "/media/hero/insurance-portrait-sm.webp",
+    "sticker": true,
+    "cutout_width": 900,
+    "cutout_small_width": 549
   },
   {
     "title": "EDUCATOR & TUTOR",
     "meta": "EDUCATION",
     "desc": "Private tutor for over a year and a Kampus Mengajar teacher, using quizzes, video and interactive media to help students learn on their own.",
     "color": "#C2410C",
-    "cutout": "/media/hero/educator-sticker.webp",
-    "size": 1,
-    "cutout_small": "/media/hero/educator-sticker-sm.webp",
-    "sticker": true
+    "cutout": "/media/hero/educator-portrait.webp",
+    "size": 0.9,
+    "cutout_small": "/media/hero/educator-portrait-sm.webp",
+    "sticker": true,
+    "cutout_width": 937,
+    "cutout_small_width": 571
   },
   {
     "title": "COMMUNITY & VOLUNTEER",
     "meta": "COMMUNITY",
     "desc": "Runs neighborhood administration in Padang and taught children in small groups as an international volunteer in Kuala Lumpur.",
     "color": "#6D3FC0",
-    "cutout": "/media/hero/community-sticker.webp",
+    "cutout": "/media/hero/community-portrait.webp",
     "size": 1,
-    "cutout_small": "/media/hero/community-sticker-sm.webp",
-    "sticker": true
+    "cutout_small": "/media/hero/community-portrait-sm.webp",
+    "sticker": true,
+    "cutout_width": 826,
+    "cutout_small_width": 504
   },
   {
     "title": "MASTER OF CEREMONY",
     "meta": "EVENTS",
     "desc": "Hosts formal events, backed by public speaking and professional grooming classes.",
     "color": "#BE185D",
-    "cutout": "/media/hero/mc-sticker.webp",
+    "cutout": "/media/hero/mc-portrait.webp",
     "size": 1,
-    "cutout_small": "/media/hero/mc-sticker-sm.webp",
-    "sticker": true
+    "cutout_small": "/media/hero/mc-portrait-sm.webp",
+    "sticker": true,
+    "cutout_width": 962,
+    "cutout_small_width": 587
   }
 ]

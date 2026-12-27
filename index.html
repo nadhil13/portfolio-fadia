@@ -347,10 +347,10 @@
         height: 100svh;
         min-height: 620px;
         overflow: hidden;
+        touch-action: pan-y pinch-zoom;
         background-color: var(--accent);
         color: #FBFAF6;
         z-index: 1;
-        transition: --accent 0.9s var(--ease);
       }
 
       .hero-tear {
@@ -5164,10 +5164,29 @@
             </button>`;
         };
 
-        const setAccent = (color) => {
-          if (color && /^#[0-9a-fA-F]{3,8}$/.test(String(color).trim())) {
-            document.documentElement.style.setProperty('--accent', String(color).trim());
-          }
+        // The accent colour reaches the opening section at once; the rest of the page follows
+        // one block at a time once the figures have settled, so the turn never waits for it
+        let accentRun = 0;
+        const paintAccent = (el, color) => {
+          el.style.setProperty('--accent', color);
+          el.style.setProperty('--accent-on-dark', `color-mix(in srgb, ${color} 50%, white)`);
+        };
+        const setAccent = (value) => {
+          const color = String(value || '').trim();
+          if (!/^#[0-9a-fA-F]{3,8}$/.test(color)) return;
+          const run = ++accentRun;
+          const hero = document.getElementById('hero');
+          const main = document.querySelector('main');
+          const blocks = [...document.body.children, ...(main ? main.children : [])].filter(
+            (el) => el !== main && el !== hero && !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(el.tagName)
+          );
+          if (hero) paintAccent(hero, color);
+          const next = () => {
+            if (run !== accentRun || !blocks.length) return;
+            paintAccent(blocks.shift(), color);
+            requestAnimationFrame(next);
+          };
+          setTimeout(next, 1150);
         };
 
         // Deterministic PRNG per element so torn edges stay stable across resize
@@ -5748,9 +5767,6 @@
         };
 
         // Hero section + Roles marquee band
-        const easeInOutCubic = (t) =>
-          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
         const pad2 = (n) => String(n).padStart(2, '0');
 
         const buildHeroAndMarquee = (site, slides) => {
@@ -5802,7 +5818,7 @@
               return src
                 ? `<img class="char${slide.sticker ? ' is-sticker' : ''}" data-index="${i}"${
                     slide.sticker && slide.cutout_small
-                      ? ` srcset="${esc(safeUrl(slide.cutout_small))} 515w, ${esc(src)} 844w" sizes="(max-width: 760px) 27vh, 44vh"`
+                      ? ` srcset="${esc(safeUrl(slide.cutout_small))} ${Number(slide.cutout_small_width) || 515}w, ${esc(src)} ${Number(slide.cutout_width) || 844}w" sizes="(max-width: 760px) 32vh, 52vh"`
                       : ''
                   } src="${esc(src)}" alt="${alt}" decoding="async" draggable="false" />`
                 : '';
@@ -5940,11 +5956,16 @@
 
           let active = 0;
           let pos = 0;
-          let animStartPos = 0;
+          // The circle turns on a spring: a new tap or a swipe takes over from the speed it already has
           let animTargetPos = 0;
-          let animStartTime = 0;
           let isAnimatingPos = false;
-          const POS_DURATION = 1100;
+          let posSpeed = 0;
+          let dragging = false;
+          let landedAt = -1e9;
+          const SPRING = 46;
+          const DAMPING = 10.6;
+          const letters = Array.from(heroEl.querySelectorAll('.name span'));
+          const canHover = window.matchMedia('(hover: hover)').matches;
 
           // Color flood state — keep older floods underneath until the newest finishes so rapid switches never flash
           let floodSeq = 0;
@@ -6052,7 +6073,7 @@
             const vw = window.innerWidth;
             const vh = heroH;
             const m = vw <= 760;
-            const baseH = vh * (m ? 0.52 : vw < 1150 ? 0.72 : 0.84);
+            const baseH = Math.min(vh * (m ? 0.52 : vw < 1150 ? 0.72 : 0.84), m ? Infinity : vw * 0.9);
             let shiftX = 0;
             let R = vw * (m ? 0.34 : 0.25);
             if (!m) {
@@ -6068,6 +6089,8 @@
               R = Math.max(Math.min(R, vw / 2 - cardRight - 20 - halfSide), half + halfSide * 0.2);
               // Narrow desktops: nudge the figures right instead of hiding one
               shiftX = Math.max(0, Math.min(64, cardRight + 8 - (vw / 2 - R - halfSide)));
+              // Upright tablets: move the front figure out from behind the info card
+              shiftX = Math.max(shiftX, Math.min(vw * 0.13, cardRight + 6 - (vw / 2 - half * 0.86)));
             }
 
             // Compute target lean for the front figure on desktop
@@ -6087,6 +6110,12 @@
                 }
               }
             }
+            // Figures tip a little into the turn, and the front one lands softly
+            const tip = Math.max(-6, Math.min(6, posSpeed * 1.9));
+            const since = (now - landedAt) / 1000;
+            const bounce = since < 1 ? 0.028 * Math.exp(-5 * since) * Math.sin(15 * since) : 0;
+            const breath = !m && canHover && !prefersReducedMotion() ? 0.0035 * Math.sin(now / 850) : 0;
+
             leanX += (targetLeanX - leanX) * 0.12;
             leanY += (targetLeanY - leanY) * 0.12;
 
@@ -6117,7 +6146,7 @@
               setStyle(img, 'marginBottom', `${(-pad).toFixed(1)}px`);
               setStyle(img, 'zIndex', String(zIndex));
               setStyle(img, 'opacity', opacity.toFixed(3));
-              setStyle(img, 'transform', `translate3d(calc(-50% + ${(x + ox).toFixed(1)}px), ${(y + oy).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`);
+              setStyle(img, 'transform', `translate3d(calc(-50% + ${(x + ox).toFixed(1)}px), ${(y + oy).toFixed(1)}px, 0) rotate(${(tip * (0.35 + depth * 0.65)).toFixed(2)}deg) scale(${(scale * (isFront ? 1 + bounce * 0.7 - breath * 0.4 : 1)).toFixed(4)}, ${(scale * (isFront ? 1 - bounce + breath : 1)).toFixed(4)})`);
               const nextFilter = sticker
                 ? 'none'
                 : blur > 0.15
@@ -6190,10 +6219,18 @@
             // Shortest way round the circle
             let delta = ((active - pos) % N + N) % N;
             if (delta > N / 2) delta -= N;
-            animStartPos = pos;
             animTargetPos = pos + delta;
-            animStartTime = performance.now();
             isAnimatingPos = true;
+
+            // The big name takes a small dip, letter by letter
+            if (performance.now() > 2200) {
+              letters.forEach((el, k) => {
+                el.animate(
+                  [{ transform: 'translateY(0)' }, { transform: 'translateY(13%)', offset: 0.35 }, { transform: 'translateY(0)' }],
+                  { duration: 620, delay: 90 + k * 45, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }
+                );
+              });
+            }
           };
 
           chars.forEach((img) => {
@@ -6224,39 +6261,69 @@
             }
           });
 
-          // Touch swipe
-          let touchStartX = null;
-          let touchStartY = null;
+          // Swipe: the circle follows the finger, then settles on the nearest role
+          let touch = null;
           heroEl.addEventListener(
             'touchstart',
             (e) => {
-              if (e.touches.length !== 1) return;
-              touchStartX = e.touches[0].clientX;
-              touchStartY = e.touches[0].clientY;
+              const t = e.touches[0];
+              touch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, lastX: t.clientX, lastT: e.timeStamp, v: 0, from: pos, axis: '' } : null;
             },
             { passive: true }
           );
           heroEl.addEventListener(
-            'touchend',
+            'touchmove',
             (e) => {
-              if (touchStartX === null || e.changedTouches.length !== 1) return;
-              const dx = e.changedTouches[0].clientX - touchStartX;
-              const dy = e.changedTouches[0].clientY - touchStartY;
-              touchStartX = null;
-              touchStartY = null;
-              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-                goTo(active + (dx < 0 ? 1 : -1), true);
+              if (!touch || e.touches.length !== 1) return;
+              const t = e.touches[0];
+              const dx = t.clientX - touch.x;
+              const dy = t.clientY - touch.y;
+              if (!touch.axis) {
+                if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+                touch.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+                if (touch.axis === 'x' && !prefersReducedMotion()) {
+                  dragging = true;
+                  touch.x = t.clientX;
+                  touch.from = pos;
+                }
               }
+              if (touch.axis !== 'x') return;
+              const dt = Math.max(1, e.timeStamp - touch.lastT);
+              touch.v = touch.v * 0.6 + ((t.clientX - touch.lastX) / dt) * 0.4;
+              touch.lastX = t.clientX;
+              touch.lastT = e.timeStamp;
+              if (dragging) touch.want = touch.from - Math.max(-1.1, Math.min(1.1, (t.clientX - touch.x) / (window.innerWidth * 0.62)));
             },
             { passive: true }
           );
+          const endTouch = (e) => {
+            if (!touch) return;
+            const { axis, v } = touch;
+            const moved = (e.changedTouches[0]?.clientX ?? touch.lastX) - touch.x;
+            touch = null;
+            dragging = false;
+            if (axis !== 'x') return;
+            const next = Math.abs(moved) > window.innerWidth * 0.2 || Math.abs(v) > 0.35;
+            if (e.type === 'touchend' && next) goTo(active + ((Math.abs(v) > 0.35 ? v : moved) < 0 ? 1 : -1), true);
+            else {
+              let back = ((active - pos) % N + N) % N;
+              if (back > N / 2) back -= N;
+              animTargetPos = pos + back;
+              isAnimatingPos = true;
+            }
+          };
+          heroEl.addEventListener('touchend', endTouch, { passive: true });
+          heroEl.addEventListener('touchcancel', endTouch, { passive: true });
 
-          heroEl.addEventListener('mouseenter', () => { isHovered = true; });
-          heroEl.addEventListener('mouseleave', () => { isHovered = false; });
-          heroEl.addEventListener('focusin', () => { isFocused = true; });
+          // Autoplay waits for a mouse or a keyboard user; a tap on a phone does not stop it for good
+          if (canHover) {
+            heroEl.addEventListener('mouseenter', () => { isHovered = true; });
+            heroEl.addEventListener('mouseleave', () => { isHovered = false; });
+          }
+          heroEl.addEventListener('focusin', (e) => { isFocused = e.target.matches(':focus-visible'); });
           heroEl.addEventListener('focusout', () => {
             setTimeout(() => {
-              isFocused = heroEl.contains(document.activeElement);
+              isFocused = heroEl.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
             }, 0);
           });
           document.addEventListener('visibilitychange', () => {
@@ -6269,23 +6336,40 @@
             { passive: true }
           );
 
-          // Initial orbit layout
+          // Initial orbit layout: the first figure swings in once its picture is ready
+          if (!prefersReducedMotion()) {
+            pos = -0.55;
+            const begin = () => { isAnimatingPos = true; };
+            Promise.resolve(chars[0]?.decode?.()).then(begin, begin);
+          }
           layoutOrbit(pos, performance.now());
+          // Unpack the other pictures early, so the first turn does not stutter
+          chars.slice(1).forEach((img) => img.decode?.().catch(() => {}));
 
           // Register Hero loop on the page-wide single rAF loop
           registerLoop(heroEl, (now, dt) => {
-            if (isAnimatingPos) {
-              const t = Math.min(1, (now - animStartTime) / POS_DURATION);
-              pos = animStartPos + (animTargetPos - animStartPos) * easeInOutCubic(t);
-              if (t >= 1) {
+            const step = Math.min(dt, 0.05);
+            if (dragging && touch?.want !== undefined) {
+              const before = pos;
+              pos += (touch.want - pos) * (1 - Math.exp(-28 * step));
+              if (step > 0) posSpeed = posSpeed * 0.7 + ((pos - before) / step) * 0.3;
+            } else if (isAnimatingPos) {
+              for (let left = step; left > 1e-5; left -= 0.008) {
+                const h = Math.min(left, 0.008);
+                posSpeed += ((animTargetPos - pos) * SPRING - posSpeed * DAMPING) * h;
+                pos += posSpeed * h;
+              }
+              if (Math.abs(animTargetPos - pos) < 0.02 && now - landedAt > 700 && Math.abs(posSpeed) > 0.05) landedAt = now;
+              if (Math.abs(animTargetPos - pos) < 0.0006 && Math.abs(posSpeed) < 0.004) {
                 pos = active;
+                posSpeed = 0;
                 isAnimatingPos = false;
               }
             }
 
             layoutOrbit(pos, now);
 
-            if (!isHovered && !isFocused && !isHidden && !prefersReducedMotion()) {
+            if (!isHovered && !isFocused && !isHidden && !dragging && !prefersReducedMotion()) {
               autoElapsed += dt * 1000;
               if (progressFill) {
                 progressFill.style.transform = `scaleX(${Math.min(1, autoElapsed / AUTOPLAY_MS).toFixed(4)})`;
