@@ -4,7 +4,7 @@ Needs Pillow (pip install pillow). Images without small versions still work; the
 import json, os
 from PIL import Image, ImageOps
 
-ROOT, SKIP, WIDTHS = 'public/media', {'_sm', 'hero', 'ui'}, (480, 960)
+ROOT, SKIP, WIDTHS = 'public/media', {'_sm', 'hero', 'ui'}, (200, 480, 960)
 out = {}
 for folder, dirs, files in os.walk(ROOT):
     dirs[:] = [d for d in dirs if d not in SKIP]

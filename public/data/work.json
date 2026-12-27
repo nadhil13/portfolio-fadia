@@ -77,6 +77,10 @@
       {
         "image": "/media/videi/office-visit.webp",
         "caption": "One more with the team"
+      },
+      {
+        "image": "/media/videi/coffee-break.webp",
+        "caption": "Coffee break"
       }
     ]
   },
@@ -150,6 +154,14 @@
         "caption": "With the finished drawings"
       },
       {
+        "image": "/media/journey/volunteer-lesson.jpg",
+        "caption": "Explaining, one slide at a time"
+      },
+      {
+        "image": "/media/work/volunteer.jpg",
+        "caption": "Small-group lesson with a fellow volunteer"
+      },
+      {
         "image": "/media/volunteer/group.jpg",
         "caption": "Group photos with the children and volunteers"
       },
@@ -196,6 +208,14 @@
       {
         "image": "/media/volunteer/with-the-president.webp",
         "caption": "After the ceremony"
+      },
+      {
+        "image": "/media/journey/volunteer-universiti-malaya.jpg",
+        "caption": "With the team at Universiti Malaya"
+      },
+      {
+        "image": "/media/journey/volunteer-matic.jpg",
+        "caption": "Team selfies at MaTiC"
       }
     ]
   },

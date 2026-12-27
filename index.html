@@ -64,11 +64,10 @@
         margin: 0;
         color: var(--ink);
         background-color: var(--paper);
-        background-image:
-          linear-gradient(to right, var(--grid) 1px, transparent 1px),
-          linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
-          url('/media/ui/paper.webp');
-        background-size: 26px 26px, 26px 26px, 800px 800px;
+        /* Paper and its 26px grid in one picture */
+        background-image: url('/media/ui/paper-grid.webp');
+        background-image: image-set(url('/media/ui/paper-grid.webp') 1x, url('/media/ui/paper-grid-2x.webp') 2x);
+        background-size: 780px 780px;
         font-family: 'Archivo', sans-serif;
         overflow-x: clip;
         -webkit-font-smoothing: antialiased;
@@ -218,6 +217,14 @@
         padding: 70px 0;
       }
 
+      .torn-paper {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--ink);
+        pointer-events: none;
+      }
+
       .band:empty {
         display: none;
       }
@@ -344,6 +351,17 @@
         color: #FBFAF6;
         z-index: 1;
         transition: --accent 0.9s var(--ease);
+      }
+
+      .hero-tear {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 16px;
+        z-index: 7;
+        background: var(--paper) url('/media/ui/paper.webp') 0 0 / 800px 800px;
+        pointer-events: none;
       }
 
       .hero-flood-layer {
@@ -764,8 +782,9 @@
       .marquee-strip {
         width: 112vw;
         margin-left: -6vw;
+        position: relative;
+        z-index: 0;
         transform: rotate(-3deg);
-        background: var(--ink);
         color: var(--paper);
         padding: 46px 0;
         overflow: hidden;
@@ -1129,20 +1148,72 @@
         color: var(--ink-soft);
       }
 
-      .edu-link {
+      /* Gallery button with photos peeking out */
+      .peek {
         align-self: flex-start;
-        margin-top: 4px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        margin-top: 6px;
         padding: 6px 0;
         border: 0;
         background: none;
+        color: inherit;
         font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .peek-row {
+        display: flex;
+        align-items: center;
+        padding-left: 4px;
+      }
+
+      .peek-pic {
+        width: 54px;
+        height: 54px;
+        margin-right: -9px;
+        padding: 3px;
+        background: #ffffff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+        transform: rotate(var(--r, 0deg));
+        transition: transform 0.22s var(--ease);
+      }
+
+      .peek-pic img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .peek:hover .peek-pic {
+        transform: rotate(0deg) translateY(-4px);
+      }
+
+      .peek-more {
+        margin-left: 18px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .peek-label {
         font-size: 13px;
         font-weight: 800;
-        color: var(--accent);
         text-decoration: underline;
+        text-decoration-color: var(--accent);
         text-decoration-thickness: 2px;
         text-underline-offset: 4px;
-        cursor: pointer;
+      }
+
+      .folder-left .peek-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration-color: var(--hl);
       }
 
       .edu-period {
@@ -1293,6 +1364,8 @@
         margin-top: 0;
         padding: 90px 20px 100px;
         text-align: center;
+        background: transparent;
+        overflow-x: clip;
       }
 
       .partners-head {
@@ -1403,15 +1476,34 @@
       }
 
       .route-sheet-shadow {
+        position: relative;
+        z-index: 0;
         margin-top: 40px;
-        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.12)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.06));
+      }
+
+      .route-paper {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .route-paper::before {
+        content: '';
+        position: absolute;
+        inset: 12px 3px 11px;
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.13), 0 3px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .route-paper .torn-paper {
+        z-index: 0;
+        background: #FBFAF6;
       }
 
       .route-sheet {
         position: relative;
         width: 100%;
         aspect-ratio: 1200 / 500;
-        background: #FBFAF6;
         overflow: visible;
       }
 
@@ -1431,6 +1523,19 @@
         display: block;
         pointer-events: none;
         overflow: visible;
+      }
+
+      .route-plane {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 26px;
+        margin: -13px 0 0 -15px;
+        transform-origin: 15px 13px;
+        pointer-events: none;
+        z-index: 1;
+        will-change: transform;
       }
 
       .route-stops {
@@ -1596,7 +1701,7 @@
         min-height: 420px;
         background: var(--bg);
         color: var(--fg);
-        box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.35), 0 14px 34px -18px rgba(0, 0, 0, 0.28);
+        box-shadow: 0 -3px 8px -4px rgba(0, 0, 0, 0.3), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
       }
 
       .folder-left {
@@ -1705,7 +1810,7 @@
         max-width: 520px;
         background: #ffffff;
         padding: 6px;
-        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34), 0 4px 10px rgba(0, 0, 0, 0.18);
+        box-shadow: 0 12px 22px rgba(0, 0, 0, 0.34);
         transform: rotate(var(--tilt, 0deg));
       }
 
@@ -1998,6 +2103,9 @@
 
       /* Let's Connect (#contact) & Mascot */
       .contact-band {
+        isolation: isolate;
+        background: transparent;
+        overflow-x: clip;
         position: relative;
         overflow: hidden;
         padding: 120px 5vw 110px;
@@ -4363,8 +4471,7 @@
 
       /* Comfortable tap targets on touch screens */
       @media (pointer: coarse) {
-        .folder-link,
-        .edu-link {
+        .folder-link {
           padding-top: 11px;
           padding-bottom: 11px;
           margin-top: 0;
@@ -4408,11 +4515,11 @@
     </header>
 
     <main id="main">
-      <section id="hero" class="hero" data-torn="bottom" data-section="hero" tabindex="0" aria-roledescription="carousel" aria-label="Featured roles"></section>
+      <section id="hero" class="hero" data-section="hero" tabindex="0" aria-roledescription="carousel" aria-label="Featured roles"></section>
       <div id="marquee" class="band marquee-band" data-section="hero"></div>
       <section id="statement" class="statement" data-section="hello"></section>
       <section id="hello" class="sec" data-section="hello"></section>
-      <section id="partners" class="band partners-band" data-torn="both" data-section="partners"></section>
+      <section id="partners" class="band partners-band" data-section="partners"></section>
       <section id="route" class="sec" data-section="route"></section>
       <section id="work" class="sec" data-section="work"></section>
       <section id="cv" class="sec" data-section="cv" hidden></section>
@@ -4422,7 +4529,7 @@
       <section id="cta" data-section="site"></section>
       <section id="certificates" class="sec" data-section="certificates"></section>
       <section id="journey" class="sec" data-section="journey"></section>
-      <section id="contact" class="band contact-band" data-torn="top" data-section="contact"></section>
+      <section id="contact" class="band contact-band" data-section="contact"></section>
     </main>
 
     <footer class="site-footer" id="site-footer">
@@ -4531,6 +4638,22 @@
           return `<img${srcsetFor(src, opts.sizes)} src="${esc(safeSrc)}" alt="${safeAlt}"${className}${style}${width}${height}${lazy}${decoding} />`;
         };
 
+        // Button that opens a gallery: a few photos peek out, plus how many more there are
+        const galleryButton = (items, label, attr) => {
+          const list = items.filter((g) => g && safeUrl(g.image));
+          if (!list.length) return '';
+          const shown = list.slice(0, 4);
+          const rest = list.length - shown.length;
+          return `
+            <button type="button" class="peek" ${attr}>
+              <span class="peek-row" aria-hidden="true">
+                ${shown.map((g, n) => `<span class="peek-pic" style="--r:${[-4, 3, -2, 4][n]}deg">${renderImg(g.image, '', { sizes: '72px' })}</span>`).join('')}
+                ${rest > 0 ? `<span class="peek-more">+${rest}</span>` : ''}
+              </span>
+              <span class="peek-label">${esc(label)}</span>
+            </button>`;
+        };
+
         const setAccent = (color) => {
           if (color && /^#[0-9a-fA-F]{3,8}$/.test(String(color).trim())) {
             document.documentElement.style.setProperty('--accent', String(color).trim());
@@ -4555,6 +4678,8 @@
           };
         };
 
+        // Elements with moving content keep their torn shape on a still .torn-paper layer behind it,
+        // so the browser never has to cut the shape out again while things move
         const computeTornPolygon = (el) => {
           const mode = el.getAttribute('data-torn');
           if (!mode) return;
@@ -5013,6 +5138,7 @@
               ${buttonsHtml}
             </div>
             <div class="roles" id="hero-roles">${rolesHtml}</div>
+            <div class="hero-tear" data-torn="top" aria-hidden="true"></div>
           `;
 
           // Globe meridians on a canvas: far cheaper to animate than SVG shapes
@@ -5032,7 +5158,10 @@
             globeCanvas.height = size;
             globeLast = 0;
           };
+          let lastScroll = -1000;
+          window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
           const drawGlobe = (rot, now) => {
+            if (globeLast && now - lastScroll < 140) return;
             // 30 frames a second is plenty for a slow spin
             if (globeLast && now - globeLast < 30 && rot !== globePos) return;
             globeLast = now;
@@ -5450,7 +5579,8 @@
             }
 
             marqueeEl.innerHTML = `
-              <div class="marquee-strip" data-torn="both">
+              <div class="marquee-strip">
+                <div class="torn-paper" data-torn="both"></div>
                 <div class="marquee-track">
                   <div class="marquee-group">${groupMarkup}</div>
                   <div class="marquee-group" aria-hidden="true">${groupMarkup}</div>
@@ -5563,7 +5693,7 @@
                          ${e.detail ? `<span class="edu-detail">${esc(e.detail)}</span>` : ''}
                          ${
                            Array.isArray(e.gallery) && e.gallery.length
-                             ? `<button type="button" class="edu-link" data-edu-gallery="${i}">${esc(e.gallery_label || 'See photos ↗')}</button>`
+                             ? galleryButton(e.gallery, e.gallery_label || 'See photos ↗', `data-edu-gallery="${i}"`)
                              : ''
                          }
                        </div>
@@ -5803,6 +5933,7 @@
           };
 
           el.innerHTML = `
+            <div class="torn-paper" data-torn="both" aria-hidden="true"></div>
             <div class="partners-head reveal">
               ${title ? `<h2 class="h partners-title">${esc(title)}</h2>` : ''}
               ${note ? `<p class="partners-note hand">${esc(note)}</p>` : ''}
@@ -5877,7 +6008,19 @@
           const prevBtn = lightboxEl.querySelector('.lightbox-prev');
           const nextBtn = lightboxEl.querySelector('.lightbox-next');
 
-          img.src = safeUrl(item.src);
+          const viewSrc = (it) => {
+            const key = `/${asset(it?.src)}`;
+            const small = window.innerWidth <= 760 && (thumbs[key]?.sizes || []).includes(960);
+            return small ? safeUrl(`/media/_sm/960/${key.replace(/^\/media\//, '').replace(/\.[a-z]+$/i, '.webp')}`) : safeUrl(it?.src);
+          };
+          img.src = viewSrc(item);
+          if (lbItems.length > 1) {
+            [1, -1].forEach((d) => {
+              const next = new Image();
+              next.decoding = 'async';
+              next.src = viewSrc(lbItems[(lbIndex + d + lbItems.length) % lbItems.length]);
+            });
+          }
           img.alt = item.title || 'Preview';
           titleEl.textContent = item.title || '';
           titleEl.hidden = !item.title;
@@ -6022,8 +6165,13 @@
               ${note ? `<p class="sec-note">${esc(note)}</p>` : ''}
             </div>
             <div class="route-sheet-shadow reveal">
-              <div class="route-sheet" id="route-sheet" data-torn="both">
+              <div class="route-paper" aria-hidden="true"><div class="torn-paper" data-torn="both"></div></div>
+              <div class="route-sheet" id="route-sheet">
                 <svg class="route-svg" id="route-svg" aria-hidden="true"></svg>
+                <svg class="route-plane" id="route-plane" viewBox="-15 -13 34 26" aria-hidden="true">
+                  <polygon points="15,0 -11,-10 -5,0 -11,10" fill="#F2C14E" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+                  <line x1="-5" y1="0" x2="14" y2="0" stroke="#111111" stroke-width="2" />
+                </svg>
                 <ol class="route-stops" id="route-stops">
                   ${stops
                     .map((s, i) => {
@@ -6170,17 +6318,27 @@
               const denom = vh * 0.15 + rect.height;
               p = Math.max(0, Math.min(1, (vh * 0.75 - rect.top) / Math.max(1, denom)));
             }
-            maskPathEl.style.strokeDashoffset = (totalLen * (1 - p)).toFixed(2);
-            if (planeGroup) {
-              const dist = totalLen * p;
-              const pt = maskPathEl.getPointAtLength(dist);
-              const ptA = maskPathEl.getPointAtLength(Math.max(0, dist - 2));
-              const ptB = maskPathEl.getPointAtLength(Math.min(totalLen, dist + 2));
-              const deg = (Math.atan2(ptB.y - ptA.y, ptB.x - ptA.x) * 180) / Math.PI;
-              planeGroup.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+            // Draw whole dashes only; nothing repaints until the next dash is due
+            const dash = Math.floor((totalLen * p) / 14);
+            if (dash !== lastDash) {
+              lastDash = dash;
+              maskPathEl.style.strokeDasharray = `${'3 11 '.repeat(dash)}0 ${Math.ceil(totalLen) + 20}`;
+            }
+            if (planeGroup && routePoints.length) {
+              const at = p * (routePoints.length - 1);
+              const a = routePoints[Math.floor(at)];
+              const b = routePoints[Math.min(routePoints.length - 1, Math.floor(at) + 1)];
+              const f = at - Math.floor(at);
+              const k = routeScale;
+              const x = (a.x + (b.x - a.x) * f) * k;
+              const y = (a.y + (b.y - a.y) * f) * k;
+              planeGroup.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${a.deg.toFixed(1)}deg)`;
             }
           };
 
+          let lastDash = -1;
+          let routePoints = [];
+          let routeScale = 1;
           let currentMode = null;
           const renderRouteGeometry = () => {
             const mobile = window.innerWidth <= 760;
@@ -6206,32 +6364,30 @@
               }
             });
 
+            routeScale = (sheet.clientWidth || W) / W;
             const mode = `${W}x${H}`;
             if (currentMode === mode) return;
             currentMode = mode;
 
             svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
             const d = buildPathD(pts, mobile);
-            const maskId = `route-mask-${mobile ? 'm' : 'd'}`;
-
             svg.innerHTML = `
-              <defs>
-                <mask id="${maskId}" maskUnits="userSpaceOnUse" x="-200" y="-100" width="${W + 400}" height="${H + 200}">
-                  <path id="route-mask-path" d="${d}" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
-                </mask>
-              </defs>
               <path d="${d}" fill="none" stroke="#111111" stroke-opacity="0.16" stroke-width="3.5" stroke-dasharray="3 11" stroke-linecap="round" />
-              <path d="${d}" fill="none" stroke="#111111" stroke-width="3.5" stroke-dasharray="3 11" stroke-linecap="round" mask="url(#${maskId})" />
-              <g id="route-plane">
-                <polygon points="15,0 -11,-10 -5,0 -11,10" fill="#F2C14E" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
-                <line x1="-5" y1="0" x2="14" y2="0" stroke="#111111" stroke-width="2" />
-              </g>
+              <path id="route-line" d="${d}" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
             `;
 
-            maskPathEl = svg.querySelector('#route-mask-path');
-            planeGroup = svg.querySelector('#route-plane');
+            maskPathEl = svg.querySelector('#route-line');
+            planeGroup = section.querySelector('#route-plane');
             totalLen = maskPathEl.getTotalLength();
-            maskPathEl.style.strokeDasharray = `${totalLen.toFixed(2)}`;
+            lastDash = -1;
+            routePoints = [];
+            for (let n = 0; n <= 360; n++) {
+              const dist = (totalLen * n) / 360;
+              const pt = maskPathEl.getPointAtLength(dist);
+              const ptA = maskPathEl.getPointAtLength(Math.max(0, dist - 2));
+              const ptB = maskPathEl.getPointAtLength(Math.min(totalLen, dist + 2));
+              routePoints.push({ x: pt.x, y: pt.y, deg: (Math.atan2(ptB.y - ptA.y, ptB.x - ptA.x) * 180) / Math.PI });
+            }
             updateRouteProgress();
           };
 
@@ -6318,10 +6474,8 @@
                   }
 
                   const gallery = (Array.isArray(item.gallery) ? item.gallery : []).filter((g) => g && safeUrl(g.image));
-                  if (gallery.length) {
-                    linkHtml += `<button type="button" class="folder-link" data-gallery="${i}">${esc(item.gallery_label || 'SEE PHOTOS ↗')}</button>`;
-                  }
                   if (linkHtml) linkHtml = `<div class="folder-links">${linkHtml}</div>`;
+                  linkHtml += galleryButton(gallery, item.gallery_label || 'SEE PHOTOS ↗', `data-gallery="${i}"`);
 
                   const imgHtml = renderImg(item.image, item.image_alt || item.title || '', {
                     sizes: '(max-width: 760px) 62vw, 520px',
@@ -6388,19 +6542,21 @@
           const folders = Array.from(section.querySelectorAll('.folder'));
 
           // Disable sticky on any folder taller than the remaining viewport below its sticky offset
+          let stickyStep = 46;
           const checkStickyFit = () => {
-            const disableAll = window.innerWidth <= 900;
+            // Tighten the stack on short screens; if it still cannot fit, let every folder scroll normally
+            const tallest = Math.max(...folders.map((f) => f.querySelector('.folder-panel')?.offsetHeight || 0));
+            const room = (window.innerHeight - 84 - tallest) / Math.max(1, total - 1);
+            stickyStep = Math.min(46, Math.floor(room));
+            const off = window.innerWidth <= 900 || stickyStep < 12;
             folders.forEach((f, i) => {
-              if (disableAll) {
-                f.classList.add('is-unsticky');
+              f.classList.toggle('is-unsticky', off);
+              if (off) {
                 f.style.transform = '';
-                return;
+                f._scale = '';
+              } else {
+                f.style.setProperty('--sticky-top', `${84 + i * stickyStep}px`);
               }
-              const panel = f.querySelector('.folder-panel');
-              const stickyTop = 84 + i * 46;
-              const tooTall = panel && panel.offsetHeight > window.innerHeight - stickyTop;
-              f.classList.toggle('is-unsticky', Boolean(tooTall));
-              if (tooTall) f.style.transform = '';
             });
           };
 
@@ -6410,20 +6566,21 @@
               folders.forEach((f) => { f.style.transform = ''; });
               return;
             }
+            // Read every position first, then write, so the browser lays out the page once
+            const tops = folders.map((f) => f.getBoundingClientRect().top);
+            const span = Math.max(220, window.innerHeight * 0.55);
             folders.forEach((f, i) => {
-              if (i === total - 1 || f.classList.contains('is-unsticky')) {
-                f.style.transform = '';
-                return;
+              let value = '';
+              if (i !== total - 1 && !f.classList.contains('is-unsticky')) {
+                const dist = tops[i + 1] - (84 + i * stickyStep);
+                const t = Math.max(0, Math.min(1, 1 - dist / span));
+                const scale = 1 - (total - 1 - i) * 0.02 * t;
+                value = scale < 0.999 ? `scale(${scale.toFixed(4)})` : '';
               }
-              const next = folders[i + 1];
-              const stickyTop = 84 + i * 46;
-              const nextTop = next.getBoundingClientRect().top;
-              const dist = nextTop - stickyTop;
-              const span = Math.max(220, window.innerHeight * 0.55);
-              const t = Math.max(0, Math.min(1, 1 - dist / span));
-              const targetScale = 1 - (total - 1 - i) * 0.02;
-              const scale = 1 - (1 - targetScale) * t;
-              f.style.transform = scale < 0.999 ? `scale(${scale.toFixed(4)})` : '';
+              if (f._scale !== value) {
+                f._scale = value;
+                f.style.transform = value;
+              }
             });
           };
 
@@ -7760,6 +7917,7 @@
 
           section.hidden = false;
           section.innerHTML = `
+            <div class="torn-paper" data-torn="top" aria-hidden="true"></div>
             <div class="contact-inner">
               ${title ? `<h2 class="h contact-title reveal">${esc(title)}</h2>` : ''}
               ${note ? `<p class="contact-note reveal">${esc(note)}</p>` : ''}
