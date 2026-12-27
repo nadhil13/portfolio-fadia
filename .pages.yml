@@ -218,6 +218,12 @@ content:
       - name: cutout
         label: Cutout image
         type: image
+      - name: cutout_small
+        label: Cutout, small version for phones
+        type: image
+      - name: sticker
+        label: Outline and shadow already in the picture (turn off for a plain cutout)
+        type: boolean
       - name: size
         label: Cutout size scale
         type: number
@@ -266,6 +272,20 @@ content:
           - name: period
             label: Period
             type: string
+          - name: gallery_label
+            label: Optional photo button label
+            type: string
+          - name: gallery
+            label: Optional photos (open in the viewer)
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Image
+                type: image
+              - name: caption
+                label: Caption
+                type: string
       - name: tag_colors
         label: Tag colors (hex)
         type: string

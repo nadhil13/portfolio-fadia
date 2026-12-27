@@ -20,14 +20,65 @@
     ],
     "link_label": "",
     "link_url": "",
-    "image": "/media/work/videi.jpg",
-    "image_alt": "Illustration of a checked document",
+    "image": "/media/work/videi-team.webp",
+    "image_alt": "Fadia with the PT Asuransi Umum Videi team in the office",
     "image_focus": "50% 50%",
     "image_ratio": "wide",
     "background": "#0B6E69",
     "text_color": "#FFFFFF",
     "highlight": "#FFD66B",
-    "tilt": 2
+    "tilt": 2,
+    "gallery_label": "SEE TEAM PHOTOS ↗",
+    "gallery": [
+      {
+        "image": "/media/videi/anniversary-2026.webp",
+        "caption": "Company anniversary, 12 June 2026"
+      },
+      {
+        "image": "/media/videi/office-team.webp",
+        "caption": "With the team at the office"
+      },
+      {
+        "image": "/media/videi/office-meeting.webp",
+        "caption": "Team meeting"
+      },
+      {
+        "image": "/media/videi/insurance-day-2025.webp",
+        "caption": "Insurance Day 2025"
+      },
+      {
+        "image": "/media/videi/insurance-day-2025-b.webp",
+        "caption": "Insurance Day 2025, with the crew"
+      },
+      {
+        "image": "/media/videi/insurance-day-2025-c.webp",
+        "caption": "Insurance Day 2025, warming up"
+      },
+      {
+        "image": "/media/videi/badminton-2025.webp",
+        "caption": "AAUI Padang badminton competition, 20 September 2025"
+      },
+      {
+        "image": "/media/videi/badminton-2026.webp",
+        "caption": "AAUI Padang badminton tournament, 24 October 2026"
+      },
+      {
+        "image": "/media/videi/team-lunch.webp",
+        "caption": "Out with the team"
+      },
+      {
+        "image": "/media/videi/office-group.webp",
+        "caption": "Office group photo"
+      },
+      {
+        "image": "/media/videi/office-lounge.webp",
+        "caption": "A quiet moment at the office"
+      },
+      {
+        "image": "/media/videi/office-visit.webp",
+        "caption": "One more with the team"
+      }
+    ]
   },
   {
     "title": "Private Tutor",
@@ -88,7 +139,7 @@
     "text_color": "#FFFFFF",
     "highlight": "#FFD66B",
     "tilt": 1.5,
-    "gallery_label": "SEE 6 PHOTOS ↗",
+    "gallery_label": "SEE PHOTOS ↗",
     "gallery": [
       {
         "image": "/media/volunteer/drawing-circle.jpg",
@@ -113,6 +164,38 @@
       {
         "image": "/media/volunteer/poster-2.jpg",
         "caption": "One more with the poster"
+      },
+      {
+        "image": "/media/volunteer/certificate-handover.webp",
+        "caption": "Receiving the certificate in Kuala Lumpur"
+      },
+      {
+        "image": "/media/volunteer/certificates-group.webp",
+        "caption": "Certificates for the whole group"
+      },
+      {
+        "image": "/media/volunteer/conference-smile.webp",
+        "caption": "At the conference table"
+      },
+      {
+        "image": "/media/volunteer/conference-notes.webp",
+        "caption": "Taking notes"
+      },
+      {
+        "image": "/media/volunteer/conference-listening.webp",
+        "caption": "Listening in"
+      },
+      {
+        "image": "/media/volunteer/conference-table.webp",
+        "caption": "Between sessions"
+      },
+      {
+        "image": "/media/volunteer/conference-portrait.webp",
+        "caption": "Portrait from the program"
+      },
+      {
+        "image": "/media/volunteer/with-the-president.webp",
+        "caption": "After the ceremony"
       }
     ]
   },

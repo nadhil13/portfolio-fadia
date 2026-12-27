@@ -1,5 +1,22 @@
 [
   {
+    "year": 2026,
+    "color": "#BE185D",
+    "cover": "/media/videi/anniversary-2026.webp",
+    "photos": [
+      {
+        "image": "/media/videi/anniversary-2026.webp",
+        "caption": "June: company anniversary",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/videi/badminton-2026.webp",
+        "caption": "October: AAUI badminton",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
     "year": 2025,
     "color": "#0B6E69",
     "cover": "/media/work/volunteer.jpg",
@@ -35,6 +52,16 @@
         "pair_with_next": false
       },
       {
+        "image": "/media/volunteer/certificate-handover.webp",
+        "caption": "January: certificate received",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/volunteer/conference-smile.webp",
+        "caption": "At the conference table",
+        "pair_with_next": false
+      },
+      {
         "image": "/media/journey/volunteer-universiti-malaya.jpg",
         "caption": "With the team, Universiti Malaya",
         "pair_with_next": false
@@ -52,6 +79,16 @@
       {
         "image": "/media/certificates/admin-general-executive-talenesia-2025.jpg",
         "caption": "May: passed General Executive",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/videi/insurance-day-2025.webp",
+        "caption": "Insurance Day 2025",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/videi/badminton-2025.webp",
+        "caption": "September: AAUI badminton",
         "pair_with_next": false
       }
     ]
@@ -121,8 +158,33 @@
   {
     "year": 2023,
     "color": "#274E37",
-    "cover": "/media/certificates/journal-embrio-2023.jpg",
+    "cover": "/media/graduation/sash.webp",
     "photos": [
+      {
+        "image": "/media/graduation/sash.webp",
+        "caption": "Bachelor of Biology!",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/graduation/staircase.webp",
+        "caption": "Fadia Salsabil Arsy, S.Si",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/graduation/laughing.webp",
+        "caption": "Cap on, all smiles",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/graduation/medal.webp",
+        "caption": "With the medal",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/graduation/steps.webp",
+        "caption": "Down the stairs",
+        "pair_with_next": false
+      },
       {
         "image": "/media/certificates/journal-embrio-2023.jpg",
         "caption": "First published paper",

@@ -17,6 +17,11 @@
       content="Portfolio of Fadia Salsabil Arsy: general insurance administration, teaching, community work and event hosting."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fadia-salsabil-arsy.vercel.app/" />
+    <meta property="og:image" content="https://fadia-salsabil-arsy.vercel.app/media/ui/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -43,8 +48,6 @@
         --ink-soft: rgba(17, 17, 17, 0.68);
         --grid: rgba(17, 17, 17, 0.07);
         --ease: cubic-bezier(0.65, 0.05, 0.25, 1);
-        --crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .01' numOctaves='5' seed='7' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ffffff' surfaceScale='2.4' result='light'%3E%3CfeDistantLight azimuth='50' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23crumple)'/%3E%3C/svg%3E");
-        transition: --accent 0.9s var(--ease);
       }
 
       *,
@@ -64,9 +67,8 @@
         background-image:
           linear-gradient(to right, var(--grid) 1px, transparent 1px),
           linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
-          var(--crumple);
+          url('/media/ui/paper.webp');
         background-size: 26px 26px, 26px 26px, 800px 800px;
-        background-blend-mode: normal, normal, multiply;
         font-family: 'Archivo', sans-serif;
         overflow-x: clip;
         -webkit-font-smoothing: antialiased;
@@ -341,6 +343,7 @@
         background-color: var(--accent);
         color: #FBFAF6;
         z-index: 1;
+        transition: --accent 0.9s var(--ease);
       }
 
       .hero-flood-layer {
@@ -355,10 +358,8 @@
         inset: 0;
         z-index: 1;
         pointer-events: none;
-        background-image: var(--crumple);
+        background-image: url('/media/ui/crumple.webp');
         background-size: 800px 800px;
-        mix-blend-mode: multiply;
-        opacity: 0.35;
         contain: strict;
       }
 
@@ -369,7 +370,6 @@
         bottom: 3vh;
         width: min(52vw, 68vh, 760px);
         aspect-ratio: 1;
-        background: color-mix(in srgb, var(--accent) 74%, black);
         z-index: 2;
         pointer-events: none;
         transform: translateX(-50%) scale(0.6);
@@ -377,6 +377,18 @@
         animation: globe-in 1.2s var(--ease) 0.35s forwards;
       }
 
+      /* The torn disc stays still; only the meridians on top of it move */
+      .patch-face {
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--accent) 74%, black);
+      }
+
+      .patch canvas {
+        will-change: transform;
+      }
+
+      .patch canvas,
       .patch svg {
         position: absolute;
         inset: 0;
@@ -385,7 +397,7 @@
         display: block;
       }
 
-      .patch::after {
+      .patch-face::after {
         content: '';
         position: absolute;
         inset: 0;
@@ -488,6 +500,11 @@
         user-select: none;
         -webkit-user-drag: none;
         will-change: transform, opacity;
+      }
+
+      /* Stickers have their outline and shadow in the picture, with 6% room around the figure */
+      .orbit .char.is-sticker {
+        transform-origin: 50% 94.643%;
       }
 
       .orbit .char.front {
@@ -1110,6 +1127,22 @@
       .edu-detail {
         font-size: 13.5px;
         color: var(--ink-soft);
+      }
+
+      .edu-link {
+        align-self: flex-start;
+        margin-top: 4px;
+        padding: 6px 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--accent);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+        cursor: pointer;
       }
 
       .edu-period {
@@ -4297,6 +4330,61 @@
           transition: none !important;
         }
       }
+    
+      /* Short laptop windows: the note would run into the card */
+      @media (min-width: 761px) and (max-height: 750px) {
+        .hero-note {
+          display: none;
+        }
+
+        .roles {
+          bottom: 11vh;
+        }
+      }
+
+      /* Phones held sideways and other very short screens */
+      @media (min-width: 761px) and (max-height: 560px) {
+        .topline,
+        .hero-note {
+          display: none;
+        }
+
+        .name {
+          top: 84px;
+        }
+      }
+
+      @media (max-width: 350px) {
+        .topline {
+          font-size: 8.5px;
+          letter-spacing: 0.04em;
+        }
+      }
+
+      /* Comfortable tap targets on touch screens */
+      @media (pointer: coarse) {
+        .folder-link,
+        .edu-link {
+          padding-top: 11px;
+          padding-bottom: 11px;
+          margin-top: 0;
+        }
+
+        .inline-jump {
+          padding-top: 11px;
+          padding-bottom: 11px;
+        }
+
+        .help-dot {
+          position: relative;
+        }
+
+        .help-dot::after {
+          content: '';
+          position: absolute;
+          inset: -12px -5px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4349,6 +4437,7 @@
         'use strict';
 
         const DATA_FILES = [
+          'thumbs',
           'site',
           'hero',
           'hello',
@@ -4416,6 +4505,17 @@
           true
         );
 
+        // Small versions listed in data/thumbs.json; images that are not listed load at full size
+        let thumbs = {};
+        const srcsetFor = (src, sizes) => {
+          const t = thumbs[String(src || '').trim()];
+          if (!t || !Array.isArray(t.sizes) || !t.sizes.length) return '';
+          const base = String(src).trim().replace(/^\/media\//, '').replace(/\.[a-z]+$/i, '.webp');
+          const set = t.sizes.map((w) => `${safeUrl(`/media/_sm/${w}/${base}`)} ${w}w`);
+          set.push(`${safeUrl(src)} ${t.w}w`);
+          return ` srcset="${esc(set.join(', '))}" sizes="${esc(sizes || '(max-width: 760px) 62vw, 420px')}"`;
+        };
+
         const renderImg = (src, alt, opts = {}) => {
           const safeSrc = src ? safeUrl(src) : '';
           const safeAlt = esc(alt || '');
@@ -4428,7 +4528,7 @@
           const width = opts.width ? ` width="${Number(opts.width)}"` : '';
           const height = opts.height ? ` height="${Number(opts.height)}"` : '';
           const decoding = ' decoding="async"';
-          return `<img src="${esc(safeSrc)}" alt="${safeAlt}"${className}${style}${width}${height}${lazy}${decoding} />`;
+          return `<img${srcsetFor(src, opts.sizes)} src="${esc(safeSrc)}" alt="${safeAlt}"${className}${style}${width}${height}${lazy}${decoding} />`;
         };
 
         const setAccent = (color) => {
@@ -4654,6 +4754,7 @@
               data[name] = json;
             }
           });
+          thumbs = data.thumbs || {};
           return data;
         };
 
@@ -4827,7 +4928,11 @@
               const src = safeUrl(slide.cutout);
               const alt = esc(slide.title || '');
               return src
-                ? `<img class="char" data-index="${i}" src="${esc(src)}" alt="${alt}" decoding="async" draggable="false" />`
+                ? `<img class="char${slide.sticker ? ' is-sticker' : ''}" data-index="${i}"${
+                    slide.sticker && slide.cutout_small
+                      ? ` srcset="${esc(safeUrl(slide.cutout_small))} 515w, ${esc(src)} 844w" sizes="(max-width: 760px) 27vh, 44vh"`
+                      : ''
+                  } src="${esc(src)}" alt="${alt}" decoding="async" draggable="false" />`
                 : '';
             })
             .join('');
@@ -4862,15 +4967,16 @@
 
           heroEl.innerHTML = `
             <div class="hero-crumple" aria-hidden="true"></div>
-            <div class="patch" data-torn="round" aria-hidden="true">
+            <div class="patch" aria-hidden="true">
+              <div class="patch-face" data-torn="round">
               <svg viewBox="-100 -100 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g class="globe-meridians"></g>
                 <line x1="-81" y1="-48" x2="81" y2="-48" stroke="rgba(255,255,255,.5)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
                 <line x1="-81" y1="48" x2="81" y2="48" stroke="rgba(255,255,255,.5)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
                 <line x1="-50" y1="-84" x2="50" y2="-84" stroke="rgba(255,255,255,.5)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
                 <line x1="-50" y1="84" x2="50" y2="84" stroke="rgba(255,255,255,.5)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
                 <line x1="-96" y1="0" x2="96" y2="0" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-dasharray="6 6" vector-effect="non-scaling-stroke" />
               </svg>
+              </div>
             </div>
             ${
               site?.topline_left || site?.topline_right
@@ -4909,23 +5015,42 @@
             <div class="roles" id="hero-roles">${rolesHtml}</div>
           `;
 
-          // Build 6 SVG meridian ellipses by JS
-          const meridiansGroup = heroEl.querySelector('.globe-meridians');
-          const SVG_NS = 'http://www.w3.org/2000/svg';
-          const meridians = [];
-          for (let k = 0; k < 6; k++) {
-            const el = document.createElementNS(SVG_NS, 'ellipse');
-            el.setAttribute('cx', '0');
-            el.setAttribute('cy', '0');
-            el.setAttribute('rx', '96');
-            el.setAttribute('ry', '96');
-            el.setAttribute('fill', 'none');
-            el.setAttribute('stroke', 'rgba(255,255,255,.5)');
-            el.setAttribute('stroke-width', '1.6');
-            el.setAttribute('vector-effect', 'non-scaling-stroke');
-            meridiansGroup.appendChild(el);
-            meridians.push(el);
-          }
+          // Globe meridians on a canvas: far cheaper to animate than SVG shapes
+          const patchEl = heroEl.querySelector('.patch');
+          const globeCanvas = document.createElement('canvas');
+          patchEl.appendChild(globeCanvas);
+          const globeCtx = globeCanvas.getContext('2d');
+          let globeSize = 0;
+          let globeLast = 0;
+          let globePos = -1;
+          const sizeGlobe = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const size = Math.round(patchEl.clientWidth * dpr);
+            if (!size || size === globeSize) return;
+            globeSize = size;
+            globeCanvas.width = size;
+            globeCanvas.height = size;
+            globeLast = 0;
+          };
+          const drawGlobe = (rot, now) => {
+            // 30 frames a second is plenty for a slow spin
+            if (globeLast && now - globeLast < 30 && rot !== globePos) return;
+            globeLast = now;
+            globePos = rot;
+            if (!globeSize) sizeGlobe();
+            if (!globeSize || !globeCtx) return;
+            const c = globeSize / 2;
+            const unit = globeSize / 200;
+            globeCtx.clearRect(0, 0, globeSize, globeSize);
+            globeCtx.strokeStyle = 'rgba(255,255,255,.5)';
+            globeCtx.lineWidth = (1.6 * globeSize) / (patchEl.clientWidth || 1);
+            for (let k = 0; k < 6; k++) {
+              globeCtx.beginPath();
+              globeCtx.ellipse(c, c, Math.abs(Math.cos((k * Math.PI) / 6 + rot)) * 96 * unit, 96 * unit, 0, 0, Math.PI * 2);
+              globeCtx.stroke();
+            }
+          };
+          window.addEventListener('resize', sizeGlobe, { passive: true });
 
           const chars = Array.from(heroEl.querySelectorAll('.orbit .char'));
           const cardSlides = Array.from(heroEl.querySelectorAll('.card-slide'));
@@ -5025,9 +5150,31 @@
           const STICKER_SHADOW =
             'drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 16px 26px rgba(0,0,0,.26))';
 
+          // Room around a sticker, as a share of the figure's height
+          const STICKER_PAD = 0.06;
+          const figureRatio = (img) => {
+            const w = img.naturalWidth || 900;
+            const h = img.naturalHeight || 1300;
+            if (!slides[Number(img.dataset.index)]?.sticker) return w / h;
+            const fig = h / (1 + 2 * STICKER_PAD);
+            return (w - 2 * STICKER_PAD * fig) / fig;
+          };
+
+          // Write a style only when it changed, so a resting figure costs nothing
+          const setStyle = (img, prop, value) => {
+            const last = img._last || (img._last = {});
+            if (last[prop] === value) return;
+            last[prop] = value;
+            img.style[prop] = value;
+          };
+
+          // Measure the hero itself: phone address bars change the window height while scrolling
+          let heroH = heroEl.clientHeight || window.innerHeight;
+          window.addEventListener('resize', () => { heroH = heroEl.clientHeight || window.innerHeight; }, { passive: true });
+
           const layoutOrbit = (currentPos, now) => {
             const vw = window.innerWidth;
-            const vh = window.innerHeight;
+            const vh = heroH;
             const m = vw <= 760;
             const baseH = vh * (m ? 0.52 : vw < 1150 ? 0.72 : 0.84);
             let shiftX = 0;
@@ -5037,7 +5184,7 @@
               let half = 0;
               chars.forEach((img) => {
                 const size = Number(slides[Number(img.dataset.index)]?.size) || 0.62;
-                const ratio = (img.naturalWidth || 900) / (img.naturalHeight || 1300);
+                const ratio = figureRatio(img);
                 half = Math.max(half, Math.min(baseH * size * ratio, vw * 0.94) / 2);
               });
               const halfSide = half * 0.342;
@@ -5071,9 +5218,9 @@
               const i = Number(img.dataset.index);
               const slide = slides[i];
               const size = Number(slide?.size) || 0.62;
-              const natW = img.naturalWidth || 900;
-              const natH = img.naturalHeight || 1300;
-              const height = Math.min(baseH * size, (vw * 0.94 * natH) / natW);
+              const sticker = Boolean(slide?.sticker);
+              const height = Math.min(baseH * size, (vw * 0.94) / figureRatio(img));
+              const pad = sticker ? height * STICKER_PAD : 0;
 
               const th = ((i - currentPos) / N) * Math.PI * 2;
               const x = Math.sin(th) * R + shiftX;
@@ -5090,12 +5237,14 @@
               const ox = isFront ? leanX : 0;
               const oy = isFront ? leanY : 0;
 
-              img.style.height = `${height.toFixed(1)}px`;
-              img.style.zIndex = String(zIndex);
-              img.style.opacity = opacity.toFixed(3);
-              img.style.transform = `translate3d(calc(-50% + ${(x + ox).toFixed(1)}px), ${(y + oy).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-              const nextFilter =
-                blur > 0.15
+              setStyle(img, 'height', `${(height + 2 * pad).toFixed(1)}px`);
+              setStyle(img, 'marginBottom', `${(-pad).toFixed(1)}px`);
+              setStyle(img, 'zIndex', String(zIndex));
+              setStyle(img, 'opacity', opacity.toFixed(3));
+              setStyle(img, 'transform', `translate3d(calc(-50% + ${(x + ox).toFixed(1)}px), ${(y + oy).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`);
+              const nextFilter = sticker
+                ? 'none'
+                : blur > 0.15
                   ? `${STICKER_SHADOW} blur(${(Math.round(blur * 4) / 4).toFixed(2)}px)`
                   : STICKER_SHADOW;
               if (img.dataset.lastFilter !== nextFilter) {
@@ -5107,12 +5256,7 @@
 
             // Spin globe meridians
             const rot = now * 0.00015 + (currentPos * 2 * Math.PI) / N;
-            for (let k = 0; k < meridians.length; k++) {
-              const rx = (Math.abs(Math.cos((k * Math.PI) / 6 + rot)) * 96).toFixed(1);
-              if (meridians[k].getAttribute('rx') !== rx) {
-                meridians[k].setAttribute('rx', rx);
-              }
-            }
+            drawGlobe(rot, now);
           };
 
           // Autoplay state
@@ -5388,6 +5532,7 @@
           const photoHtml = renderImg(hello.photo, hello.photo_alt || '', {
             width: 375,
             height: 375,
+            sizes: '320px',
           });
           const captionHtml = hello.photo_caption
             ? `<span class="polaroid-caption hand">${esc(hello.photo_caption)}</span>`
@@ -5411,11 +5556,16 @@
                <div class="edu-list">
                  ${education
                    .map(
-                     (e) => `
+                     (e, i) => `
                      <div class="edu-row">
                        <div class="edu-row-main">
                          <span class="edu-title">${esc(e.title)}</span>
                          ${e.detail ? `<span class="edu-detail">${esc(e.detail)}</span>` : ''}
+                         ${
+                           Array.isArray(e.gallery) && e.gallery.length
+                             ? `<button type="button" class="edu-link" data-edu-gallery="${i}">${esc(e.gallery_label || 'See photos ↗')}</button>`
+                             : ''
+                         }
                        </div>
                        ${e.period ? `<span class="edu-period">${esc(e.period)}</span>` : ''}
                      </div>`
@@ -5521,6 +5671,13 @@
           `;
 
           // Polaroid wiggle + speech bubble
+          helloEl.querySelectorAll('[data-edu-gallery]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const e = education[Number(btn.dataset.eduGallery)] || {};
+              openLightbox((e.gallery || []).map((g) => ({ src: g.image, title: g.caption || e.title || '', meta: '' })), 0);
+            });
+          });
+
           const polaroidBtn = helloEl.querySelector('#hello-polaroid');
           const polaroidWrap = helloEl.querySelector('#polaroid-wrap');
           const bubbleEl = helloEl.querySelector('#polaroid-bubble');
@@ -6167,6 +6324,7 @@
                   if (linkHtml) linkHtml = `<div class="folder-links">${linkHtml}</div>`;
 
                   const imgHtml = renderImg(item.image, item.image_alt || item.title || '', {
+                    sizes: '(max-width: 760px) 62vw, 520px',
                     style: `object-position:${focus};`,
                   });
 
@@ -6301,7 +6459,7 @@
           }
           const title = String(cv.title || '').trim();
           const pages = (Array.isArray(cv.pages) ? cv.pages : [])
-            .map((pg) => ({ src: safeUrl(pg?.image), title: String(pg?.alt || '').trim(), meta: '' }))
+            .map((pg) => ({ src: safeUrl(pg?.image), image: pg?.image, title: String(pg?.alt || '').trim(), meta: '' }))
             .filter((pg) => pg.src);
           const fileName = pdf.split('/').pop();
 
@@ -6324,7 +6482,7 @@
                   .map(
                     (pg, i) => `
                       <button type="button" class="cv-page" data-cv-page="${i}" aria-label="Zoom in: ${esc(pg.title)}">
-                        <img src="${esc(pg.src)}" alt="${esc(pg.title)}" width="1240" height="1754" loading="lazy" />
+                        <img${srcsetFor(pg.image, '(max-width: 760px) 46vw, 400px')} src="${esc(pg.src)}" alt="${esc(pg.title)}" width="1240" height="1754" loading="lazy" />
                       </button>`
                   )
                   .join('')}
@@ -6849,6 +7007,7 @@
               .map(
                 (c) =>
                   `<div class="cert-ribbon-item">${renderImg(c.image, '', {
+                    sizes: '180px',
                     loading: 'lazy',
                     decoding: 'async',
                     alt: '',
@@ -6948,7 +7107,7 @@
                 }
 
                 const mediaHtml = imgUrl
-                  ? renderImg(c.image, c.title || '', { loading: 'lazy', decoding: 'async' })
+                  ? renderImg(c.image, c.title || '', { sizes: '(max-width: 760px) 62vw, 360px' })
                   : `<span class="cert-star" aria-hidden="true">✦</span>`;
 
                 const innerHtml = `
@@ -7063,7 +7222,7 @@
                 </div>`;
             }
             const coverImg = book.cover
-              ? renderImg(book.cover, `${book.year || ''} cover`, { loading: 'lazy', decoding: 'async' })
+              ? renderImg(book.cover, `${book.year || ''} cover`, { sizes: '160px' })
               : '';
             return `
               <div class="book-cover" style="--bc:${esc(book.color || '#0B6E69')};">
@@ -7244,7 +7403,7 @@
                     aria-label="Zoom: ${esc(ph.caption || `${book.year} photo`)}"
                   >
                     <span class="scrap-tape" aria-hidden="true"></span>
-                    <div class="scrap-pola-img">${renderImg(ph.image, ph.caption || '', { loading: 'eager' })}</div>
+                    <div class="scrap-pola-img">${renderImg(ph.image, ph.caption || '', { sizes: '240px' })}</div>
                     ${ph.caption ? `<p class="scrap-pola-cap">${esc(ph.caption)}</p>` : ''}
                   </button>`;
               })

@@ -14,7 +14,42 @@
     {
       "title": "Universitas Negeri Padang",
       "detail": "BSc Biology · GPA 3.56/4.00",
-      "period": "Jul 2019 – Aug 2023"
+      "period": "Jul 2019 – Aug 2023",
+      "gallery_label": "See graduation photos ↗",
+      "gallery": [
+        {
+          "image": "/media/graduation/sash.webp",
+          "caption": "Bachelor of Biology, Universitas Negeri Padang"
+        },
+        {
+          "image": "/media/graduation/staircase.webp",
+          "caption": "Fadia Salsabil Arsy, S.Si"
+        },
+        {
+          "image": "/media/graduation/laughing.webp",
+          "caption": "Cap on, all smiles"
+        },
+        {
+          "image": "/media/graduation/medal.webp",
+          "caption": "With the medal"
+        },
+        {
+          "image": "/media/graduation/steps.webp",
+          "caption": "Down the stairs"
+        },
+        {
+          "image": "/media/graduation/cap.webp",
+          "caption": "Holding on to the cap"
+        },
+        {
+          "image": "/media/graduation/gown.webp",
+          "caption": "In the gown"
+        },
+        {
+          "image": "/media/graduation/profile.webp",
+          "caption": "One last look"
+        }
+      ]
     },
     {
       "title": "Talenesia Bootcamp",
