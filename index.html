@@ -905,130 +905,91 @@
         align-items: start;
       }
 
-      /* Column 1: Polaroid */
+      /* Column 1: standing portrait, no frame */
       .hello-col-photo {
         display: flex;
         flex-direction: column;
         align-items: center;
       }
 
-      .polaroid-wrap {
+      .stand-wrap {
         position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         width: 100%;
-        max-width: 290px;
-        padding-top: 18px;
-        perspective: 900px;
       }
 
-      .polaroid-float {
+      .stand {
         position: relative;
-        animation: polaroid-float 5s ease-in-out infinite;
+        z-index: 2;
+        display: block;
+        width: min(214px, 100%);
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        transform-origin: 50% 100%;
         will-change: transform;
       }
 
-      @keyframes polaroid-float {
-        0%, 100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
+      .stand:active {
+        scale: 1;
       }
 
-      .polaroid-shadow {
-        width: 76%;
-        height: 18px;
-        margin: 18px auto 0;
-        background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.24) 0%, rgba(17, 17, 17, 0) 72%);
-        animation: polaroid-shadow-pulse 5s ease-in-out infinite;
-      }
-
-      @keyframes polaroid-shadow-pulse {
-        0%, 100% {
-          transform: scale(1);
-          opacity: 0.9;
-        }
-        50% {
-          transform: scale(0.84);
-          opacity: 0.52;
-        }
-      }
-
-      .polaroid {
-        position: relative;
+      .stand-body,
+      .stand-body img {
         display: block;
         width: 100%;
-        max-width: 290px;
-        padding: 14px 14px 52px;
-        background: #ffffff;
-        border: 0;
-        color: var(--ink);
-        text-align: center;
-        cursor: pointer;
-        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
-        transform: rotate(-3deg);
-        transform-style: preserve-3d;
-        will-change: transform;
+        height: auto;
       }
 
-      .polaroid.is-wiggling {
-        animation: polaroid-wiggle 0.8s var(--ease);
+      .stand-body {
+        transform-origin: 50% 100%;
       }
 
-      @keyframes polaroid-wiggle {
-        0% { rotate: 0deg; }
-        18% { rotate: -6deg; }
-        36% { rotate: 5deg; }
-        54% { rotate: -3.5deg; }
-        72% { rotate: 2deg; }
-        100% { rotate: 0deg; }
+      .stand-shadow {
+        width: 200px;
+        height: 24px;
+        margin-top: -15px;
+        background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.42) 0%, rgba(17, 17, 17, 0.16) 42%, rgba(17, 17, 17, 0) 72%);
       }
 
-      .polaroid-tape {
+      .stand-note {
+        margin-top: 10px;
+        font-size: 24px;
+        line-height: 1;
+        rotate: -3deg;
+        white-space: nowrap;
+      }
+
+      .stand-star {
         position: absolute;
-        top: -14px;
-        left: 50%;
-        width: 110px;
-        height: 28px;
-        transform: translateX(-50%) rotate(2deg);
-        background: rgba(226, 211, 176, 0.72);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        z-index: 1;
+        left: var(--x);
+        top: var(--y);
+        font-size: var(--s);
+        line-height: 1;
+        color: var(--c);
         pointer-events: none;
-        z-index: 2;
       }
 
-      .polaroid-frame {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 1;
-        overflow: hidden;
-        background: var(--paper);
-      }
-
-      .polaroid-frame img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
-      }
-
-      .polaroid-caption {
+      .stand-spark {
         position: absolute;
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
+        z-index: 3;
+        left: 50%;
+        top: 34%;
         font-size: 20px;
         line-height: 1;
-        color: var(--ink);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        color: var(--c);
+        opacity: 0;
+        pointer-events: none;
       }
 
-      .polaroid-bubble {
+      .stand-bubble {
         position: absolute;
-        top: -8px;
-        right: -18px;
+        top: 2%;
+        left: calc(50% + 54px);
         z-index: 6;
         padding: 9px 14px;
         background: #ffffff;
@@ -1046,9 +1007,87 @@
         transition: opacity 0.25s var(--ease), transform 0.3s cubic-bezier(0.22, 1.35, 0.36, 1);
       }
 
-      .polaroid-bubble.is-open {
+      .stand-bubble.is-open {
         opacity: 1;
         transform: scale(1) translateY(0) rotate(3deg);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .stand-body {
+          animation: stand-breathe 4.4s ease-in-out infinite;
+        }
+
+        .stand-star {
+          animation: stand-twinkle 3.6s ease-in-out var(--d, 0s) infinite;
+        }
+
+        /* Walks up into place the first time it is seen */
+        .motion .stand-wrap:not(.has-arrived) .stand,
+        .motion .stand-wrap:not(.has-arrived) .stand-shadow {
+          opacity: 0;
+        }
+
+        .stand-wrap.is-arriving .stand {
+          animation: stand-arrive 1s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+        }
+
+        .stand-wrap.is-arriving .stand-shadow {
+          animation: stand-shadow-in 1s ease-out both;
+        }
+
+        .stand-wrap.is-hopping .stand {
+          animation: stand-hop 0.95s linear;
+        }
+
+        .stand-wrap.is-hopping .stand-shadow {
+          animation: stand-shadow-hop 0.95s linear;
+        }
+
+        .stand-wrap.is-hopping .stand-spark {
+          animation: stand-spark 0.85s ease-out 0.16s both;
+        }
+      }
+
+      @keyframes stand-breathe {
+        0%, 100% { transform: scale(1, 1); }
+        50% { transform: scale(0.996, 1.009); }
+      }
+
+      @keyframes stand-twinkle {
+        0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+        50% { transform: scale(0.66) rotate(40deg); opacity: 0.45; }
+      }
+
+      @keyframes stand-arrive {
+        0% { opacity: 0; translate: 0 70px; scale: 0.9 0.86; }
+        45% { opacity: 1; translate: 0 -12px; scale: 0.99 1.025; }
+        70% { translate: 0 0; scale: 1.015 0.985; }
+        100% { opacity: 1; translate: 0 0; scale: 1 1; }
+      }
+
+      @keyframes stand-shadow-in {
+        0% { opacity: 0; scale: 0.3; }
+        100% { opacity: 1; scale: 1; }
+      }
+
+      @keyframes stand-hop {
+        0% { translate: 0 0; scale: 1 1; animation-timing-function: ease-out; }
+        16% { translate: 0 0; scale: 1.035 0.955; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+        42% { translate: 0 -38px; scale: 0.985 1.025; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+        66% { translate: 0 0; scale: 1.03 0.965; animation-timing-function: ease-out; }
+        82% { translate: 0 -5px; scale: 0.997 1.006; animation-timing-function: ease-in; }
+        100% { translate: 0 0; scale: 1 1; }
+      }
+
+      @keyframes stand-shadow-hop {
+        0%, 16%, 66%, 100% { scale: 1; opacity: 1; }
+        42% { scale: 0.66; opacity: 0.45; }
+      }
+
+      @keyframes stand-spark {
+        0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        25% { opacity: 1; }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(140deg); }
       }
 
       /* Column 2: Copy & Education */
@@ -4000,6 +4039,10 @@
         .hello-col-tools {
           grid-column: 1 / -1;
         }
+        .stand-bubble {
+          top: -40px;
+          left: calc(50% + 8px);
+        }
         .cert-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -4194,14 +4237,13 @@
           gap: 36px;
         }
 
-        .polaroid-wrap {
-          width: 74%;
-          max-width: 290px;
+        .stand {
+          width: min(188px, 52vw);
         }
 
-        .polaroid-bubble {
-          right: -6px;
-          top: -12px;
+        .stand-bubble {
+          top: 2%;
+          left: calc(50% + 50px);
         }
 
         .hello-sig-row {
@@ -4383,9 +4425,6 @@
         }
 
         .marquee-track,
-        .polaroid-float,
-        .polaroid-shadow,
-        .polaroid.is-wiggling,
         .hello-signature.is-drawn {
           animation: none !important;
         }
@@ -4670,7 +4709,7 @@
       }
 
       @media (hover: hover) {
-        .moments:hover .film {
+        .film:hover {
           animation-play-state: paused;
         }
 
@@ -4688,6 +4727,228 @@
           rotate: -1.4deg;
           translate: 0 -5px;
         }
+      }
+
+      /* The whole album: every photo, by chapter, in even rows */
+      .album {
+        max-width: 1320px;
+        margin: 76px auto 0;
+        padding: 0 5vw;
+      }
+
+      .album-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px 28px;
+        flex-wrap: wrap;
+      }
+
+      .album-title {
+        font-size: clamp(28px, 4.4vw, 56px);
+        line-height: 0.98;
+      }
+
+      .album-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 26px 0 22px;
+      }
+
+      .album-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 14px;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        background: #ffffff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.1;
+        cursor: pointer;
+      }
+
+      .album-tab b {
+        min-width: 24px;
+        padding: 3px 6px;
+        background: var(--tc, var(--ink));
+        color: #ffffff;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .album-tab[aria-pressed='true'] {
+        background: var(--tc, var(--ink));
+        border-color: var(--tc, var(--ink));
+        color: #ffffff;
+        box-shadow: 4px 4px 0 var(--ink);
+        translate: -2px -2px;
+      }
+
+      .album-tab[aria-pressed='true'] b {
+        background: #ffffff;
+        color: var(--tc, var(--ink));
+      }
+
+      .album-grid {
+        --row: clamp(150px, 17vw, 236px);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        transition: opacity 0.16s ease;
+      }
+
+      .album-grid.is-leaving {
+        opacity: 0;
+      }
+
+      /* Keeps the last row from stretching */
+      .album-grid::after {
+        content: '';
+        flex: 1e5 1 0;
+        height: 0;
+      }
+
+      .album-pic {
+        position: relative;
+        --pad: 6px;
+        flex: var(--ar) 1 calc(var(--ar) * var(--row) + 2 * var(--pad));
+        max-width: calc(var(--ar) * var(--row) * 1.7 + 2 * var(--pad));
+        min-width: 0;
+        padding: var(--pad);
+        border: 0;
+        border-radius: 0;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        cursor: pointer;
+      }
+
+      .album-pic img {
+        display: block;
+        width: 100%;
+        aspect-ratio: var(--ar);
+        object-fit: cover;
+        background: #e9e7e1;
+      }
+
+      .album-cap {
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: 6px;
+        padding: 22px 9px 8px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: left;
+        opacity: 0;
+        translate: 0 6px;
+        transition: opacity 0.2s ease, translate 0.25s var(--ease);
+        pointer-events: none;
+      }
+
+      .album-pic:focus-visible .album-cap {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @media (hover: hover) {
+        .album-pic:hover {
+          z-index: 2;
+          rotate: var(--r, -1deg);
+          scale: 1.05;
+          box-shadow: 0 16px 30px rgba(0, 0, 0, 0.26);
+        }
+
+        .album-pic:hover .album-cap {
+          opacity: 1;
+          translate: 0 0;
+        }
+
+        .album-tab:not([aria-pressed='true']):hover {
+          translate: 0 -3px;
+        }
+      }
+
+      /* Photos are dealt onto the page */
+      .motion .album-pic.is-dealt {
+        opacity: 0;
+      }
+
+      .motion .album-pic.is-dealt.is-visible {
+        animation: album-deal 0.62s cubic-bezier(0.2, 1.1, 0.3, 1) calc(var(--i, 0) * 45ms) both;
+      }
+
+      @keyframes album-deal {
+        0% { opacity: 0; transform: translateY(46px) rotate(var(--r2, 5deg)) scale(0.9); }
+        55% { opacity: 1; }
+        100% { opacity: 1; transform: none; }
+      }
+
+      .album-foot {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+
+      @media (max-width: 760px) {
+        .album {
+          margin-top: 52px;
+        }
+
+        .album-tabs {
+          flex-wrap: nowrap;
+          margin-inline: -5vw;
+          padding: 4px 5vw 8px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .album-tabs::-webkit-scrollbar {
+          display: none;
+        }
+
+        .album-tab {
+          flex-shrink: 0;
+        }
+
+        .album-grid {
+          --row: 138px;
+          gap: 9px;
+        }
+
+        .album-pic {
+          --pad: 4px;
+        }
+      }
+
+      /* Work photos settle as they scroll in, where the browser can do it without scripts */
+      /* Only where the folders scroll normally; stacked folders on wide screens already move */
+      @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+        @supports (animation-timeline: view()) {
+          .taped-photo-inner {
+            overflow: hidden;
+          }
+
+          .taped-photo-inner img {
+            animation: photo-settle linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 45%;
+          }
+        }
+      }
+
+      @keyframes photo-settle {
+        from { scale: 1.16; }
+        to { scale: 1; }
       }
 
       .is-resting,
@@ -5219,7 +5480,104 @@
         };
 
         // Two film strips of photos that open in the viewer
-        const buildMoments = (moments) => {
+        // Every photo on the site in one album, grouped by where it belongs
+        const buildAlbum = (host, album, work, hello) => {
+          if (!host || !album || !Array.isArray(album.chapters)) return;
+          const sources = { work, education: hello?.education };
+          const seen = new Set();
+          const chapters = album.chapters
+            .map((c) => {
+              const list = c.from ? sources[c.from]?.[Number(c.item) - 1]?.gallery : c.photos;
+              const photos = (Array.isArray(list) ? list : [])
+                .filter((p) => p && safeUrl(p.image) && !seen.has(p.image) && seen.add(p.image))
+                .map((p) => ({ src: p.image, title: p.caption || c.label, meta: '' }));
+              return { label: c.label || '', color: c.color || '#111111', photos };
+            })
+            .filter((c) => c.photos.length);
+          if (!chapters.length) return;
+
+          // "Everything" mixes the chapters so the first rows show a bit of each
+          const mixed = [];
+          for (let k = 0; mixed.length < seen.size; k++) chapters.forEach((c) => { if (c.photos[k]) mixed.push(c.photos[k]); });
+          const views = [{ label: album.all_label || 'All', color: '#111111', photos: mixed }, ...chapters];
+
+          host.innerHTML = `
+            <div class="album-head reveal">
+              ${album.title ? `<h3 class="h album-title">${esc(album.title)}</h3>` : ''}
+              ${album.note ? `<p class="sec-note">${esc(album.note)}</p>` : ''}
+            </div>
+            <div class="album-tabs" role="group" aria-label="${esc(album.title || 'Album')}">
+              ${views.map((v, i) => `<button type="button" class="album-tab" data-view="${i}" aria-pressed="${i === 0}" style="--tc:${esc(v.color)}">${esc(v.label)} <b>${v.photos.length}</b></button>`).join('')}
+            </div>
+            <div class="album-grid" id="album-grid"></div>
+            <div class="album-foot"><button type="button" class="btn album-more" aria-controls="album-grid"></button></div>`;
+
+          const grid = host.querySelector('.album-grid');
+          const more = host.querySelector('.album-more');
+          const tabs = [...host.querySelectorAll('.album-tab')];
+          let view = 0;
+          let open = false;
+          const firstFew = () => (window.innerWidth <= 760 ? 14 : 24);
+
+          const dealt = new IntersectionObserver((entries) => {
+            let order = 0;
+            entries.forEach(({ isIntersecting, target }) => {
+              if (!isIntersecting) return;
+              dealt.unobserve(target);
+              target.style.setProperty('--i', Math.min(order++, 12));
+              target.classList.add('is-visible');
+              setTimeout(() => target.classList.remove('is-dealt', 'is-visible'), 1400);
+            });
+          }, { rootMargin: '0px 0px -4% 0px' });
+
+          const item = (p, n) => {
+            const t = thumbs[`/${asset(p.src)}`];
+            const ar = Math.min(2.2, Math.max(0.56, t && t.h ? t.w / t.h : 1));
+            const width = Math.round(ar * (window.innerWidth <= 760 ? 160 : 260));
+            return `<button type="button" class="album-pic is-dealt" data-n="${n}" aria-label="${esc(p.title)}" style="--ar:${ar.toFixed(3)};--r:${[-1.2, 1, -0.7, 1.4][n % 4]}deg;--r2:${[6, -5, 4, -7][n % 4]}deg">${renderImg(p.src, '', { sizes: `${width}px` })}<span class="album-cap" aria-hidden="true">${esc(p.title)}</span></button>`;
+          };
+          const show = (from) => {
+            const list = views[view].photos;
+            const count = open ? list.length : Math.min(firstFew(), list.length);
+            if (from) grid.insertAdjacentHTML('beforeend', list.slice(from, count).map((p, k) => item(p, from + k)).join(''));
+            else grid.innerHTML = list.slice(0, count).map(item).join('');
+            grid.querySelectorAll('.is-dealt:not(.is-visible)').forEach((el) => dealt.observe(el));
+            more.parentElement.hidden = list.length <= firstFew();
+            more.textContent = open ? `${album.less_label || 'Show fewer'} ↑` : `${album.more_label || 'Show all photos'} (${list.length}) ↓`;
+            more.setAttribute('aria-expanded', String(open));
+          };
+
+          host.querySelector('.album-tabs').addEventListener('click', (e) => {
+            const tab = e.target.closest('.album-tab');
+            if (!tab || Number(tab.dataset.view) === view) return;
+            view = Number(tab.dataset.view);
+            open = view > 0;
+            tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === view)));
+            const strip = tab.parentElement;
+            strip.scrollTo({ left: tab.offsetLeft - strip.clientWidth / 2 + tab.offsetWidth / 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+            grid.classList.add('is-leaving');
+            setTimeout(() => {
+              show(0);
+              grid.classList.remove('is-leaving');
+            }, prefersReducedMotion() ? 0 : 160);
+          });
+          more.addEventListener('click', () => {
+            const had = grid.children.length;
+            open = !open;
+            if (open) show(had);
+            else {
+              show(0);
+              host.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+            }
+          });
+          grid.addEventListener('click', (e) => {
+            const pic = e.target.closest('.album-pic');
+            if (pic) openLightbox(views[view].photos, Number(pic.dataset.n));
+          });
+          show(0);
+        };
+
+        const buildMoments = (moments, work, hello) => {
           const el = document.getElementById('moments');
           const photos = (Array.isArray(moments?.photos) ? moments.photos : []).filter((p) => p && safeUrl(p.image));
           if (!el || photos.length < 6) {
@@ -5245,7 +5603,9 @@
             </div>
             ${strip(0, half, false)}
             ${strip(half, photos.length, true)}
+            <div class="album" id="album"></div>
           `;
+          buildAlbum(el.querySelector('#album'), moments.album, work, hello);
           el.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-moment]');
             if (btn) openLightbox(photos.map((p) => ({ src: p.image, title: p.caption || '', meta: '' })), Number(btn.dataset.moment));
@@ -5305,6 +5665,30 @@
             });
           }, { threshold: 0.6 });
           document.querySelectorAll('.fcard-stat-val').forEach((el) => counter.observe(el));
+
+          // On computers the photo strips speed up with the scroll, then ease back
+          const strips = document.getElementById('moments');
+          const runners = (window.matchMedia('(hover: hover) and (min-width: 901px)').matches ? [...document.querySelectorAll('.film')] : []).flatMap((el) => el.getAnimations?.() || []);
+          if (runners.length) {
+            let lastY = window.scrollY;
+            let speed = 1;
+            let ticking = false;
+            const ease = () => {
+              const y = window.scrollY;
+              const goal = 1 + Math.min(3.2, Math.abs(y - lastY) / 16);
+              lastY = y;
+              speed += (goal - speed) * (goal > speed ? 0.25 : 0.06);
+              ticking = speed > 1.02;
+              runners.forEach((a) => { a.playbackRate = ticking ? speed : 1; });
+              if (ticking) requestAnimationFrame(ease);
+            };
+            window.addEventListener('scroll', () => {
+              if (ticking || strips.classList.contains('is-resting')) return;
+              ticking = true;
+              lastY = window.scrollY - 24;
+              requestAnimationFrame(ease);
+            }, { passive: true });
+          }
 
           // Anything that loops rests while it is off screen
           const rest = new IntersectionObserver((entries) => {
@@ -6022,17 +6406,19 @@
           if (!helloEl) return;
 
           const sectionTitle = site?.sections?.hello?.title || '';
-          const photoHtml = renderImg(hello.photo, hello.photo_alt || '', {
-            width: 375,
-            height: 375,
-            sizes: '320px',
-          });
+          const photoHtml = renderImg(hello.photo, hello.photo_alt || '', { width: 397, height: 1216, sizes: '214px' });
           const captionHtml = hello.photo_caption
-            ? `<span class="polaroid-caption hand">${esc(hello.photo_caption)}</span>`
+            ? `<span class="stand-note hand" aria-hidden="true">${esc(hello.photo_caption)}</span>`
             : '';
           const bubbleHtml = hello.bubble
-            ? `<div class="polaroid-bubble hand" id="polaroid-bubble" role="status" aria-live="polite">${esc(hello.bubble)}</div>`
+            ? `<div class="stand-bubble hand" id="stand-bubble" role="status" aria-live="polite">${esc(hello.bubble)}</div>`
             : '';
+          const starsHtml = [
+            ['4%', '9%', 30, '#F2B705', 0], ['88%', '30%', 22, '#BE185D', 1.1], ['0%', '52%', 20, '#0B6E69', 2],
+          ].map(([x, y, s, c, d]) => `<span class="stand-star" style="--x:${x};--y:${y};--s:${s}px;--c:${c};--d:-${d}s" aria-hidden="true">✦</span>`).join('');
+          const sparksHtml = [
+            [-150, -120, '#F2B705'], [-168, -10, '#0B6E69'], [-120, 110, '#BE185D'], [150, -110, '#C2410C'], [168, 6, '#F2B705'], [118, 118, '#6D3FC0'],
+          ].map(([x, y, c]) => `<span class="stand-spark" style="--dx:${x}px;--dy:${y}px;--c:${c}" aria-hidden="true">✦</span>`).join('');
 
           const paragraphs = Array.isArray(hello.paragraphs)
             ? hello.paragraphs.filter((p) => String(p || '').trim())
@@ -6120,17 +6506,16 @@
 
           helloEl.innerHTML = `
             <div class="hello-grid">
-              <div class="hello-col-photo reveal">
-                <div class="polaroid-wrap" id="polaroid-wrap">
+              <div class="hello-col-photo">
+                <div class="stand-wrap" id="stand-wrap">
+                  ${starsHtml}
                   ${bubbleHtml}
-                  <div class="polaroid-float">
-                    <button type="button" class="polaroid" id="hello-polaroid" aria-label="${esc(hello.photo_caption || hello.photo_alt || 'Portrait')}">
-                      <span class="polaroid-tape" aria-hidden="true"></span>
-                      <div class="polaroid-frame">${photoHtml}</div>
-                      ${captionHtml}
-                    </button>
-                  </div>
-                  <div class="polaroid-shadow" aria-hidden="true"></div>
+                  <button type="button" class="stand" id="hello-stand" aria-label="Say hi to Fadia">
+                    <span class="stand-body">${photoHtml}</span>
+                  </button>
+                  ${sparksHtml}
+                  <div class="stand-shadow" aria-hidden="true"></div>
+                  ${captionHtml}
                 </div>
               </div>
 
@@ -6163,7 +6548,6 @@
             ${tagsHtml}
           `;
 
-          // Polaroid wiggle + speech bubble
           helloEl.querySelectorAll('[data-edu-gallery]').forEach((btn) => {
             btn.addEventListener('click', () => {
               const e = education[Number(btn.dataset.eduGallery)] || {};
@@ -6171,19 +6555,21 @@
             });
           });
 
-          const polaroidBtn = helloEl.querySelector('#hello-polaroid');
-          const polaroidWrap = helloEl.querySelector('#polaroid-wrap');
-          const bubbleEl = helloEl.querySelector('#polaroid-bubble');
+          // Tap the portrait: a small hop, sparks and a greeting
+          const standBtn = helloEl.querySelector('#hello-stand');
+          const standWrap = helloEl.querySelector('#stand-wrap');
+          const standShadow = helloEl.querySelector('.stand-shadow');
+          const bubbleEl = helloEl.querySelector('#stand-bubble');
           let bubbleTimer = null;
-          let wiggleTimer = null;
+          let hopTimer = null;
 
-          const triggerGreeting = () => {
-            if (polaroidBtn && !prefersReducedMotion()) {
-              polaroidBtn.classList.remove('is-wiggling');
-              void polaroidBtn.offsetWidth;
-              polaroidBtn.classList.add('is-wiggling');
-              clearTimeout(wiggleTimer);
-              wiggleTimer = setTimeout(() => polaroidBtn.classList.remove('is-wiggling'), 820);
+          const triggerGreeting = (hop = true) => {
+            if (standWrap && hop && !prefersReducedMotion()) {
+              standWrap.classList.remove('is-hopping');
+              void standWrap.offsetWidth;
+              standWrap.classList.add('is-hopping');
+              clearTimeout(hopTimer);
+              hopTimer = setTimeout(() => standWrap.classList.remove('is-hopping'), 1050);
             }
             if (bubbleEl) {
               bubbleEl.classList.add('is-open');
@@ -6192,9 +6578,7 @@
             }
           };
 
-          if (polaroidBtn) {
-            polaroidBtn.addEventListener('click', triggerGreeting);
-          }
+          if (standBtn) standBtn.addEventListener('click', () => triggerGreeting());
 
           // Auto-wave once & write signature once when entering view
           const sigEl = helloEl.querySelector('#hello-signature');
@@ -6202,56 +6586,62 @@
             (entries) => {
               entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
-                if (entry.target === polaroidWrap) {
-                  triggerGreeting();
-                  onceObserver.unobserve(polaroidWrap);
-                } else if (entry.target === sigEl) {
+                if (entry.target === standWrap) {
+                  onceObserver.unobserve(standWrap);
+                  standWrap.classList.add('has-arrived', 'is-arriving');
+                  setTimeout(() => {
+                    standWrap.classList.remove('is-arriving');
+                    triggerGreeting(false);
+                  }, prefersReducedMotion() ? 0 : 1000);
+                } else if (sigEl && entry.target === sigEl.parentElement) {
                   sigEl.classList.add('is-drawn');
-                  onceObserver.unobserve(sigEl);
+                  onceObserver.unobserve(entry.target);
                 }
               });
             },
-            { threshold: 0.35 }
+            { threshold: 0.25 }
           );
-          if (polaroidWrap) onceObserver.observe(polaroidWrap);
+          if (standWrap) onceObserver.observe(standWrap);
           if (sigEl) {
             if (prefersReducedMotion()) sigEl.classList.add('is-drawn');
-            else onceObserver.observe(sigEl);
+            // The name itself is clipped to nothing until it is written, so its row is watched instead
+            else onceObserver.observe(sigEl.parentElement);
           }
 
-          // Mouse tilt up to 6deg toward pointer (smoothing 0.12 per frame)
-          if (polaroidBtn && polaroidWrap) {
-            let targetRX = 0;
-            let targetRY = 0;
-            let curRX = 0;
-            let curRY = 0;
-
+          // The portrait leans toward the pointer, feet on the ground; on phones it follows the scroll a little
+          if (standBtn && standWrap) {
+            let target = 0;
+            let lean = 0;
             helloEl.addEventListener(
               'pointermove',
               (e) => {
-                if (window.innerWidth <= 760 || e.pointerType === 'touch' || prefersReducedMotion()) return;
-                const r = polaroidBtn.getBoundingClientRect();
-                const cx = r.left + r.width / 2;
-                const cy = r.top + r.height / 2;
-                const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width * 1.4)));
-                const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height * 1.4)));
-                targetRY = nx * 6;
-                targetRX = -ny * 6;
+                if (e.pointerType === 'touch' || prefersReducedMotion()) return;
+                const r = standWrap.getBoundingClientRect();
+                target = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (window.innerWidth * 0.5)));
               },
               { passive: true }
             );
-            helloEl.addEventListener('pointerleave', () => {
-              targetRX = 0;
-              targetRY = 0;
-            });
+            helloEl.addEventListener('pointerleave', () => { target = 0; });
+            let lastY = window.scrollY;
+            window.addEventListener(
+              'scroll',
+              () => {
+                const dy = window.scrollY - lastY;
+                lastY = window.scrollY;
+                if (window.innerWidth <= 900) target = Math.max(-0.7, Math.min(0.7, dy / 60));
+              },
+              { passive: true }
+            );
 
-            registerLoop(helloEl, () => {
-              curRX += (targetRX - curRX) * 0.12;
-              curRY += (targetRY - curRY) * 0.12;
-              if (Math.abs(curRX) > 0.01 || Math.abs(curRY) > 0.01) {
-                polaroidBtn.style.transform = `perspective(900px) rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg) rotate(-3deg)`;
-              } else if (polaroidBtn.style.transform) {
-                polaroidBtn.style.transform = '';
+            registerLoop(standWrap, () => {
+              if (window.innerWidth <= 900) target *= 0.94;
+              lean += (target - lean) * 0.08;
+              if (Math.abs(lean) > 0.004) {
+                standBtn.style.transform = `skewX(${(-lean * 2.6).toFixed(2)}deg) rotate(${(lean * 0.9).toFixed(2)}deg)`;
+                standShadow.style.transform = `translateX(${(-lean * 9).toFixed(1)}px)`;
+              } else if (standBtn.style.transform) {
+                standBtn.style.transform = '';
+                standShadow.style.transform = '';
               }
             });
           }
@@ -6882,7 +7272,7 @@
                   const ratioCss = getRatioCss(item.image_ratio);
                   const focus = item.image_focus || '50% 50%';
                   const stickyTop = 84 + i * 46;
-                  const tabLeft = `calc(${i} * min(170px, 15%))`;
+                  const tabLeft = `calc(${i} * min(170px, ${total > 6 ? (84 / (total - 1)).toFixed(2) : 15}%))`;
 
                   const pointsHtml = Array.isArray(item.points) && item.points.length
                     ? `<ul class="folder-points">
@@ -8682,7 +9072,7 @@
           buildHelp(data.site, data.help, data.contact);
           buildTestimonial(data.testimonial);
           buildSkills(data.site, data.skills);
-          buildMoments(data.moments);
+          buildMoments(data.moments, data.work, data.hello);
           buildCta(data.site);
           buildCertificates(data.site, data.certificates);
           buildJourney(data.site, data.journey);

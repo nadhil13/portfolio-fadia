@@ -11,6 +11,10 @@
       "caption": "Company anniversary, 12 June 2026"
     },
     {
+      "image": "/media/modelling/picnic-smile.webp",
+      "caption": "Studio shoot, 2026"
+    },
+    {
       "image": "/media/kampus/teachers.webp",
       "caption": "First photo with the teachers"
     },
@@ -21,6 +25,10 @@
     {
       "image": "/media/lphp/team.webp",
       "caption": "With the LPHP team, 2022"
+    },
+    {
+      "image": "/media/kampus/happy-friday.webp",
+      "caption": "Happy Friday with the team"
     },
     {
       "image": "/media/videi/insurance-day-2025.webp",
@@ -35,6 +43,10 @@
       "caption": "Cap on, all smiles"
     },
     {
+      "image": "/media/graduation/the-tassel.webp",
+      "caption": "Graduation ceremony, September 2023"
+    },
+    {
       "image": "/media/videi/office-team.webp",
       "caption": "With the team at the office"
     },
@@ -45,6 +57,10 @@
     {
       "image": "/media/croofood/dessert.webp",
       "caption": "croo.food dessert"
+    },
+    {
+      "image": "/media/modelling/class-shoot.webp",
+      "caption": "Group shoot in the studio"
     },
     {
       "image": "/media/videi/badminton-2025-team.webp",
@@ -59,6 +75,10 @@
       "caption": "Farewell with the teachers"
     },
     {
+      "image": "/media/kampus/teachers-day-group.webp",
+      "caption": "Teachers’ Day, 2021"
+    },
+    {
       "image": "/media/volunteer/conference-portrait.webp",
       "caption": "Portrait from the program"
     },
@@ -69,6 +89,10 @@
     {
       "image": "/media/lphp/thank-you.webp",
       "caption": "A thank-you gift for the lab"
+    },
+    {
+      "image": "/media/graduation/studio-sash.webp",
+      "caption": "Studio portrait with the S.Si sash"
     },
     {
       "image": "/media/journey/teller-training-2025.webp",
@@ -83,12 +107,105 @@
       "caption": "Out with the team"
     },
     {
+      "image": "/media/kampus/thank-you-poses.webp",
+      "caption": "Saying thank you, the fun way"
+    },
+    {
       "image": "/media/graduation/medal.webp",
       "caption": "With the medal"
     },
     {
       "image": "/media/videi/badminton-2026.webp",
       "caption": "AAUI Padang badminton, October 2026"
+    },
+    {
+      "image": "/media/videi/badminton-2026-everyone.webp",
+      "caption": "Everyone on court, 2026"
     }
-  ]
+  ],
+  "album": {
+    "title": "THE WHOLE ALBUM",
+    "note": "pick a chapter ✦",
+    "all_label": "Everything",
+    "more_label": "Show all photos",
+    "less_label": "Show fewer",
+    "chapters": [
+      {
+        "label": "Insurance",
+        "from": "work",
+        "item": 1,
+        "color": "#0B6E69"
+      },
+      {
+        "label": "Volunteer",
+        "from": "work",
+        "item": 3,
+        "color": "#6D3FC0"
+      },
+      {
+        "label": "Kampus Mengajar",
+        "from": "work",
+        "item": 4,
+        "color": "#B93C0A"
+      },
+      {
+        "label": "Modelling",
+        "from": "work",
+        "item": 7,
+        "color": "#1F3A5F"
+      },
+      {
+        "label": "Graduation",
+        "from": "education",
+        "item": 1,
+        "color": "#BE185D"
+      },
+      {
+        "label": "croo.food",
+        "from": "work",
+        "item": 5,
+        "color": "#9A5B00"
+      },
+      {
+        "label": "Laboratory",
+        "from": "work",
+        "item": 6,
+        "color": "#274E37"
+      },
+      {
+        "label": "Training & friends",
+        "color": "#444444",
+        "photos": [
+          {
+            "image": "/media/journey/teller-training-2025.webp",
+            "caption": "Teller training, LPPI Jakarta, May 2025"
+          },
+          {
+            "image": "/media/extras/volunteer-certificate.webp",
+            "caption": "Volunteer certificate, Kuala Lumpur, January 2025"
+          },
+          {
+            "image": "/media/extras/office-certificate.webp",
+            "caption": "Microsoft Office certificate, February 2024"
+          },
+          {
+            "image": "/media/journey/bbpom-lab.jpg",
+            "caption": "Inside the BBPOM lab"
+          },
+          {
+            "image": "/media/extras/little-friend.webp",
+            "caption": "Selfies with a little friend"
+          },
+          {
+            "image": "/media/journey/masks-on.webp",
+            "caption": "Masks on, still smiling"
+          },
+          {
+            "image": "/media/journey/masks-on-2.webp",
+            "caption": "Selfies with a friend"
+          }
+        ]
+      }
+    ]
+  }
 }

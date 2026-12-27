@@ -13,6 +13,30 @@
         "image": "/media/videi/badminton-2026.webp",
         "caption": "October: AAUI badminton",
         "pair_with_next": false
+      },
+      {
+        "image": "/media/modelling/personality-class.webp",
+        "caption": "Personality class"
+      },
+      {
+        "image": "/media/modelling/picnic-smile.webp",
+        "caption": "Studio shoot"
+      },
+      {
+        "image": "/media/modelling/class-shoot.webp",
+        "caption": "Group shoot"
+      },
+      {
+        "image": "/media/modelling/class-certificate.webp",
+        "caption": "Certificate in hand"
+      },
+      {
+        "image": "/media/modelling/padang-fashion-summit.webp",
+        "caption": "Padang Fashion Summit"
+      },
+      {
+        "image": "/media/videi/badminton-2026-everyone.webp",
+        "caption": "Everyone on court"
       }
     ]
   },
@@ -191,6 +215,18 @@
         "pair_with_next": false
       },
       {
+        "image": "/media/graduation/the-tassel.webp",
+        "caption": "September: the ceremony"
+      },
+      {
+        "image": "/media/graduation/receiving-the-diploma.webp",
+        "caption": "On stage"
+      },
+      {
+        "image": "/media/graduation/studio-sash.webp",
+        "caption": "Studio portrait"
+      },
+      {
         "image": "/media/certificates/journal-embrio-2023.jpg",
         "caption": "First published paper",
         "pair_with_next": false
@@ -221,6 +257,10 @@
         "image": "/media/lphp/thank-you.webp",
         "caption": "A thank-you gift",
         "pair_with_next": false
+      },
+      {
+        "image": "/media/lphp/cake-handover.webp",
+        "caption": "Cake at LPHP"
       },
       {
         "image": "/media/reports/lphp-report-cover.jpg",
@@ -280,6 +320,30 @@
         "pair_with_next": false
       },
       {
+        "image": "/media/kampus/teachers-day-group.webp",
+        "caption": "Teachers’ Day"
+      },
+      {
+        "image": "/media/kampus/class-film.webp",
+        "caption": "With my class"
+      },
+      {
+        "image": "/media/kampus/birthday-surprise.webp",
+        "caption": "Birthday surprise"
+      },
+      {
+        "image": "/media/kampus/thank-you-poses.webp",
+        "caption": "Saying thank you"
+      },
+      {
+        "image": "/media/kampus/happy-friday.webp",
+        "caption": "Happy Friday!"
+      },
+      {
+        "image": "/media/kampus/online-catch-up.webp",
+        "caption": "December: online catch-up"
+      },
+      {
         "image": "/media/journey/masks-on.webp",
         "caption": "Masks on, still smiling",
         "pair_with_next": false
@@ -310,6 +374,14 @@
         "image": "/media/croofood/review-3.webp",
         "caption": "A happy customer",
         "pair_with_next": false
+      },
+      {
+        "image": "/media/croofood/menu.webp",
+        "caption": "The menu"
+      },
+      {
+        "image": "/media/croofood/open-order.webp",
+        "caption": "Open order!"
       }
     ]
   },

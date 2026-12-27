@@ -177,6 +177,15 @@
   ],
   "w": 991
  },
+ "/media/croofood/banana-crunchy-review.webp": {
+  "bytes": 31386,
+  "h": 1010,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 618
+ },
  "/media/croofood/dessert.webp": {
   "bytes": 81216,
   "h": 1182,
@@ -185,6 +194,24 @@
    480
   ],
   "w": 828
+ },
+ "/media/croofood/menu.webp": {
+  "bytes": 35646,
+  "h": 1347,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 663
+ },
+ "/media/croofood/open-order.webp": {
+  "bytes": 57702,
+  "h": 1323,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 768
  },
  "/media/croofood/orders.webp": {
   "bytes": 76372,
@@ -242,6 +269,43 @@
   ],
   "w": 1241
  },
+ "/media/extras/little-friend.webp": {
+  "bytes": 93202,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/extras/office-certificate.webp": {
+  "bytes": 245502,
+  "h": 1200,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1600
+ },
+ "/media/extras/volunteer-certificate.webp": {
+  "bytes": 276420,
+  "h": 1200,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1600
+ },
+ "/media/fadia-standing.webp": {
+  "bytes": 38968,
+  "h": 1216,
+  "sizes": [
+   200
+  ],
+  "w": 397
+ },
  "/media/graduation/cap.webp": {
   "bytes": 39444,
   "h": 1500,
@@ -250,6 +314,15 @@
    480
   ],
   "w": 1001
+ },
+ "/media/graduation/ceremony-steps.webp": {
+  "bytes": 144884,
+  "h": 1464,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 788
  },
  "/media/graduation/gown.webp": {
   "bytes": 44132,
@@ -289,6 +362,16 @@
   ],
   "w": 1000
  },
+ "/media/graduation/receiving-the-diploma.webp": {
+  "bytes": 91894,
+  "h": 792,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1220
+ },
  "/media/graduation/sash.webp": {
   "bytes": 49924,
   "h": 1001,
@@ -316,6 +399,25 @@
    480
   ],
   "w": 1001
+ },
+ "/media/graduation/studio-sash.webp": {
+  "bytes": 125724,
+  "h": 1260,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 960
+ },
+ "/media/graduation/the-tassel.webp": {
+  "bytes": 90070,
+  "h": 792,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1220
  },
  "/media/help/administration.jpg": {
   "bytes": 57566,
@@ -440,6 +542,61 @@
   ],
   "w": 828
  },
+ "/media/kampus/batik-day-collage.webp": {
+  "bytes": 151540,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/batik-day.webp": {
+  "bytes": 146750,
+  "h": 1324,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/birthday-collage.webp": {
+  "bytes": 136082,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/birthday-surprise.webp": {
+  "bytes": 84478,
+  "h": 828,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1472
+ },
+ "/media/kampus/class-film.webp": {
+  "bytes": 155490,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/class-in-white.webp": {
+  "bytes": 100174,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
  "/media/kampus/class-photo-2021.webp": {
   "bytes": 109892,
   "h": 978,
@@ -458,6 +615,33 @@
   ],
   "w": 828
  },
+ "/media/kampus/food-chain-poster.webp": {
+  "bytes": 24902,
+  "h": 700,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/happy-friday.webp": {
+  "bytes": 192526,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/lake-trip.webp": {
+  "bytes": 48066,
+  "h": 748,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 746
+ },
  "/media/kampus/one-on-one-2021.webp": {
   "bytes": 38620,
   "h": 886,
@@ -466,6 +650,24 @@
    480
   ],
   "w": 792
+ },
+ "/media/kampus/online-catch-up.webp": {
+  "bytes": 25324,
+  "h": 330,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/pupils-worksheets.webp": {
+  "bytes": 154218,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
  },
  "/media/kampus/red-uniform-day-2021.webp": {
   "bytes": 88370,
@@ -479,6 +681,43 @@
  },
  "/media/kampus/schoolyard-2021.webp": {
   "bytes": 183688,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/schoolyard-collage.webp": {
+  "bytes": 213062,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/teachers-day-group.webp": {
+  "bytes": 219408,
+  "h": 828,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1472
+ },
+ "/media/kampus/teachers-day.webp": {
+  "bytes": 200246,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/teachers-portraits.webp": {
+  "bytes": 188434,
   "h": 1472,
   "sizes": [
    200,
@@ -504,6 +743,42 @@
    480
   ],
   "w": 828
+ },
+ "/media/kampus/thank-you-poses.webp": {
+  "bytes": 131908,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/two-classes.webp": {
+  "bytes": 113310,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/weekend-outfits.webp": {
+  "bytes": 179944,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/lphp/cake-handover.webp": {
+  "bytes": 53428,
+  "h": 597,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 812
  },
  "/media/lphp/cake.webp": {
   "bytes": 241266,
@@ -534,6 +809,133 @@
    960
   ],
   "w": 1500
+ },
+ "/media/modelling/class-certificate.webp": {
+  "bytes": 68038,
+  "h": 960,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 720
+ },
+ "/media/modelling/class-shoot.webp": {
+  "bytes": 43640,
+  "h": 854,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1280
+ },
+ "/media/modelling/fashion-event.webp": {
+  "bytes": 87810,
+  "h": 1280,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 720
+ },
+ "/media/modelling/looking-up.webp": {
+  "bytes": 15376,
+  "h": 1050,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 854
+ },
+ "/media/modelling/padang-fashion-summit.webp": {
+  "bytes": 123938,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/modelling/personality-class.webp": {
+  "bytes": 54908,
+  "h": 1425,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/modelling/picnic-set.webp": {
+  "bytes": 42288,
+  "h": 1080,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 720
+ },
+ "/media/modelling/picnic-smile.webp": {
+  "bytes": 45342,
+  "h": 1080,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 720
+ },
+ "/media/modelling/profile-pose.webp": {
+  "bytes": 15352,
+  "h": 1050,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 854
+ },
+ "/media/modelling/spotlight-apple.webp": {
+  "bytes": 28606,
+  "h": 1080,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 720
+ },
+ "/media/modelling/spotlight-basket.webp": {
+  "bytes": 21898,
+  "h": 1080,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 720
+ },
+ "/media/modelling/spotlight-walk.webp": {
+  "bytes": 41106,
+  "h": 1280,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 854
+ },
+ "/media/modelling/standing-pose.webp": {
+  "bytes": 14820,
+  "h": 1280,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 854
+ },
+ "/media/modelling/studio-collage.webp": {
+  "bytes": 21846,
+  "h": 1262,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 704
  },
  "/media/profile.jpg": {
   "bytes": 71265,
@@ -627,6 +1029,15 @@
   ],
   "w": 1500
  },
+ "/media/videi/badminton-2026-everyone.webp": {
+  "bytes": 57142,
+  "h": 720,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 960
+ },
  "/media/videi/badminton-2026.webp": {
   "bytes": 115266,
   "h": 1280,
@@ -635,6 +1046,24 @@
    480
   ],
   "w": 720
+ },
+ "/media/videi/claim-survey.webp": {
+  "bytes": 203604,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/videi/claim-vehicle.webp": {
+  "bytes": 55888,
+  "h": 481,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
  },
  "/media/videi/coffee-break.webp": {
   "bytes": 154848,
@@ -862,6 +1291,15 @@
   ],
   "w": 1125
  },
+ "/media/volunteer/thank-you-drawing.webp": {
+  "bytes": 145032,
+  "h": 1600,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 900
+ },
  "/media/volunteer/with-the-president.webp": {
   "bytes": 158100,
   "h": 1500,
@@ -894,6 +1332,16 @@
  },
  "/media/work/laboratory.jpg": {
   "bytes": 188887,
+  "h": 919,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1400
+ },
+ "/media/work/modelling.webp": {
+  "bytes": 21758,
   "h": 919,
   "sizes": [
    200,

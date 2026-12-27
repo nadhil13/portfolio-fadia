@@ -533,6 +533,53 @@ content:
           - name: caption
             label: Caption
             type: string
+      - name: album
+        label: Album (all photos by chapter)
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: note
+            label: Note
+            type: string
+          - name: all_label
+            label: Label of the first tab
+            type: string
+          - name: more_label
+            label: Show all label
+            type: string
+          - name: less_label
+            label: Show fewer label
+            type: string
+          - name: chapters
+            label: Chapters
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: color
+                label: Colour (hex)
+                type: string
+              - name: from
+                label: Take photos from (work or education; empty = photos below)
+                type: string
+              - name: item
+                label: Which one (1 = first)
+                type: number
+              - name: photos
+                label: Photos
+                type: object
+                list: true
+                fields:
+                  - name: image
+                    label: Image
+                    type: image
+                  - name: caption
+                    label: Caption
+                    type: string
 
   - name: skills
     label: Skills & tools

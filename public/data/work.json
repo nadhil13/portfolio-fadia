@@ -85,6 +85,18 @@
       {
         "image": "/media/videi/coffee-break.webp",
         "caption": "Coffee break"
+      },
+      {
+        "image": "/media/videi/badminton-2026-everyone.webp",
+        "caption": "AAUI badminton tournament 2026, everyone on court"
+      },
+      {
+        "image": "/media/videi/claim-survey.webp",
+        "caption": "Vehicle claim survey, checking the damage"
+      },
+      {
+        "image": "/media/videi/claim-vehicle.webp",
+        "caption": "The vehicle from the same survey"
       }
     ]
   },
@@ -160,6 +172,10 @@
       {
         "image": "/media/journey/volunteer-lesson.jpg",
         "caption": "Explaining, one slide at a time"
+      },
+      {
+        "image": "/media/volunteer/thank-you-drawing.webp",
+        "caption": "A thank-you drawing from one of the children"
       },
       {
         "image": "/media/work/volunteer.jpg",
@@ -289,6 +305,78 @@
       {
         "image": "/media/kampus/schoolyard-2021.webp",
         "caption": "In the schoolyard, November 2021"
+      },
+      {
+        "image": "/media/kampus/teachers-portraits.webp",
+        "caption": "Portraits with the teachers and the team"
+      },
+      {
+        "image": "/media/kampus/class-in-white.webp",
+        "caption": "Class photo with the team, in white and red"
+      },
+      {
+        "image": "/media/kampus/two-classes.webp",
+        "caption": "Two classes, two photos"
+      },
+      {
+        "image": "/media/kampus/class-film.webp",
+        "caption": "Between poses with my class"
+      },
+      {
+        "image": "/media/kampus/schoolyard-collage.webp",
+        "caption": "Schoolyard photos, 20 November 2021"
+      },
+      {
+        "image": "/media/kampus/pupils-worksheets.webp",
+        "caption": "Notes left on pupils’ worksheets: keep studying!"
+      },
+      {
+        "image": "/media/kampus/food-chain-poster.webp",
+        "caption": "A handmade poster about the food chain"
+      },
+      {
+        "image": "/media/kampus/teachers-day-group.webp",
+        "caption": "Teachers’ Day in the schoolyard"
+      },
+      {
+        "image": "/media/kampus/teachers-day.webp",
+        "caption": "Teachers’ Day, a day in four photos"
+      },
+      {
+        "image": "/media/kampus/birthday-surprise.webp",
+        "caption": "A birthday cake for one of the teachers"
+      },
+      {
+        "image": "/media/kampus/birthday-collage.webp",
+        "caption": "Birthday surprise, start to finish"
+      },
+      {
+        "image": "/media/kampus/thank-you-poses.webp",
+        "caption": "Saying thank you, the fun way"
+      },
+      {
+        "image": "/media/kampus/batik-day.webp",
+        "caption": "Batik day with the team"
+      },
+      {
+        "image": "/media/kampus/batik-day-collage.webp",
+        "caption": "Batik day, framed"
+      },
+      {
+        "image": "/media/kampus/happy-friday.webp",
+        "caption": "Happy Friday!"
+      },
+      {
+        "image": "/media/kampus/weekend-outfits.webp",
+        "caption": "The whole team, out of uniform"
+      },
+      {
+        "image": "/media/kampus/lake-trip.webp",
+        "caption": "A day out by the lake with the team"
+      },
+      {
+        "image": "/media/kampus/online-catch-up.webp",
+        "caption": "Online catch-up, 18 December 2021"
       }
     ]
   },
@@ -342,6 +430,18 @@
       {
         "image": "/media/croofood/review-3.webp",
         "caption": "Customer review: “good overall”"
+      },
+      {
+        "image": "/media/croofood/menu.webp",
+        "caption": "The croo.food menu"
+      },
+      {
+        "image": "/media/croofood/open-order.webp",
+        "caption": "Open order: mango pudding and banana crunchy"
+      },
+      {
+        "image": "/media/croofood/banana-crunchy-review.webp",
+        "caption": "A customer trying banana crunchy"
       }
     ]
   },
@@ -385,6 +485,10 @@
         "caption": "A thank-you gift for the lab"
       },
       {
+        "image": "/media/lphp/cake-handover.webp",
+        "caption": "Handing over the cake at LPHP"
+      },
+      {
         "image": "/media/lphp/cake.webp",
         "caption": "Cake in the office"
       },
@@ -411,6 +515,93 @@
       {
         "image": "/media/reports/lphp-report-rice.jpg",
         "caption": "LPHP report: pest and disease symptoms on rice"
+      }
+    ]
+  },
+  {
+    "title": "Modelling & Grooming",
+    "period": "FEB – JUN 2026",
+    "role": "CLASS · PADANG",
+    "tagline": "Learning to walk in with confidence and speak with care.",
+    "points": [
+      {
+        "bold": "Presence.",
+        "text": "Practised posture, body language and expression for a professional impression."
+      },
+      {
+        "bold": "Grooming and service manners.",
+        "text": "Trained in professional grooming and the etiquette of serving people."
+      },
+      {
+        "bold": "Communication.",
+        "text": "Worked on self-presentation for better conversations with customers."
+      }
+    ],
+    "image": "/media/work/modelling.webp",
+    "image_alt": "Fadia in a studio portrait, dressed in black against a white background",
+    "image_focus": "50% 40%",
+    "image_ratio": "wide",
+    "background": "#1F3A5F",
+    "text_color": "#FFFFFF",
+    "highlight": "#FFD66B",
+    "tilt": -1.5,
+    "gallery_label": "SEE STUDIO PHOTOS ↗",
+    "gallery": [
+      {
+        "image": "/media/modelling/picnic-smile.webp",
+        "caption": "Studio shoot: picnic set"
+      },
+      {
+        "image": "/media/modelling/spotlight-walk.webp",
+        "caption": "Studio shoot: in the spotlight"
+      },
+      {
+        "image": "/media/modelling/looking-up.webp",
+        "caption": "Studio portrait in black"
+      },
+      {
+        "image": "/media/modelling/class-shoot.webp",
+        "caption": "Group shoot in the studio"
+      },
+      {
+        "image": "/media/modelling/personality-class.webp",
+        "caption": "Personality Class by Yolass"
+      },
+      {
+        "image": "/media/modelling/standing-pose.webp",
+        "caption": "Full-length portrait"
+      },
+      {
+        "image": "/media/modelling/profile-pose.webp",
+        "caption": "Studio portrait, eyes on the camera"
+      },
+      {
+        "image": "/media/modelling/studio-collage.webp",
+        "caption": "Four studio poses"
+      },
+      {
+        "image": "/media/modelling/spotlight-basket.webp",
+        "caption": "In the spotlight, with the basket"
+      },
+      {
+        "image": "/media/modelling/spotlight-apple.webp",
+        "caption": "An apple and a laugh"
+      },
+      {
+        "image": "/media/modelling/picnic-set.webp",
+        "caption": "Picnic set, hat on"
+      },
+      {
+        "image": "/media/modelling/class-certificate.webp",
+        "caption": "Certificate in hand"
+      },
+      {
+        "image": "/media/modelling/fashion-event.webp",
+        "caption": "At a fashion event"
+      },
+      {
+        "image": "/media/modelling/padang-fashion-summit.webp",
+        "caption": "Number 003 at Padang Fashion Summit 2026"
       }
     ]
   }

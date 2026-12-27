@@ -1,7 +1,7 @@
 {
-  "photo": "/media/profile.jpg",
-  "photo_alt": "Portrait of Fadia Salsabil Arsy smiling, in a black hijab and black blazer",
-  "photo_caption": "psst… tap the photo 👋",
+  "photo": "/media/fadia-standing.webp",
+  "photo_alt": "Fadia Salsabil Arsy standing and smiling, in a black hijab, black blazer and long black skirt",
+  "photo_caption": "psst… tap me 👋",
   "bubble": "hi there! 👋",
   "signature": "Fadia Salsabil Arsy",
   "statement": "I keep documents, data and people in sync, whether it is an insurance claim, a classroom or a neighborhood community.",
@@ -48,6 +48,22 @@
         {
           "image": "/media/graduation/profile.webp",
           "caption": "One last look"
+        },
+        {
+          "image": "/media/graduation/studio-sash.webp",
+          "caption": "Studio portrait with the S.Si sash"
+        },
+        {
+          "image": "/media/graduation/the-tassel.webp",
+          "caption": "The ceremony, September 2023"
+        },
+        {
+          "image": "/media/graduation/receiving-the-diploma.webp",
+          "caption": "On stage at the ceremony"
+        },
+        {
+          "image": "/media/graduation/ceremony-steps.webp",
+          "caption": "The ceremony in three photos"
         }
       ]
     },
