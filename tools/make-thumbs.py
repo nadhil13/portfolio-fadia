@@ -24,6 +24,6 @@ for folder, dirs, files in os.walk(ROOT):
             small.save(dst, quality=78, method=6)
             made.append(w)
         if made:
-            out[f'/media/{rel}'] = {'w': im.width, 'bytes': os.path.getsize(src), 'sizes': made}
+            out[f'/media/{rel}'] = {'w': im.width, 'h': im.height, 'bytes': os.path.getsize(src), 'sizes': made}
 json.dump(out, open('public/data/thumbs.json', 'w'), indent=1, sort_keys=True)
 print(len(out), 'images')

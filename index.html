@@ -1978,6 +1978,7 @@
       }
 
       .lightbox-stage {
+        touch-action: pan-y pinch-zoom;
         position: relative;
         display: flex;
         align-items: center;
@@ -4492,6 +4493,251 @@
           inset: -12px -5px;
         }
       }
+    
+      /* ---------- Motion ----------
+         Only translate, scale and opacity move, so phones can run it on the graphics chip */
+      .rise-word {
+        display: inline-block;
+        overflow: hidden;
+        padding: 0.14em 0.05em 0.1em;
+        margin: -0.14em -0.05em -0.1em;
+        vertical-align: top;
+      }
+
+      .rise-word > span {
+        display: inline-block;
+      }
+
+      .motion .rise .rise-word > span {
+        translate: 0 118%;
+        rotate: 5deg;
+        transform-origin: 0 100%;
+      }
+
+      .motion .is-visible .rise .rise-word > span,
+      .motion .rise.is-visible .rise-word > span {
+        translate: 0 0;
+        rotate: 0deg;
+        transition: translate 0.8s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--w, 0) * 75ms);
+      }
+
+      .motion .stagger > * {
+        opacity: 0;
+        translate: 0 20px;
+      }
+
+      .motion .stagger.is-visible > * {
+        opacity: 1;
+        translate: 0 0;
+        transition: opacity 0.55s ease-out, translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--i, 0) * 65ms);
+      }
+
+      .motion .pop {
+        opacity: 0;
+        scale: 0.86;
+        rotate: -5deg;
+      }
+
+      .motion .pop.is-visible {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+        transition: opacity 0.35s ease-out, scale 0.75s cubic-bezier(0.34, 1.5, 0.5, 1), rotate 0.75s cubic-bezier(0.34, 1.5, 0.5, 1);
+      }
+
+      .scroll-progress {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 90;
+        height: 4px;
+        background: #F2C14E;
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        pointer-events: none;
+        display: none;
+      }
+
+      /* Movement tied to scrolling, run by the browser itself where it can */
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .scroll-progress {
+            display: block;
+            animation: grow-x linear both;
+            animation-timeline: scroll(root);
+          }
+
+          /* On wide screens the folders already move as a stack */
+          @media (max-width: 900px) {
+            .taped-photo-inner img {
+              animation: photo-drift linear both;
+              animation-timeline: view();
+            }
+          }
+
+          .hero .name {
+            animation: name-drift linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 100vh;
+          }
+        }
+      }
+
+      @keyframes grow-x {
+        to { transform: scaleX(1); }
+      }
+
+      @keyframes photo-drift {
+        from { scale: 1.14; translate: 0 -3%; }
+        to { scale: 1.04; translate: 0 2%; }
+      }
+
+      @keyframes name-drift {
+        to { translate: 0 90px; }
+      }
+
+      /* Buttons answer a press */
+      button,
+      .btn,
+      .folder-link,
+      .route-card {
+        transition-property: transform, translate, scale, background-color, color, box-shadow, opacity;
+        transition-duration: 0.2s;
+      }
+
+      button:active,
+      .btn:active {
+        scale: 0.96;
+      }
+
+      /* Moments: two film strips of photos */
+      /* Strips run the full width of the window; the heading keeps the text column */
+      .sec.moments {
+        max-width: none;
+        padding: 84px 0;
+        overflow-x: clip;
+      }
+
+      .film-head {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 5vw;
+      }
+
+      .film {
+        --film-h: clamp(130px, 19vw, 230px);
+        display: flex;
+        width: max-content;
+        margin-top: 18px;
+        will-change: transform;
+        animation: marquee-scroll var(--film-time, 70s) linear infinite;
+      }
+
+      .film.is-back {
+        animation-direction: reverse;
+      }
+
+      .film-head + .film {
+        margin-top: 44px;
+      }
+
+      .film-group {
+        display: flex;
+        flex-shrink: 0;
+      }
+
+      .film-pic {
+        height: var(--film-h);
+        margin: 0 9px;
+        padding: 6px;
+        border: 0;
+        border-radius: 0;
+        background: #ffffff;
+        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+        rotate: var(--r, 0deg);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .film-pic img {
+        display: block;
+        height: 100%;
+        width: auto;
+        object-fit: cover;
+      }
+
+      @media (hover: hover) {
+        .moments:hover .film {
+          animation-play-state: paused;
+        }
+
+        .film-pic:hover {
+          rotate: 0deg;
+          translate: 0 -6px;
+          scale: 1.04;
+        }
+
+        .taped-photo {
+          transition: rotate 0.45s var(--ease), translate 0.45s var(--ease);
+        }
+
+        .taped-photo:hover {
+          rotate: -1.4deg;
+          translate: 0 -5px;
+        }
+      }
+
+      .is-resting,
+      .is-resting * {
+        animation-play-state: paused !important;
+      }
+
+      /* More than one note */
+      .sticky-wall {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+        gap: 40px 30px;
+        max-width: 1080px;
+        margin: 0 auto;
+        align-items: start;
+      }
+
+      .sticky-wall .sticky-note {
+        max-width: none;
+        padding: 34px 26px 28px;
+      }
+
+      .sticky-wall .sticky-note:nth-child(2) {
+        background: #FFD9E4;
+        rotate: 2.6deg;
+      }
+
+      .sticky-wall .sticky-note:nth-child(3) {
+        background: #D5EFE6;
+        rotate: 0.6deg;
+      }
+
+      .sticky-wall .sticky-caption {
+        padding-right: 0;
+      }
+
+      .sticky-head {
+        margin: 0 0 44px;
+        text-align: center;
+        font-size: 36px;
+        line-height: 1;
+        color: var(--accent);
+        rotate: -2deg;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .film {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4514,6 +4760,7 @@
       </div>
     </header>
 
+    <div class="scroll-progress" aria-hidden="true"></div>
     <main id="main">
       <section id="hero" class="hero" data-section="hero" tabindex="0" aria-roledescription="carousel" aria-label="Featured roles"></section>
       <div id="marquee" class="band marquee-band" data-section="hero"></div>
@@ -4526,6 +4773,7 @@
       <section id="help" class="sec" data-section="help"></section>
       <section id="testimonial" class="sec" data-section="testimonial" hidden></section>
       <section id="skills" class="sec" data-section="skills"></section>
+      <section id="moments" class="sec moments" data-section="moments" hidden></section>
       <section id="cta" data-section="site"></section>
       <section id="certificates" class="sec" data-section="certificates"></section>
       <section id="journey" class="sec" data-section="journey"></section>
@@ -4558,6 +4806,7 @@
           'certificates',
           'journey',
           'contact',
+          'moments',
         ];
 
         const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -4969,10 +5218,124 @@
           }
         };
 
+        // Two film strips of photos that open in the viewer
+        const buildMoments = (moments) => {
+          const el = document.getElementById('moments');
+          const photos = (Array.isArray(moments?.photos) ? moments.photos : []).filter((p) => p && safeUrl(p.image));
+          if (!el || photos.length < 6) {
+            if (el) el.hidden = true;
+            return;
+          }
+          const half = Math.ceil(photos.length / 2);
+          const tilt = [-1.4, 0.9, -0.6, 1.5, -1, 0.5];
+          const pic = (p, n, copy) => {
+            const t = thumbs[`/${asset(p.image)}`];
+            const ratio = t && t.h ? ` style="aspect-ratio:${t.w} / ${t.h}"` : '';
+            return `<button type="button" class="film-pic" data-moment="${n}" style="--r:${tilt[n % 6]}deg" aria-label="${esc(p.caption || 'Open photo')}"${copy ? ' tabindex="-1"' : ''}>${renderImg(p.image, '', { sizes: '(max-width: 760px) 150px, 300px' }).replace('<img', `<img${ratio}`)}</button>`;
+          };
+          const strip = (from, to, back) => {
+            const list = photos.slice(from, to);
+            const group = (copy) => `<div class="film-group"${copy ? ' aria-hidden="true"' : ''}>${list.map((p, k) => pic(p, from + k, copy)).join('')}</div>`;
+            return `<div class="film${back ? ' is-back' : ''}" style="--film-time:${list.length * 6}s">${group(false)}${group(true)}</div>`;
+          };
+          el.innerHTML = `
+            <div class="sec-head film-head reveal">
+              ${moments.title ? `<h2 class="h">${esc(moments.title)}</h2>` : ''}
+              ${moments.note ? `<p class="sec-note">${esc(moments.note)}</p>` : ''}
+            </div>
+            ${strip(0, half, false)}
+            ${strip(half, photos.length, true)}
+          `;
+          el.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-moment]');
+            if (btn) openLightbox(photos.map((p) => ({ src: p.image, title: p.caption || '', meta: '' })), Number(btn.dataset.moment));
+          });
+          el.hidden = false;
+        };
+
+        // Headings rise word by word, lists follow one by one, photos land on the page
+        const setupMotion = () => {
+          if (prefersReducedMotion() || !('translate' in document.documentElement.style)) return;
+          document.documentElement.classList.add('motion');
+
+          document.querySelectorAll('.sec-head .h, .partners-title, .contact-title, #cv .h, #help .h').forEach((h) => {
+            if (h.classList.contains('rise') || h.children.length) return;
+            const words = h.textContent.trim().split(/\s+/);
+            h.setAttribute('aria-label', h.textContent.trim());
+            h.innerHTML = words
+              .map((w, i) => `<span class="rise-word" aria-hidden="true"><span style="--w:${i}">${esc(w)}</span></span>`)
+              .join(' ');
+            h.classList.add('rise');
+          });
+
+          document.querySelectorAll('.folder-points, .edu-list, .tools-grid, .peek-row').forEach((el) => el.classList.add('stagger'));
+          // Once an entrance has played, its classes go away and hover effects take over
+          const entrance = new IntersectionObserver((entries) => {
+            entries.forEach(({ isIntersecting, target }) => {
+              if (!isIntersecting) return;
+              entrance.unobserve(target);
+              target.classList.add('is-visible');
+              setTimeout(() => target.classList.remove('stagger', 'pop', 'is-visible'), 1700);
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('.stagger').forEach((el) => {
+            [...el.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 9)));
+            entrance.observe(el);
+          });
+          document.querySelectorAll('.folder-right').forEach((el) => {
+            el.classList.add('pop');
+            entrance.observe(el);
+          });
+
+          // Numbers count up the first time they are seen
+          const counter = new IntersectionObserver((entries) => {
+            entries.forEach(({ isIntersecting, target }) => {
+              if (!isIntersecting) return;
+              counter.unobserve(target);
+              const m = target.textContent.match(/^(\d+)(.*)$/s);
+              if (!m || Number(m[1]) < 10) return;
+              const end = Number(m[1]);
+              const start = performance.now();
+              const tick = (now) => {
+                const t = Math.min(1, (now - start) / 1100);
+                target.textContent = `${Math.round(end * (1 - Math.pow(1 - t, 3)))}${m[2]}`;
+                if (t < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            });
+          }, { threshold: 0.6 });
+          document.querySelectorAll('.fcard-stat-val').forEach((el) => counter.observe(el));
+
+          // Anything that loops rests while it is off screen
+          const rest = new IntersectionObserver((entries) => {
+            entries.forEach((e) => e.target.classList.toggle('is-resting', !e.isIntersecting));
+          }, { rootMargin: '120px' });
+          document.querySelectorAll('.marquee-strip, .partners-rows, .moments').forEach((el) => rest.observe(el));
+        };
+
         const buildTestimonial = (testimonial) => {
           const el = document.getElementById('testimonial');
           if (!el) return;
-          const quote = String(testimonial?.quote || '').trim();
+          const notes = (Array.isArray(testimonial?.quotes) ? testimonial.quotes : []).filter((n) => String(n?.quote || '').trim());
+          if (notes.length > 1) {
+            el.innerHTML = `
+              ${testimonial.label ? `<p class="sticky-head hand reveal">${esc(testimonial.label)}</p>` : ''}
+              <div class="sticky-wall stagger">
+                ${notes
+                  .map(
+                    (n) => `
+                  <figure class="sticky-note">
+                    <span class="sticky-tape" aria-hidden="true"></span>
+                    <blockquote class="sticky-quote">&ldquo;${esc(n.quote)}&rdquo;</blockquote>
+                    <figcaption class="sticky-caption"><b>${esc(n.name || '')}</b>${n.role ? ` · ${esc(n.role)}` : ''}</figcaption>
+                  </figure>`
+                  )
+                  .join('')}
+              </div>`;
+            el.hidden = false;
+            return;
+          }
+          const quote = String(testimonial?.quote || notes[0]?.quote || '').trim();
           if (!quote) {
             el.innerHTML = '';
             el.hidden = true;
@@ -6037,10 +6400,50 @@
           countEl.textContent = multi ? `${lbIndex + 1} / ${lbItems.length}` : '';
         };
 
-        const stepLightbox = (delta) => {
+        let lbOrigin = null;
+        document.addEventListener(
+          'click',
+          (e) => {
+            const from = e.target.closest?.('button, a, .char');
+            const pic = e.target.tagName === 'IMG' ? e.target : from?.querySelector?.('img');
+            const box = pic?.getBoundingClientRect();
+            lbOrigin = box && box.width > 20 ? box : null;
+          },
+          true
+        );
+
+        const LB_EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+        const canAnimate = (el) => !prefersReducedMotion() && typeof el?.animate === 'function';
+        const whenShown = (img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+
+        const stepLightbox = (delta, fromX = 0) => {
           if (lbItems.length <= 1) return;
+          const img = lightboxEl.querySelector('.lightbox-img');
           lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
-          renderLightboxSlide();
+          const turn = lbIndex;
+          const show = () => {
+            if (turn !== lbIndex) return;
+            renderLightboxSlide();
+            if (!canAnimate(img)) return;
+            whenShown(img).then(() => {
+              if (turn !== lbIndex) return;
+              img.getAnimations().forEach((a) => a.cancel());
+              img.animate(
+                [{ transform: `translateX(${delta * 70}px) rotate(${delta * 1.5}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+                { duration: 340, easing: LB_EASE }
+              );
+            });
+          };
+          if (!canAnimate(img)) {
+            show();
+            return;
+          }
+          img.getAnimations().forEach((a) => a.cancel());
+          const out = img.animate(
+            [{ transform: `translateX(${fromX}px)`, opacity: 1 }, { transform: `translateX(${fromX - delta * 90}px)`, opacity: 0 }],
+            { duration: 130, easing: 'ease-in', fill: 'forwards' }
+          );
+          out.onfinish = show;
         };
 
         const closeLightbox = () => {
@@ -6098,7 +6501,21 @@
           });
           let lbStartX = null;
           let lbStartY = null;
+          const lbImg = lightboxEl.querySelector('.lightbox-img');
+          lbImg.draggable = false;
+          const lbSettle = (dx) => {
+            lbImg.style.transform = '';
+            if (dx && canAnimate(lbImg)) {
+              lbImg.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 260, easing: LB_EASE });
+            }
+          };
+          lightboxEl.addEventListener('pointermove', (e) => {
+            if (lbStartX === null || lbItems.length <= 1) return;
+            const dx = e.clientX - lbStartX;
+            if (Math.abs(dx) > 6) lbImg.style.transform = `translateX(${dx}px) rotate(${(dx / 90).toFixed(2)}deg)`;
+          });
           lightboxEl.addEventListener('pointerdown', (e) => {
+            if (!e.isPrimary || e.target.closest('button')) return;
             lbStartX = e.clientX;
             lbStartY = e.clientY;
           });
@@ -6108,11 +6525,15 @@
             const dy = e.clientY - lbStartY;
             lbStartX = null;
             lbStartY = null;
-            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-              stepLightbox(dx < 0 ? 1 : -1);
+            lbImg.style.transform = '';
+            if (lbItems.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              stepLightbox(dx < 0 ? 1 : -1, dx);
+            } else {
+              lbSettle(Math.abs(dx) > 6 ? dx : 0);
             }
           });
           lightboxEl.addEventListener('pointercancel', () => {
+            lbSettle(0);
             lbStartX = null;
             lbStartY = null;
           });
@@ -6145,6 +6566,21 @@
             el.setAttribute('open', '');
           }
           el.querySelector('.lightbox-close').focus();
+          const img = el.querySelector('.lightbox-img');
+          img.getAnimations?.().forEach((a) => a.cancel());
+          const origin = lbOrigin;
+          if (canAnimate(img)) {
+            el.animate([{ backgroundColor: 'rgba(17,17,17,0)' }, {}], { duration: 260 });
+            img.style.opacity = '0';
+            whenShown(img).then(() => {
+              img.style.opacity = '';
+              const to = img.getBoundingClientRect();
+              const from = origin && to.width
+                ? `translate(${origin.left + origin.width / 2 - to.left - to.width / 2}px, ${origin.top + origin.height / 2 - to.top - to.height / 2}px) scale(${Math.max(origin.width / to.width, origin.height / to.height)})`
+                : 'scale(0.9)';
+              img.animate([{ transform: from, opacity: origin ? 1 : 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: LB_EASE });
+            });
+          }
         };
 
         // The Route So Far (#route)
@@ -8246,6 +8682,7 @@
           buildHelp(data.site, data.help, data.contact);
           buildTestimonial(data.testimonial);
           buildSkills(data.site, data.skills);
+          buildMoments(data.moments);
           buildCta(data.site);
           buildCertificates(data.site, data.certificates);
           buildJourney(data.site, data.journey);
@@ -8253,6 +8690,7 @@
           renderFooter(data.site);
 
           applyTornEdges(document);
+          setupMotion();
           observeReveals(document);
         };
 

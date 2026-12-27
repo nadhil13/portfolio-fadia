@@ -199,7 +199,7 @@
   },
   {
     "year": 2022,
-    "color": "#C2410C",
+    "color": "#0B6E69",
     "cover": "/media/certificates/kampus-mengajar-2-2022.jpg",
     "photos": [
       {
@@ -213,6 +213,16 @@
         "pair_with_next": false
       },
       {
+        "image": "/media/lphp/team.webp",
+        "caption": "With the LPHP team",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/lphp/thank-you.webp",
+        "caption": "A thank-you gift",
+        "pair_with_next": false
+      },
+      {
         "image": "/media/reports/lphp-report-cover.jpg",
         "caption": "LPHP & PAH report",
         "pair_with_next": false
@@ -220,6 +230,85 @@
       {
         "image": "/media/certificates/kampus-mengajar-2-2022.jpg",
         "caption": "Kampus Mengajar, taught in 2021",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
+    "year": 2021,
+    "color": "#C2410C",
+    "cover": "/media/kampus/teachers.webp",
+    "photos": [
+      {
+        "image": "/media/kampus/teachers.webp",
+        "caption": "First photo with the teachers",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/kampus/one-on-one.webp",
+        "caption": "One on one",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/kampus/assembly.webp",
+        "caption": "Assembly in the schoolyard",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/kampus/after-class.webp",
+        "caption": "October: after class",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/kampus/schoolyard.webp",
+        "caption": "November: in the schoolyard",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/kampus/class-photo.webp",
+        "caption": "Class photo",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/kampus/team.webp",
+        "caption": "With the team",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/kampus/farewell.webp",
+        "caption": "Farewell with the teachers",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/journey/masks-on.webp",
+        "caption": "Masks on, still smiling",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/journey/masks-on-2.webp",
+        "caption": "Selfies with a friend",
+        "pair_with_next": false
+      }
+    ]
+  },
+  {
+    "year": 2020,
+    "color": "#6D3FC0",
+    "cover": "/media/croofood/dessert.webp",
+    "photos": [
+      {
+        "image": "/media/croofood/dessert.webp",
+        "caption": "croo.food desserts",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/croofood/orders.webp",
+        "caption": "Handing over orders",
+        "pair_with_next": false
+      },
+      {
+        "image": "/media/croofood/review-3.webp",
+        "caption": "A happy customer",
         "pair_with_next": false
       }
     ]

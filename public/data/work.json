@@ -59,6 +59,10 @@
         "caption": "AAUI Padang badminton competition, 20 September 2025"
       },
       {
+        "image": "/media/videi/badminton-2025-team.webp",
+        "caption": "Everyone on court, September 2025"
+      },
+      {
         "image": "/media/videi/badminton-2026.webp",
         "caption": "AAUI Padang badminton tournament, 24 October 2026"
       },
@@ -240,19 +244,58 @@
     ],
     "link_label": "VIEW CERTIFICATE ↗",
     "link_url": "/media/certificates/kampus-mengajar-2-2022.jpg",
-    "image": "/media/work/kampus-mengajar.jpg",
-    "image_alt": "Illustration of a graduation cap",
+    "image": "/media/work/kampus-teachers.webp",
+    "image_alt": "Teachers and Kampus Mengajar team in the schoolyard with Independence Day decorations",
     "image_focus": "50% 50%",
     "image_ratio": "wide",
     "background": "#B93C0A",
     "text_color": "#FFFFFF",
     "highlight": "#FFD66B",
-    "tilt": 1.5
+    "tilt": 1.5,
+    "gallery_label": "SEE SCHOOL PHOTOS ↗",
+    "gallery": [
+      {
+        "image": "/media/kampus/one-on-one.webp",
+        "caption": "Helping a student, one on one"
+      },
+      {
+        "image": "/media/kampus/teachers.webp",
+        "caption": "First photo with the teachers"
+      },
+      {
+        "image": "/media/kampus/farewell.webp",
+        "caption": "Farewell with the teachers"
+      },
+      {
+        "image": "/media/kampus/team.webp",
+        "caption": "With the Kampus Mengajar team"
+      },
+      {
+        "image": "/media/kampus/assembly.webp",
+        "caption": "Assembly in the schoolyard"
+      },
+      {
+        "image": "/media/kampus/after-class.webp",
+        "caption": "After class, October 2021"
+      },
+      {
+        "image": "/media/kampus/class-photo.webp",
+        "caption": "Class photo"
+      },
+      {
+        "image": "/media/kampus/red-uniform-day.webp",
+        "caption": "A full classroom"
+      },
+      {
+        "image": "/media/kampus/schoolyard.webp",
+        "caption": "In the schoolyard, November 2021"
+      }
+    ]
   },
   {
     "title": "Small Business",
     "period": "OCT 2020 – AUG 2021",
-    "role": "UMKM OWNER",
+    "role": "CROO.FOOD · DESSERTS",
     "tagline": "Running everything myself, from the first order to the cash book.",
     "points": [
       {
@@ -270,14 +313,37 @@
     ],
     "link_label": "",
     "link_url": "",
-    "image": "/media/work/umkm.jpg",
-    "image_alt": "Illustration of a small shop",
+    "image": "/media/work/croofood.webp",
+    "image_alt": "A croo.food chocolate dessert with Oreo, with a customer’s comments written on the photo",
     "image_focus": "50% 50%",
     "image_ratio": "wide",
     "background": "#F3B8CB",
     "text_color": "#111111",
     "highlight": "#A3124B",
-    "tilt": -1.5
+    "tilt": -1.5,
+    "gallery_label": "SEE ORDERS & REVIEWS ↗",
+    "gallery": [
+      {
+        "image": "/media/croofood/dessert.webp",
+        "caption": "Chocolate dessert, reviewed by a customer"
+      },
+      {
+        "image": "/media/croofood/orders.webp",
+        "caption": "Handing over orders"
+      },
+      {
+        "image": "/media/croofood/review-1.webp",
+        "caption": "Customer review: the Regal and Oreo dessert"
+      },
+      {
+        "image": "/media/croofood/review-2.webp",
+        "caption": "Customer review: the mango pudding"
+      },
+      {
+        "image": "/media/croofood/review-3.webp",
+        "caption": "Customer review: “good overall”"
+      }
+    ]
   },
   {
     "title": "Laboratory Internships",
@@ -308,8 +374,20 @@
     "text_color": "#FFFFFF",
     "highlight": "#F2C14E",
     "tilt": 2,
-    "gallery_label": "SEE REPORT PAGES ↗",
+    "gallery_label": "SEE PHOTOS & REPORTS ↗",
     "gallery": [
+      {
+        "image": "/media/lphp/team.webp",
+        "caption": "With the LPHP team, 2022"
+      },
+      {
+        "image": "/media/lphp/thank-you.webp",
+        "caption": "A thank-you gift for the lab"
+      },
+      {
+        "image": "/media/lphp/cake.webp",
+        "caption": "Cake in the office"
+      },
       {
         "image": "/media/reports/bbpom-report-cover.jpg",
         "caption": "BBPOM internship report, cover"

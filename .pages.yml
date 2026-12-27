@@ -495,6 +495,44 @@ content:
       - name: role
         label: Role
         type: string
+      - name: quotes
+        label: Notes (two or more are shown side by side)
+        type: object
+        list: true
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+          - name: name
+            label: Name
+            type: string
+          - name: role
+            label: Role
+            type: string
+
+  - name: moments
+    label: Moments (photo strips)
+    type: file
+    path: public/data/moments.json
+    format: json
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: note
+        label: Note
+        type: string
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: caption
+            label: Caption
+            type: string
 
   - name: skills
     label: Skills & tools

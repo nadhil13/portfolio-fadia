@@ -1,6 +1,23 @@
 {
-  "label": "what they said ✨",
+  "label": "what croo.food customers said ✨",
   "quote": "",
   "name": "",
-  "role": ""
+  "role": "",
+  "quotes": [
+    {
+      "quote": "The dessert is good and not too rich. It isn't only Oreo, there's Regal in it too, so I don't get bored of it.",
+      "name": "croo.food customer",
+      "role": "translated from Indonesian"
+    },
+    {
+      "quote": "The custard is thick and the mango isn't sour. Simply the best!",
+      "name": "croo.food customer",
+      "role": "translated from Indonesian"
+    },
+    {
+      "quote": "I'm not one for sweet things, but I really love this dessert.",
+      "name": "croo.food customer",
+      "role": "translated from Indonesian"
+    }
+  ]
 }

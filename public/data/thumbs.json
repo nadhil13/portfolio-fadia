@@ -1,6 +1,7 @@
 {
  "/media/certificates/admin-general-executive-talenesia-2025.jpg": {
   "bytes": 152510,
+  "h": 990,
   "sizes": [
    200,
    480,
@@ -10,6 +11,7 @@
  },
  "/media/certificates/admin-hr-vs-executive-talenesia-2024.jpg": {
   "bytes": 199076,
+  "h": 1115,
   "sizes": [
    200,
    480,
@@ -19,6 +21,7 @@
  },
  "/media/certificates/basic-of-hr-ioda-2024.jpg": {
   "bytes": 231302,
+  "h": 991,
   "sizes": [
    200,
    480,
@@ -28,6 +31,7 @@
  },
  "/media/certificates/data-analytics-revou-2024.jpg": {
   "bytes": 98609,
+  "h": 984,
   "sizes": [
    200,
    480,
@@ -37,6 +41,7 @@
  },
  "/media/certificates/digital-marketing-revou-2024.jpg": {
   "bytes": 98561,
+  "h": 986,
   "sizes": [
    200,
    480,
@@ -46,6 +51,7 @@
  },
  "/media/certificates/international-volunteer-malaysia-participant-2025.jpg": {
   "bytes": 239179,
+  "h": 911,
   "sizes": [
    200,
    480,
@@ -55,6 +61,7 @@
  },
  "/media/certificates/journal-embrio-2023.jpg": {
   "bytes": 310454,
+  "h": 1520,
   "sizes": [
    200,
    480
@@ -63,6 +70,7 @@
  },
  "/media/certificates/kampus-mengajar-2-2022.jpg": {
   "bytes": 111463,
+  "h": 958,
   "sizes": [
    200,
    480,
@@ -72,6 +80,7 @@
  },
  "/media/certificates/math-semifinalist-2012.jpg": {
   "bytes": 201160,
+  "h": 968,
   "sizes": [
    200,
    480,
@@ -81,6 +90,7 @@
  },
  "/media/certificates/microsoft-office-mediatama-2024.jpg": {
   "bytes": 323083,
+  "h": 1061,
   "sizes": [
    200,
    480,
@@ -90,6 +100,7 @@
  },
  "/media/certificates/operetta-2014.jpg": {
   "bytes": 175937,
+  "h": 855,
   "sizes": [
    200,
    480,
@@ -99,6 +110,7 @@
  },
  "/media/certificates/preparing-to-workplace-muamalat-2024.jpg": {
   "bytes": 134417,
+  "h": 978,
   "sizes": [
    200,
    480,
@@ -108,6 +120,7 @@
  },
  "/media/certificates/sales-business-development-ioda-2024.jpg": {
   "bytes": 234936,
+  "h": 991,
   "sizes": [
    200,
    480,
@@ -117,6 +130,7 @@
  },
  "/media/certificates/speakin-batch-1-2024.jpg": {
   "bytes": 283125,
+  "h": 2000,
   "sizes": [
    200,
    480,
@@ -126,6 +140,7 @@
  },
  "/media/certificates/strategi-dapat-kerja-talenesia-2024.jpg": {
   "bytes": 196547,
+  "h": 1115,
   "sizes": [
    200,
    480,
@@ -135,6 +150,7 @@
  },
  "/media/certificates/syariah-untuk-semua-muamalat-2024.jpg": {
   "bytes": 113703,
+  "h": 972,
   "sizes": [
    200,
    480,
@@ -144,6 +160,7 @@
  },
  "/media/certificates/teller-lppi-2025.jpg": {
   "bytes": 192901,
+  "h": 1023,
   "sizes": [
    200,
    480,
@@ -153,14 +170,61 @@
  },
  "/media/certificates/webinar-k3-capi-2024.jpg": {
   "bytes": 137690,
+  "h": 1400,
   "sizes": [
    200,
    480
   ],
   "w": 991
  },
- "/media/cv/cv-page-1.jpg": {
+ "/media/croofood/dessert.webp": {
+  "bytes": 81216,
+  "h": 1182,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/croofood/orders.webp": {
+  "bytes": 76372,
+  "h": 950,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/croofood/review-1.webp": {
+  "bytes": 65374,
+  "h": 1010,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/croofood/review-2.webp": {
+  "bytes": 67018,
+  "h": 1180,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/croofood/review-3.webp": {
+  "bytes": 45874,
+  "h": 1060,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/cv/cv-2026-page-1.jpg": {
   "bytes": 473851,
+  "h": 1754,
   "sizes": [
    200,
    480,
@@ -168,8 +232,9 @@
   ],
   "w": 1241
  },
- "/media/cv/cv-page-2.jpg": {
-  "bytes": 355697,
+ "/media/cv/cv-2026-page-2.jpg": {
+  "bytes": 355647,
+  "h": 1754,
   "sizes": [
    200,
    480,
@@ -179,6 +244,7 @@
  },
  "/media/graduation/cap.webp": {
   "bytes": 39444,
+  "h": 1500,
   "sizes": [
    200,
    480
@@ -187,6 +253,7 @@
  },
  "/media/graduation/gown.webp": {
   "bytes": 44132,
+  "h": 1001,
   "sizes": [
    200,
    480,
@@ -196,6 +263,7 @@
  },
  "/media/graduation/laughing.webp": {
   "bytes": 67122,
+  "h": 1500,
   "sizes": [
    200,
    480
@@ -204,6 +272,7 @@
  },
  "/media/graduation/medal.webp": {
   "bytes": 55426,
+  "h": 1001,
   "sizes": [
    200,
    480,
@@ -213,6 +282,7 @@
  },
  "/media/graduation/profile.webp": {
   "bytes": 69006,
+  "h": 1500,
   "sizes": [
    200,
    480
@@ -221,6 +291,7 @@
  },
  "/media/graduation/sash.webp": {
   "bytes": 49924,
+  "h": 1001,
   "sizes": [
    200,
    480,
@@ -230,6 +301,7 @@
  },
  "/media/graduation/staircase.webp": {
   "bytes": 49108,
+  "h": 1500,
   "sizes": [
    200,
    480
@@ -238,6 +310,7 @@
  },
  "/media/graduation/steps.webp": {
   "bytes": 62216,
+  "h": 1500,
   "sizes": [
    200,
    480
@@ -246,6 +319,7 @@
  },
  "/media/help/administration.jpg": {
   "bytes": 57566,
+  "h": 875,
   "sizes": [
    200,
    480,
@@ -255,6 +329,7 @@
  },
  "/media/help/content.jpg": {
   "bytes": 55973,
+  "h": 875,
   "sizes": [
    200,
    480,
@@ -264,6 +339,7 @@
  },
  "/media/help/mc.jpg": {
   "bytes": 58327,
+  "h": 875,
   "sizes": [
    200,
    480,
@@ -273,6 +349,7 @@
  },
  "/media/help/tutoring.jpg": {
   "bytes": 183054,
+  "h": 875,
   "sizes": [
    200,
    480,
@@ -282,14 +359,35 @@
  },
  "/media/journey/bbpom-lab.jpg": {
   "bytes": 130137,
+  "h": 930,
   "sizes": [
    200,
    480
   ],
   "w": 900
  },
+ "/media/journey/masks-on-2.webp": {
+  "bytes": 103950,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/journey/masks-on.webp": {
+  "bytes": 82566,
+  "h": 828,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1472
+ },
  "/media/journey/teller-training-2025.webp": {
   "bytes": 121854,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -299,6 +397,7 @@
  },
  "/media/journey/volunteer-lesson.jpg": {
   "bytes": 185399,
+  "h": 1400,
   "sizes": [
    200,
    480
@@ -307,6 +406,7 @@
  },
  "/media/journey/volunteer-matic.jpg": {
   "bytes": 329773,
+  "h": 1350,
   "sizes": [
    200,
    480
@@ -315,14 +415,129 @@
  },
  "/media/journey/volunteer-universiti-malaya.jpg": {
   "bytes": 415594,
+  "h": 1350,
   "sizes": [
    200,
    480
   ],
   "w": 1080
  },
+ "/media/kampus/after-class.webp": {
+  "bytes": 51520,
+  "h": 1192,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 733
+ },
+ "/media/kampus/assembly.webp": {
+  "bytes": 119954,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/class-photo.webp": {
+  "bytes": 99432,
+  "h": 978,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/farewell.webp": {
+  "bytes": 63148,
+  "h": 916,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/one-on-one.webp": {
+  "bytes": 37832,
+  "h": 886,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 792
+ },
+ "/media/kampus/red-uniform-day.webp": {
+  "bytes": 79600,
+  "h": 828,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1472
+ },
+ "/media/kampus/schoolyard.webp": {
+  "bytes": 174664,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/kampus/teachers.webp": {
+  "bytes": 216930,
+  "h": 828,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1472
+ },
+ "/media/kampus/team.webp": {
+  "bytes": 211556,
+  "h": 1472,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 828
+ },
+ "/media/lphp/cake.webp": {
+  "bytes": 241266,
+  "h": 1500,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1125
+ },
+ "/media/lphp/team.webp": {
+  "bytes": 199510,
+  "h": 1028,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1500
+ },
+ "/media/lphp/thank-you.webp": {
+  "bytes": 125466,
+  "h": 1125,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1500
+ },
  "/media/profile.jpg": {
   "bytes": 71265,
+  "h": 900,
   "sizes": [
    200,
    480
@@ -331,6 +546,7 @@
  },
  "/media/reports/bbpom-report-cover.jpg": {
   "bytes": 100480,
+  "h": 1521,
   "sizes": [
    200,
    480
@@ -339,6 +555,7 @@
  },
  "/media/reports/bbpom-report-lab-1.jpg": {
   "bytes": 113202,
+  "h": 1521,
   "sizes": [
    200,
    480
@@ -347,6 +564,7 @@
  },
  "/media/reports/bbpom-report-lab-2.jpg": {
   "bytes": 129537,
+  "h": 1521,
   "sizes": [
    200,
    480
@@ -355,6 +573,7 @@
  },
  "/media/reports/lphp-report-cover.jpg": {
   "bytes": 77204,
+  "h": 1521,
   "sizes": [
    200,
    480
@@ -363,6 +582,7 @@
  },
  "/media/reports/lphp-report-fungi.jpg": {
   "bytes": 122259,
+  "h": 1521,
   "sizes": [
    200,
    480
@@ -371,6 +591,7 @@
  },
  "/media/reports/lphp-report-rice.jpg": {
   "bytes": 161231,
+  "h": 1521,
   "sizes": [
    200,
    480
@@ -379,14 +600,26 @@
  },
  "/media/videi/anniversary-2026.webp": {
   "bytes": 176558,
+  "h": 1280,
   "sizes": [
    200,
    480
   ],
   "w": 960
  },
+ "/media/videi/badminton-2025-team.webp": {
+  "bytes": 190900,
+  "h": 1125,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1500
+ },
  "/media/videi/badminton-2025.webp": {
   "bytes": 317074,
+  "h": 1125,
   "sizes": [
    200,
    480,
@@ -396,6 +629,7 @@
  },
  "/media/videi/badminton-2026.webp": {
   "bytes": 115266,
+  "h": 1280,
   "sizes": [
    200,
    480
@@ -404,6 +638,7 @@
  },
  "/media/videi/coffee-break.webp": {
   "bytes": 154848,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -413,6 +648,7 @@
  },
  "/media/videi/insurance-day-2025-b.webp": {
   "bytes": 290238,
+  "h": 844,
   "sizes": [
    200,
    480,
@@ -422,6 +658,7 @@
  },
  "/media/videi/insurance-day-2025-c.webp": {
   "bytes": 225258,
+  "h": 844,
   "sizes": [
    200,
    480,
@@ -431,6 +668,7 @@
  },
  "/media/videi/insurance-day-2025.webp": {
   "bytes": 298554,
+  "h": 844,
   "sizes": [
    200,
    480,
@@ -440,6 +678,7 @@
  },
  "/media/videi/office-group.webp": {
   "bytes": 120796,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -449,6 +688,7 @@
  },
  "/media/videi/office-lounge.webp": {
   "bytes": 118854,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -458,6 +698,7 @@
  },
  "/media/videi/office-meeting.webp": {
   "bytes": 84558,
+  "h": 960,
   "sizes": [
    200,
    480,
@@ -467,6 +708,7 @@
  },
  "/media/videi/office-team.webp": {
   "bytes": 183658,
+  "h": 960,
   "sizes": [
    200,
    480,
@@ -476,6 +718,7 @@
  },
  "/media/videi/office-visit.webp": {
   "bytes": 65884,
+  "h": 768,
   "sizes": [
    200,
    480
@@ -484,6 +727,7 @@
  },
  "/media/videi/team-lunch.webp": {
   "bytes": 215772,
+  "h": 960,
   "sizes": [
    200,
    480,
@@ -493,6 +737,7 @@
  },
  "/media/volunteer/certificate-handover.webp": {
   "bytes": 154164,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -502,6 +747,7 @@
  },
  "/media/volunteer/certificates-group.webp": {
   "bytes": 127720,
+  "h": 1200,
   "sizes": [
    200,
    480
@@ -510,6 +756,7 @@
  },
  "/media/volunteer/conference-listening.webp": {
   "bytes": 77046,
+  "h": 1000,
   "sizes": [
    200,
    480,
@@ -519,6 +766,7 @@
  },
  "/media/volunteer/conference-notes.webp": {
   "bytes": 69542,
+  "h": 1000,
   "sizes": [
    200,
    480,
@@ -528,6 +776,7 @@
  },
  "/media/volunteer/conference-portrait.webp": {
   "bytes": 47184,
+  "h": 1113,
   "sizes": [
    200,
    480
@@ -536,6 +785,7 @@
  },
  "/media/volunteer/conference-smile.webp": {
   "bytes": 82804,
+  "h": 1000,
   "sizes": [
    200,
    480,
@@ -545,6 +795,7 @@
  },
  "/media/volunteer/conference-table.webp": {
   "bytes": 73806,
+  "h": 1000,
   "sizes": [
    200,
    480,
@@ -554,6 +805,7 @@
  },
  "/media/volunteer/discussion.jpg": {
   "bytes": 180154,
+  "h": 1000,
   "sizes": [
    200,
    480,
@@ -563,6 +815,7 @@
  },
  "/media/volunteer/drawing-circle.jpg": {
   "bytes": 290125,
+  "h": 1125,
   "sizes": [
    200,
    480,
@@ -572,6 +825,7 @@
  },
  "/media/volunteer/group.jpg": {
   "bytes": 291482,
+  "h": 1350,
   "sizes": [
    200,
    480
@@ -580,6 +834,7 @@
  },
  "/media/volunteer/lesson.jpg": {
   "bytes": 207550,
+  "h": 1000,
   "sizes": [
    200,
    480,
@@ -589,6 +844,7 @@
  },
  "/media/volunteer/poster-2.jpg": {
   "bytes": 362256,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -598,6 +854,7 @@
  },
  "/media/volunteer/poster.jpg": {
   "bytes": 381674,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -607,6 +864,7 @@
  },
  "/media/volunteer/with-the-president.webp": {
   "bytes": 158100,
+  "h": 1500,
   "sizes": [
    200,
    480,
@@ -614,8 +872,19 @@
   ],
   "w": 1125
  },
- "/media/work/kampus-mengajar.jpg": {
-  "bytes": 64437,
+ "/media/work/croofood.webp": {
+  "bytes": 78746,
+  "h": 919,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1400
+ },
+ "/media/work/kampus-teachers.webp": {
+  "bytes": 240916,
+  "h": 919,
   "sizes": [
    200,
    480,
@@ -625,6 +894,7 @@
  },
  "/media/work/laboratory.jpg": {
   "bytes": 188887,
+  "h": 919,
   "sizes": [
    200,
    480,
@@ -634,15 +904,7 @@
  },
  "/media/work/tutor.jpg": {
   "bytes": 61645,
-  "sizes": [
-   200,
-   480,
-   960
-  ],
-  "w": 1400
- },
- "/media/work/umkm.jpg": {
-  "bytes": 65815,
+  "h": 920,
   "sizes": [
    200,
    480,
@@ -652,6 +914,7 @@
  },
  "/media/work/videi-team.webp": {
   "bytes": 226668,
+  "h": 919,
   "sizes": [
    200,
    480,
@@ -661,6 +924,7 @@
  },
  "/media/work/volunteer.jpg": {
   "bytes": 161497,
+  "h": 919,
   "sizes": [
    200,
    480,
