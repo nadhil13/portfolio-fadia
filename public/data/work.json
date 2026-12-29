@@ -121,9 +121,9 @@
     ],
     "link_label": "",
     "link_url": "",
-    "image": "/media/work/tutor.jpg",
-    "image_alt": "Illustration of an open book",
-    "image_focus": "50% 50%",
+    "image": "/media/work/tutor-food-chain.webp",
+    "image_alt": "Fadia holding up a handmade poster about the food chain",
+    "image_focus": "50% 40%",
     "image_ratio": "wide",
     "background": "#F2C14E",
     "text_color": "#111111",
@@ -243,7 +243,7 @@
     "title": "Kampus Mengajar",
     "period": "AUG – DEC 2021",
     "role": "TEACHER & TREASURER",
-    "tagline": "A government teaching program, in the classroom and in the accounts.",
+    "tagline": "A government teaching program: in the classroom, and keeping the books.",
     "points": [
       {
         "bold": "Interactive media.",
@@ -519,14 +519,14 @@
     ]
   },
   {
-    "title": "Modelling & Grooming",
+    "title": "Modeling & Grooming",
     "period": "FEB – JUN 2026",
     "role": "CLASS · PADANG",
     "tagline": "Learning to walk in with confidence and speak with care.",
     "points": [
       {
         "bold": "Presence.",
-        "text": "Practised posture, body language and expression for a professional impression."
+        "text": "Practiced posture, body language and expression for a professional impression."
       },
       {
         "bold": "Grooming and service manners.",

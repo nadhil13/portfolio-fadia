@@ -27,6 +27,19 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='32' y='46' font-family='Arial Black, sans-serif' font-size='40' font-weight='900' text-anchor='middle' fill='%23FFFFFF'%3EF%3C/text%3E%3C/svg%3E"
     />
+    <link rel="alternate" hreflang="en" href="https://fadia-salsabil-arsy.vercel.app/?lang=en" />
+    <link rel="alternate" hreflang="id" href="https://fadia-salsabil-arsy.vercel.app/?lang=id" />
+    <script>
+      // Language: the link (?lang=id) wins, then the visitor's last choice, then English
+      (() => {
+        let lang = new URLSearchParams(location.search).get('lang');
+        try {
+          if (lang === 'id' || lang === 'en') localStorage.setItem('lang', lang);
+          else lang = localStorage.getItem('lang');
+        } catch (err) {}
+        document.documentElement.lang = lang === 'id' ? 'id' : 'en';
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -339,6 +352,64 @@
         text-transform: uppercase;
         letter-spacing: 0.04em;
         cursor: pointer;
+      }
+
+      /* Language switch: a paper tab slides under the active language */
+      .lang-switch {
+        display: inline-flex;
+        flex-shrink: 0;
+        border: 2px solid #ffffff;
+        color: #ffffff;
+      }
+
+      .lang-switch a {
+        display: grid;
+        place-items: center;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0 9px;
+        color: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .lang-switch a[aria-current='true'] {
+        background: #ffffff;
+        color: var(--ink);
+      }
+
+      .lang-switch a:focus-visible {
+        outline-offset: 4px;
+      }
+
+      @media (hover: hover) {
+        .lang-switch a:not([aria-current='true']):hover {
+          background: rgba(255, 255, 255, 0.2);
+        }
+      }
+
+      /* Changing the language fades the page out and back in at the same spot */
+      @media (prefers-reduced-motion: no-preference) {
+        body {
+          transition: opacity 0.18s ease;
+        }
+
+        .lang-leaving body {
+          opacity: 0;
+        }
+
+        .lang-arriving body {
+          animation: lang-arrive 0.35s ease both;
+        }
+      }
+
+      @keyframes lang-arrive {
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
 
       /* Hero Section */
@@ -4951,6 +5022,93 @@
         to { scale: 1; }
       }
 
+      /* One-line header with the language switch, from small phones to tablets */
+      .header-inner,
+      .header-right {
+        flex-wrap: nowrap;
+      }
+
+      .footer-inner .lang-switch a {
+        font-size: 11px;
+        min-height: 36px;
+      }
+
+      @media (max-width: 1140px) {
+        .header-right {
+          gap: 16px;
+        }
+
+        .site-nav {
+          gap: 14px;
+          flex-wrap: nowrap;
+        }
+
+        .site-nav a {
+          font-size: 12px;
+          white-space: nowrap;
+        }
+      }
+
+      /* The big name sits right below, so upright tablets skip the small one */
+      @media (min-width: 761px) and (max-width: 960px) {
+        .site-header .logo {
+          display: none;
+        }
+
+        .header-right {
+          width: 100%;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .site-nav {
+          gap: 12px;
+          margin-right: auto;
+        }
+
+        .site-nav a {
+          font-size: 11.5px;
+          letter-spacing: 0.02em;
+        }
+
+        .nav-cta {
+          padding-inline: 14px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .header-inner {
+          gap: 10px;
+        }
+
+        .header-right {
+          gap: 12px;
+        }
+
+        .site-header .logo {
+          font-size: 18px;
+        }
+
+        .site-header .lang-switch a {
+          min-width: 36px;
+          padding: 0 6px;
+          font-size: 12px;
+        }
+
+        .nav-cta {
+          padding-inline: 12px;
+          font-size: 11.5px;
+        }
+      }
+
+      @media (max-width: 345px) {
+        .nav-cta {
+          padding-inline: 9px;
+          font-size: 9.5px;
+          white-space: nowrap;
+        }
+      }
+
       .is-resting,
       .is-resting * {
         animation-play-state: paused !important;
@@ -5016,6 +5174,10 @@
         </button>
         <div class="header-right" id="header-menu">
           <nav class="site-nav" id="site-nav" aria-label="Primary"></nav>
+          <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+            <a href="?lang=en" data-lang="en" hreflang="en" lang="en" title="English">EN</a>
+            <a href="?lang=id" data-lang="id" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a>
+          </div>
           <a class="btn nav-cta" id="nav-button" hidden></a>
         </div>
       </div>
@@ -5044,6 +5206,10 @@
     <footer class="site-footer" id="site-footer">
       <div class="footer-inner wide">
         <span id="footer-left"></span>
+        <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+          <a href="?lang=en" data-lang="en" hreflang="en" lang="en">English</a>
+          <a href="?lang=id" data-lang="id" hreflang="id" lang="id">Bahasa Indonesia</a>
+        </div>
         <span id="footer-right" class="footer-right"></span>
       </div>
     </footer>
@@ -5075,6 +5241,20 @@
 
         // Convert root-relative paths so the site works in sub-folders
         const asset = (p) => String(p || '').replace(/^\//, '');
+
+        // Translations: public/data/translations.json pairs every English text with its Indonesian one.
+        // A text without a pair simply stays in English.
+        const LANG = document.documentElement.lang === 'id' ? 'id' : 'en';
+        let dictionary = new Map();
+        const t = (text) => dictionary.get(text) ?? text;
+        const KEEP = new Set(['from', 'item', 'url', 'color', 'year', 'letters', 'logo']);
+        const translate = (value, key) => {
+          if (KEEP.has(key)) return value;
+          if (typeof value === 'string') return t(value);
+          if (Array.isArray(value)) return value.map((v) => translate(v, key));
+          if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, translate(v, k)]));
+          return value;
+        };
 
         // Escape untrusted text before inserting into HTML
         const ESC_MAP = {
@@ -5108,7 +5288,7 @@
           if (img.getAttribute('style')) {
             box.setAttribute('style', img.getAttribute('style'));
           }
-          box.textContent = img.alt || 'Image unavailable';
+          box.textContent = img.alt || t('Image unavailable');
           img.replaceWith(box);
         };
 
@@ -5383,6 +5563,12 @@
 
         // Data loader: fetch all JSON files in parallel; fail softly per section
         const loadAllData = async () => {
+          const words =
+            LANG === 'id'
+              ? fetch(asset('/data/translations.json'))
+                  .then((r) => (r.ok ? r.json() : []))
+                  .catch(() => [])
+              : [];
           const results = await Promise.all(
             DATA_FILES.map(async (name) => {
               try {
@@ -5396,6 +5582,7 @@
             })
           );
 
+          dictionary = new Map((await words).map((w) => [w.en, w.id]));
           const data = {};
           results.forEach(([name, json, err]) => {
             if (err) {
@@ -5405,7 +5592,7 @@
                 sec.hidden = true;
               });
             } else {
-              data[name] = json;
+              data[name] = LANG === 'id' && name !== 'thumbs' ? translate(json) : json;
             }
           });
           thumbs = data.thumbs || {};
@@ -5414,7 +5601,6 @@
 
         const syncMeta = (site) => {
           if (!site) return;
-          if (site.lang) document.documentElement.lang = site.lang;
           if (site.page_title) {
             document.title = site.page_title;
             const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -5462,6 +5648,25 @@
               btn.hidden = true;
             }
           }
+
+          document.querySelectorAll('.lang-switch a').forEach((link) => {
+            const on = link.dataset.lang === LANG;
+            if (on) link.setAttribute('aria-current', 'true');
+            link.addEventListener('click', (event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+              event.preventDefault();
+              if (on) return;
+              // Remember the spot, so the other language opens at the same place
+              const spot = [...document.querySelectorAll('main > section, main > div')].filter((el) => el.offsetHeight).findLast((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4);
+              try {
+                localStorage.setItem('lang', link.dataset.lang);
+                sessionStorage.setItem('lang-spot', JSON.stringify(spot && window.scrollY > 40 ? { id: spot.id, part: -spot.getBoundingClientRect().top / spot.offsetHeight } : { id: '' }));
+              } catch (err) {}
+              document.documentElement.classList.add('lang-leaving');
+              setTimeout(() => location.assign(`${location.pathname}?lang=${link.dataset.lang}`), prefersReducedMotion() ? 0 : 180);
+            });
+          });
+          window.addEventListener('pageshow', () => document.documentElement.classList.remove('lang-leaving'));
 
           if (toggle && menu) {
             toggle.addEventListener('click', () => {
@@ -5518,7 +5723,7 @@
           // "Everything" mixes the chapters so the first rows show a bit of each
           const mixed = [];
           for (let k = 0; mixed.length < seen.size; k++) chapters.forEach((c) => { if (c.photos[k]) mixed.push(c.photos[k]); });
-          const views = [{ label: album.all_label || 'All', color: '#111111', photos: mixed }, ...chapters];
+          const views = [{ label: album.all_label || t('All'), color: '#111111', photos: mixed }, ...chapters];
 
           host.innerHTML = `
             <div class="album-head reveal">
@@ -5562,7 +5767,7 @@
             else grid.innerHTML = list.slice(0, count).map(item).join('');
             grid.querySelectorAll('.is-dealt:not(.is-visible)').forEach((el) => dealt.observe(el));
             more.parentElement.hidden = list.length <= firstFew();
-            more.textContent = open ? `${album.less_label || 'Show fewer'} ↑` : `${album.more_label || 'Show all photos'} (${list.length}) ↓`;
+            more.textContent = open ? `${album.less_label || t('Show fewer')} ↑` : `${album.more_label || t('Show all photos')} (${list.length}) ↓`;
             more.setAttribute('aria-expanded', String(open));
           };
 
@@ -5608,7 +5813,7 @@
           const pic = (p, n, copy) => {
             const t = thumbs[`/${asset(p.image)}`];
             const ratio = t && t.h ? ` style="aspect-ratio:${t.w} / ${t.h}"` : '';
-            return `<button type="button" class="film-pic" data-moment="${n}" style="--r:${tilt[n % 6]}deg" aria-label="${esc(p.caption || 'Open photo')}"${copy ? ' tabindex="-1"' : ''}>${renderImg(p.image, '', { sizes: '(max-width: 760px) 150px, 300px' }).replace('<img', `<img${ratio}`)}</button>`;
+            return `<button type="button" class="film-pic" data-moment="${n}" style="--r:${tilt[n % 6]}deg" aria-label="${esc(p.caption || t('Open photo'))}"${copy ? ' tabindex="-1"' : ''}>${renderImg(p.image, '', { sizes: '(max-width: 760px) 150px, 300px' }).replace('<img', `<img${ratio}`)}</button>`;
           };
           const strip = (from, to, back) => {
             const list = photos.slice(from, to);
@@ -5892,11 +6097,11 @@
               </div>
               <div class="card-stack">${cardSlidesHtml}</div>
               <div class="card-controls">
-                <button type="button" class="card-arrow" id="hero-prev" aria-label="Previous role">←</button>
+                <button type="button" class="card-arrow" id="hero-prev" aria-label="${t('Previous role')}">←</button>
                 <div class="card-progress" aria-hidden="true">
                   <div class="card-progress-fill" id="hero-progress"></div>
                 </div>
-                <button type="button" class="card-arrow" id="hero-next" aria-label="Next role">→</button>
+                <button type="button" class="card-arrow" id="hero-next" aria-label="${t('Next role')}">→</button>
               </div>
               ${buttonsHtml}
             </div>
@@ -6515,7 +6720,7 @@
             ? hello.education.filter((e) => e && e.title)
             : [];
           const educationHtml = education.length
-            ? `<h3 class="hello-subhead wide">EDUCATION</h3>
+            ? `<h3 class="hello-subhead wide">${t('EDUCATION')}</h3>
                <div class="edu-list">
                  ${education
                    .map(
@@ -6539,7 +6744,7 @@
 
           const tools = Array.isArray(skills?.overview_tools) ? skills.overview_tools : [];
           const toolsHtml = tools.length
-            ? `<h3 class="hello-subhead wide">TOOLS</h3>
+            ? `<h3 class="hello-subhead wide">${t('TOOLS')}</h3>
                <div class="tools-grid">
                  ${tools
                    .map((t) => {
@@ -6557,7 +6762,7 @@
           const overviewLink = skills?.overview_link
             ? `<a class="inline-jump" href="#skills">${esc(skills.overview_link)}</a>`
             : '';
-          const routeLink = `<a class="inline-jump" href="#route">see my route ↓</a>`;
+          const routeLink = `<a class="inline-jump" href="#route">${t('see my route ↓')}</a>`;
 
           const tagColors =
             Array.isArray(hello.tag_colors) && hello.tag_colors.length
@@ -6594,7 +6799,7 @@
                 <div class="stand-wrap" id="stand-wrap">
                   ${starsHtml}
                   ${bubbleHtml}
-                  <button type="button" class="stand" id="hello-stand" aria-label="Say hi to Fadia">
+                  <button type="button" class="stand" id="hello-stand" aria-label="${t('Say hi to Fadia')}">
                     <span class="stand-body">${photoHtml}</span>
                   </button>
                   ${sparksHtml}
@@ -6938,14 +7143,14 @@
           if (lightboxEl) return lightboxEl;
           lightboxEl = document.createElement('dialog');
           lightboxEl.className = 'lightbox';
-          lightboxEl.setAttribute('aria-label', 'Image preview');
+          lightboxEl.setAttribute('aria-label', t('Image preview'));
           lightboxEl.innerHTML = `
-            <button type="button" class="lightbox-close" aria-label="Close preview">✕</button>
-            <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image" hidden>←</button>
+            <button type="button" class="lightbox-close" aria-label="${t('Close preview')}">✕</button>
+            <button type="button" class="lightbox-nav lightbox-prev" aria-label="${t('Previous image')}" hidden>←</button>
             <div class="lightbox-stage">
               <img class="lightbox-img" alt="" />
             </div>
-            <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image" hidden>→</button>
+            <button type="button" class="lightbox-nav lightbox-next" aria-label="${t('Next image')}" hidden>→</button>
             <div class="lightbox-caption">
               <span class="lightbox-title"></span>
               <span class="lightbox-meta"></span>
@@ -7398,7 +7603,7 @@
                       id="work-folder-${i}"
                       style="--bg:${esc(bg)};--fg:${esc(fg)};--hl:${esc(hl)};--tilt:${tilt}deg;--sticky-top:${stickyTop}px;--tab-left:${tabLeft};z-index:${i + 1};"
                     >
-                      <div class="folder-tab"><span aria-hidden="true">✦</span>WORK ${pad2(i + 1)}</div>
+                      <div class="folder-tab"><span aria-hidden="true">✦</span>${LANG === 'id' ? 'FOLDER' : 'WORK'} ${pad2(i + 1)}</div>
                       <div class="folder-panel">
                         <div class="folder-left">
                           ${
@@ -7548,7 +7753,7 @@
                 ${pages
                   .map(
                     (pg, i) => `
-                      <button type="button" class="cv-page" data-cv-page="${i}" aria-label="Zoom in: ${esc(pg.title)}">
+                      <button type="button" class="cv-page" data-cv-page="${i}" aria-label="${t('Zoom in')}: ${esc(pg.title)}">
                         <img${srcsetFor(pg.image, '(max-width: 760px) 46vw, 400px')} src="${esc(pg.src)}" alt="${esc(pg.title)}" width="1240" height="1754" loading="lazy" />
                       </button>`
                   )
@@ -7681,9 +7886,9 @@
                 ${cardsHtml}
               </div>
               <div class="help-controls">
-                <button type="button" class="help-arrow" id="help-prev" aria-label="Previous card">←</button>
-                <div class="help-dots" role="group" aria-label="Choose a card">${dotsHtml}</div>
-                <button type="button" class="help-arrow" id="help-next" aria-label="Next card">→</button>
+                <button type="button" class="help-arrow" id="help-prev" aria-label="${t('Previous card')}">←</button>
+                <div class="help-dots" role="group" aria-label="${t('Choose a card')}">${dotsHtml}</div>
+                <button type="button" class="help-arrow" id="help-next" aria-label="${t('Next card')}">→</button>
               </div>
               ${matNoteLeft ? `<span class="mat-note mat-note-left" aria-hidden="true">${esc(matNoteLeft)}</span>` : ''}
             </div>
@@ -7922,7 +8127,7 @@
               .join('');
             return `
               <div class="sheet-part">
-                <h4 class="sheet-sub">${esc(label || 'HARD SKILLS')}</h4>
+                <h4 class="sheet-sub">${esc(label || t('HARD SKILLS'))}</h4>
                 <ol class="hard-list">${items}</ol>
               </div>`;
           };
@@ -8100,8 +8305,8 @@
           });
 
           const filtersHtml = `
-            <div class="cert-filters" role="group" aria-label="Filter certificates by category">
-              <button type="button" class="cert-chip is-active" data-cat="All" aria-pressed="true">All<span class="cert-chip-count">(${certificates.length})</span></button>
+            <div class="cert-filters" role="group" aria-label="${t('Filter certificates by category')}">
+              <button type="button" class="cert-chip is-active" data-cat="All" aria-pressed="true">${t('All')}<span class="cert-chip-count">(${certificates.length})</span></button>
               ${Array.from(catCounts.entries())
                 .map(
                   ([cat, count]) =>
@@ -8150,7 +8355,7 @@
               const showToggle = orderedAll.length > featuredOnly.length && featuredOnly.length > 0;
               moreWrap.hidden = !showToggle;
               if (showToggle) {
-                moreBtn.textContent = expanded ? 'Show fewer' : `Show all ${certificates.length}`;
+                moreBtn.textContent = expanded ? t('Show fewer') : `${t('Show all')} ${certificates.length}`;
               }
             } else {
               visible = certificates.filter((c) => String(c?.category || '').trim() === currentCat);
@@ -8187,7 +8392,7 @@
                 `;
 
                 if (imgUrl) {
-                  return `<button type="button" class="cert-card" data-lb-idx="${lbPos}" style="--crot:${rot}deg;" aria-label="View certificate: ${esc(c.title || '')}">${innerHtml}</button>`;
+                  return `<button type="button" class="cert-card" data-lb-idx="${lbPos}" style="--crot:${rot}deg;" aria-label="${t('View certificate')}: ${esc(c.title || '')}">${innerHtml}</button>`;
                 }
                 return `<article class="cert-card" style="--crot:${rot}deg;">${innerHtml}</article>`;
               })
@@ -8278,7 +8483,7 @@
           let mobileTotal = 0;
           const polaroidRots = [-3, 2.5, -1.5, 3, -2.5, 1.5];
 
-          const pageLabel = (n) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+          const pageLabel = (n) => `${n} ${t(n === 1 ? 'page' : 'pages')}`;
 
           const renderCoverHtml = (book, isBack = false) => {
             if (isBack) {
@@ -8289,12 +8494,12 @@
                 </div>`;
             }
             const coverImg = book.cover
-              ? renderImg(book.cover, `${book.year || ''} cover`, { sizes: '160px' })
+              ? renderImg(book.cover, `${t('cover')} ${book.year || ''}`, { sizes: '160px' })
               : '';
             return `
               <div class="book-cover" style="--bc:${esc(book.color || '#0B6E69')};">
                 <span class="book-spine" aria-hidden="true"></span>
-                <span class="book-tag">JOURNEY</span>
+                <span class="book-tag">${t('JOURNEY')}</span>
                 <h3 class="book-year wide">${esc(String(book.year || ''))}</h3>
                 ${
                   coverImg
@@ -8312,7 +8517,7 @@
                   class="book-item${i === 0 ? ' is-active' : ''}"
                   data-book-idx="${i}"
                   style="--bc:${esc(book.color || '#0B6E69')};"
-                  aria-label="${esc(`${book.year} scrapbook, ${pageLabel((book.photos || []).length)}`)}"
+                  aria-label="${esc(`${t('scrapbook')} ${book.year}, ${pageLabel((book.photos || []).length)}`)}"
                 >
                   <div class="book-cover-lift">${renderCoverHtml(book, false)}</div>
                 </button>`
@@ -8325,23 +8530,23 @@
               ${note ? `<p class="sec-note">${esc(note)}</p>` : ''}
             </div>
             <div class="journey-shelf-wrap" id="journey-shelf-wrap">
-              <div class="journey-stage" id="journey-stage" role="region" aria-roledescription="carousel" aria-label="Year scrapbooks">
+              <div class="journey-stage" id="journey-stage" role="region" aria-roledescription="carousel" aria-label="${t('Year scrapbooks')}">
                 ${shelfItemsHtml}
               </div>
               <div class="shelf-controls">
-                <button type="button" class="shelf-arrow" id="shelf-prev" aria-label="Previous year">←</button>
+                <button type="button" class="shelf-arrow" id="shelf-prev" aria-label="${t('Previous year')}">←</button>
                 <p class="shelf-status" id="shelf-status"></p>
-                <button type="button" class="shelf-arrow" id="shelf-next" aria-label="Next year">→</button>
+                <button type="button" class="shelf-arrow" id="shelf-next" aria-label="${t('Next year')}">→</button>
               </div>
             </div>
             <div class="journey-reader" id="journey-reader" hidden>
               <div class="reader-stage" id="reader-stage"></div>
               <div class="reader-single" id="reader-single"></div>
               <div class="reader-controls">
-                <button type="button" class="btn ghost reader-btn" id="reader-prev" aria-label="Previous page">← Prev</button>
+                <button type="button" class="btn ghost reader-btn" id="reader-prev" aria-label="${t('Previous page')}">${t('← Prev')}</button>
                 <span class="reader-pos" id="reader-pos"></span>
-                <button type="button" class="btn ghost reader-btn" id="reader-next" aria-label="Next page">Next →</button>
-                <button type="button" class="btn reader-btn" id="reader-back">BACK TO SHELF</button>
+                <button type="button" class="btn ghost reader-btn" id="reader-next" aria-label="${t('Next page')}">${t('Next →')}</button>
+                <button type="button" class="btn reader-btn" id="reader-back">${t('BACK TO SHELF')}</button>
               </div>
             </div>
           `;
@@ -8439,8 +8644,8 @@
                 <div class="paper-page">
                   <div class="title-page-inner">
                     <h3 class="title-page-year wide">${esc(String(book.year || ''))}</h3>
-                    <p class="title-page-hand">a little scrapbook</p>
-                    <p class="title-page-meta">${n} ${n === 1 ? 'MOMENT' : 'MOMENTS'} · TAP ONE TO ZOOM</p>
+                    <p class="title-page-hand">${t('a little scrapbook')}</p>
+                    <p class="title-page-meta">${n} ${t(n === 1 ? 'MOMENT' : 'MOMENTS')} · ${t('TAP ONE TO ZOOM')}</p>
                   </div>
                   <span class="page-num">${pageNumber}</span>
                 </div>`;
@@ -8467,7 +8672,7 @@
                     class="scrap-pola ${cls}"
                     data-lb-idx="${ph.lbIdx}"
                     style="--prot:${rot}deg;--r:1.41;--bc:${esc(book.color || '#0B6E69')};"
-                    aria-label="Zoom: ${esc(ph.caption || `${book.year} photo`)}"
+                    aria-label="${t('Zoom')}: ${esc(ph.caption || `${t('photo')} ${book.year}`)}"
                   >
                     <span class="scrap-tape" aria-hidden="true"></span>
                     <div class="scrap-pola-img">${renderImg(ph.image, ph.caption || '', { sizes: '240px' })}</div>
@@ -8794,7 +8999,7 @@
                   <a class="contact-btn" href="${esc(item.url)}" data-contact-email>${esc(item.label)}</a>
                   ${
                     emailAddr
-                      ? `<button type="button" class="contact-copy-btn" data-copy-email="${esc(emailAddr)}" aria-live="polite">copy address</button>`
+                      ? `<button type="button" class="contact-copy-btn" data-copy-email="${esc(emailAddr)}" aria-live="polite">${t('copy address')}</button>`
                       : ''
                   }
                 </div>
@@ -8868,11 +9073,11 @@
                 ta.remove();
               }
               if (copied) {
-                copyBtn.textContent = 'copied!';
+                copyBtn.textContent = t('copied!');
                 copyBtn.classList.add('is-copied');
                 clearTimeout(copyTimer);
                 copyTimer = setTimeout(() => {
-                  copyBtn.textContent = 'copy address';
+                  copyBtn.textContent = t('copy address');
                   copyBtn.classList.remove('is-copied');
                 }, 2200);
               }
@@ -9166,6 +9371,27 @@
           applyTornEdges(document);
           setupMotion();
           observeReveals(document);
+
+          document.querySelectorAll('#site-nav').forEach((el) => el.setAttribute('aria-label', t('Primary')));
+          document.getElementById('hero')?.setAttribute('aria-label', t('Featured roles'));
+
+          // Coming from the other language: go back to the same spot
+          let spot = null;
+          try {
+            spot = JSON.parse(sessionStorage.getItem('lang-spot') || 'null');
+            sessionStorage.removeItem('lang-spot');
+          } catch (err) {}
+          if (spot) {
+            document.documentElement.classList.add('lang-arriving');
+            setTimeout(() => document.documentElement.classList.remove('lang-arriving'), 400);
+            const el = spot.id && document.getElementById(spot.id);
+            if (el) {
+              if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+              const go = () => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + spot.part * el.offsetHeight, behavior: 'instant' });
+              go();
+              document.fonts?.ready.then(() => requestAnimationFrame(go));
+            }
+          }
         };
 
         init();

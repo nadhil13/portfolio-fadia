@@ -587,6 +587,19 @@ content:
                     label: Caption
                     type: string
 
+  - name: translations
+    label: Translations (English to Indonesian)
+    type: file
+    path: public/data/translations.json
+    list: true
+    fields:
+      - name: en
+        label: English text (must match exactly)
+        type: text
+      - name: id
+        label: Indonesian text
+        type: text
+
   - name: skills
     label: Skills & tools
     type: file
