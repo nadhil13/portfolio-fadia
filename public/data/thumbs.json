@@ -306,6 +306,44 @@
   ],
   "w": 397
  },
+ "/media/film/fadia-tall-en.webp": {
+  "bytes": 57516,
+  "h": 1600,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 900
+ },
+ "/media/film/fadia-tall-id.webp": {
+  "bytes": 58118,
+  "h": 1600,
+  "sizes": [
+   200,
+   480
+  ],
+  "w": 900
+ },
+ "/media/film/fadia-wide-en.webp": {
+  "bytes": 56278,
+  "h": 900,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1600
+ },
+ "/media/film/fadia-wide-id.webp": {
+  "bytes": 56700,
+  "h": 900,
+  "sizes": [
+   200,
+   480,
+   960
+  ],
+  "w": 1600
+ },
  "/media/graduation/cap.webp": {
   "bytes": 39444,
   "h": 1500,

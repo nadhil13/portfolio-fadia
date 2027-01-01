@@ -323,6 +323,45 @@ content:
         type: string
         list: true
 
+  - name: film
+    label: Short video
+    type: file
+    path: public/data/film.json
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: note
+        label: Note
+        type: string
+      - name: button
+        label: Play button text
+        type: string
+      - name: wide_en
+        label: Video, landscape (computers), English (path)
+        type: string
+      - name: wide_id
+        label: Video, landscape (computers), Indonesian (path)
+        type: string
+      - name: tall_en
+        label: Video, portrait (phones), English (path)
+        type: string
+      - name: tall_id
+        label: Video, portrait (phones), Indonesian (path)
+        type: string
+      - name: cover_wide_en
+        label: Cover, landscape, English
+        type: image
+      - name: cover_wide_id
+        label: Cover, landscape, Indonesian
+        type: image
+      - name: cover_tall_en
+        label: Cover, portrait, English
+        type: image
+      - name: cover_tall_id
+        label: Cover, portrait, Indonesian
+        type: image
+
   - name: route
     label: The route so far
     type: file
@@ -356,6 +395,12 @@ content:
             type: number
           - name: color
             label: Stop color (hex)
+            type: string
+          - name: image
+            label: Photo from that time (empty = small drawing)
+            type: image
+          - name: image_focus
+            label: Photo focus, e.g. 50% 30%
             type: string
 
   - name: work

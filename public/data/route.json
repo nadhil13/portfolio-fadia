@@ -8,7 +8,9 @@
       "detail": "BSc Biology, GPA 3.56/4.00",
       "period": "Jul 2019 – Aug 2023",
       "work_item": 0,
-      "color": "#1F5C99"
+      "color": "#1F5C99",
+      "image": "/media/graduation/gown.webp",
+      "image_focus": "88% 20%"
     },
     {
       "year": "2020",
@@ -16,7 +18,9 @@
       "detail": "Owner-operator",
       "period": "Oct 2020 – Aug 2021",
       "work_item": 5,
-      "color": "#BE185D"
+      "color": "#BE185D",
+      "image": "/media/croofood/dessert.webp",
+      "image_focus": "50% 14%"
     },
     {
       "year": "2021",
@@ -24,7 +28,9 @@
       "detail": "Teacher and treasurer",
       "period": "Aug – Dec 2021",
       "work_item": 4,
-      "color": "#C2410C"
+      "color": "#C2410C",
+      "image": "/media/kampus/one-on-one-2021.webp",
+      "image_focus": "50% 18%"
     },
     {
       "year": "2021",
@@ -32,7 +38,9 @@
       "detail": "Intern, drug testing lab",
       "period": "Dec 2021 – Jan 2022",
       "work_item": 6,
-      "color": "#274E37"
+      "color": "#274E37",
+      "image": "/media/journey/bbpom-lab.jpg",
+      "image_focus": "50% 40%"
     },
     {
       "year": "2022",
@@ -40,7 +48,9 @@
       "detail": "Intern, plant pest lab",
       "period": "Jul – Aug 2022",
       "work_item": 6,
-      "color": "#274E37"
+      "color": "#274E37",
+      "image": "/media/lphp/team.webp",
+      "image_focus": "50% 50%"
     },
     {
       "year": "2023",
@@ -48,7 +58,9 @@
       "detail": "Lessons and exam preparation",
       "period": "Nov 2023 – Mar 2025",
       "work_item": 2,
-      "color": "#8A5A00"
+      "color": "#8A5A00",
+      "image": "/media/work/tutor-food-chain.webp",
+      "image_focus": "50% 30%"
     },
     {
       "year": "2024",
@@ -56,7 +68,9 @@
       "detail": "Administration and communication",
       "period": "Jan 2024 – now",
       "work_item": 0,
-      "color": "#6D3FC0"
+      "color": "#6D3FC0",
+      "image": "",
+      "image_focus": ""
     },
     {
       "year": "2025",
@@ -64,7 +78,9 @@
       "detail": "Teaching in Kuala Lumpur",
       "period": "Nov 2024 – Jan 2025",
       "work_item": 3,
-      "color": "#5B2A86"
+      "color": "#5B2A86",
+      "image": "/media/volunteer/lesson.jpg",
+      "image_focus": "46% 50%"
     },
     {
       "year": "2025",
@@ -72,7 +88,9 @@
       "detail": "Insurance administration",
       "period": "Apr 2025 – now",
       "work_item": 1,
-      "color": "#0B6E69"
+      "color": "#0B6E69",
+      "image": "/media/videi/office-team.webp",
+      "image_focus": "50% 60%"
     }
   ]
 }

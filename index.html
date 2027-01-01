@@ -1575,6 +1575,178 @@
         color: #ffffff;
       }
 
+      /* Short video (#film) */
+      #film {
+        padding-top: 40px;
+        padding-bottom: 118px;
+      }
+
+      .film-card {
+        position: relative;
+        max-width: 1080px;
+        margin: 44px auto 0;
+        padding: 12px 12px 16px;
+        background: #ffffff;
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.2), 0 3px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .film-tape {
+        position: absolute;
+        z-index: 2;
+        top: -13px;
+        left: -30px;
+        width: 108px;
+        height: 32px;
+        background: rgba(225, 222, 214, 0.9);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+        transform: rotate(-36deg);
+        pointer-events: none;
+      }
+
+      .film-tape.is-right {
+        left: auto;
+        right: -30px;
+        transform: rotate(36deg);
+      }
+
+      .film-screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #111111;
+      }
+
+      .film-play {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #111111;
+        cursor: pointer;
+      }
+
+      .film-play:active {
+        scale: 1;
+      }
+
+      .film-play img,
+      .film-screen video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .film-screen video {
+        object-fit: contain;
+        outline-offset: -3px;
+      }
+
+      .film-go {
+        position: absolute;
+        left: 50%;
+        bottom: -52px;
+        translate: -50% 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 9px 26px 9px 9px;
+        background: #F2C14E;
+        border: 3px solid #111111;
+        border-radius: 999px;
+        box-shadow: 5px 5px 0 #111111;
+        white-space: nowrap;
+        transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      }
+
+      .film-disc {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #111111;
+        color: #ffffff;
+      }
+
+      .film-disc::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 3px solid #111111;
+      }
+
+      .motion .film-disc::after {
+        animation: film-ring 2.2s ease-out infinite;
+      }
+
+      .motion .is-resting .film-disc::after {
+        animation-play-state: paused;
+      }
+
+      @keyframes film-ring {
+        0% { opacity: 0.8; transform: scale(1); }
+        70%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+
+      .film-label {
+        font-size: 19px;
+        font-weight: 800;
+      }
+
+      @media (hover: hover) {
+        .film-play:hover .film-go {
+          transform: translate(-2px, -3px);
+          box-shadow: 8px 9px 0 #111111;
+        }
+      }
+
+      @media (max-width: 760px) {
+        #film {
+          padding-top: 16px;
+          padding-bottom: 92px;
+        }
+
+        .film-card {
+          max-width: 400px;
+          margin-top: 30px;
+          padding: 9px 9px 12px;
+        }
+
+        .film-tape {
+          left: -20px;
+          width: 84px;
+          height: 26px;
+        }
+
+        .film-tape.is-right {
+          right: -20px;
+        }
+
+        .film-screen {
+          aspect-ratio: 9 / 16;
+        }
+
+        .film-go {
+          bottom: -42px;
+          gap: 11px;
+          padding: 7px 20px 7px 7px;
+        }
+
+        .film-disc {
+          width: 48px;
+          height: 48px;
+        }
+
+        .film-label {
+          font-size: 16px;
+        }
+      }
+
       /* Route Section (#route) */
       #route {
         padding-top: 96px;
@@ -1613,16 +1785,8 @@
       .route-sheet {
         position: relative;
         width: 100%;
-        aspect-ratio: 1200 / 500;
+        height: 748px;
         overflow: visible;
-      }
-
-      /* Tablets: narrower cards wrap more, so the sheet needs more height */
-      @media (min-width: 761px) and (max-width: 1150px) {
-        .route-sheet {
-          aspect-ratio: auto;
-          height: 490px;
-        }
       }
 
       .route-svg {
@@ -1735,6 +1899,116 @@
         color: var(--ink-soft);
       }
 
+      /* A photo from that time comes out of the dot when the arrow gets there */
+      .route-photo {
+        position: absolute;
+        left: 0;
+        bottom: 30px;
+        width: min(174px, calc(var(--stop-w, 180px) - 6px));
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        transform: translateX(-50%) rotate(var(--r, -2deg));
+        transform-origin: 50% 100%;
+        cursor: pointer;
+      }
+
+      .route-photo.is-note {
+        cursor: default;
+      }
+
+      .route-print {
+        display: block;
+        padding: 6px 6px 8px;
+        background: #ffffff;
+        box-shadow: 0 7px 16px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.14);
+        transform-origin: 50% calc(100% + 30px);
+      }
+
+      .route-print img,
+      .route-print .img-fallback,
+      .route-drawing {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        background: #e9e7e1;
+      }
+
+      .route-drawing {
+        background: color-mix(in srgb, var(--stop-color) 13%, #ffffff);
+        color: var(--stop-color);
+      }
+
+      .route-photo:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 4px;
+      }
+
+      .motion .route-print {
+        transition: transform 0.62s cubic-bezier(0.24, 1.36, 0.4, 1), opacity 0.24s ease;
+      }
+
+      .motion .route-stop:not(.is-reached) .route-print {
+        opacity: 0;
+        transform: scale(0.12) rotate(-22deg);
+        transition: transform 0.34s ease-in, opacity 0.2s ease 0.12s;
+      }
+
+      .motion .route-stop:not(.is-reached) .route-photo {
+        pointer-events: none;
+      }
+
+      .motion .route-stop.is-now .route-print {
+        transform: scale(1.09);
+      }
+
+      .motion .route-card {
+        transition: transform 0.18s var(--ease), opacity 0.4s ease;
+      }
+
+      .motion .route-stop:not(.is-reached) .route-card {
+        opacity: 0.42;
+      }
+
+      .motion .route-dot {
+        transition: scale 0.45s cubic-bezier(0.3, 1.9, 0.5, 1);
+      }
+
+      .motion .route-stop:not(.is-reached) .route-dot {
+        scale: 0.72;
+      }
+
+      .route-dot::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 3px solid var(--stop-color, var(--accent));
+        opacity: 0;
+      }
+
+      .motion .route-stop.is-reached .route-dot::after {
+        animation: stop-ring 0.75s ease-out;
+      }
+
+      @keyframes stop-ring {
+        from { opacity: 0.9; transform: scale(0.7); }
+        to { opacity: 0; transform: scale(2.3); }
+      }
+
+      @media (hover: hover) {
+        .route-stop.is-reached button.route-photo:hover {
+          z-index: 3;
+        }
+
+        .motion .route-stop.is-reached button.route-photo:hover .route-print {
+          transform: scale(1.18) rotate(calc(var(--r, -2deg) * -1));
+        }
+      }
+
       /* Work Section (#work) */
       #work {
         padding-top: 64px;
@@ -1812,6 +2086,38 @@
         background: var(--bg);
         color: var(--fg);
         box-shadow: 0 -3px 8px -4px rgba(0, 0, 0, 0.3), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+      }
+
+      /* On computers the folders stack while scrolling: thin gradients stand in for the
+         blurred shadow, so the covered folders do not have to be drawn on every frame */
+      @media (min-width: 901px) {
+        .folder-panel {
+          position: relative;
+          box-shadow: none;
+          will-change: transform;
+        }
+
+        .folder::before,
+        .folder::after {
+          content: '';
+          position: absolute;
+          z-index: -1;
+          left: 0;
+          right: 0;
+          bottom: 100%;
+          height: 7px;
+          background: linear-gradient(to top, rgba(0, 0, 0, 0.17), rgba(0, 0, 0, 0.05) 55%, transparent);
+          pointer-events: none;
+        }
+
+        .folder::after {
+          left: 7px;
+          right: 7px;
+          top: 100%;
+          bottom: auto;
+          height: 15px;
+          background: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.07) 50%, transparent);
+        }
       }
 
       .folder-left {
@@ -4347,22 +4653,64 @@
 
         .route-sheet {
           aspect-ratio: auto;
-          height: calc(clamp(860px, 130vw, 1000px) * var(--route-scale, 1));
+          height: calc(1250px * var(--route-scale, 1));
         }
 
         .route-card {
           left: 24px;
           top: -12px;
           transform: none;
-          width: calc(var(--sheet-w, 335px) - var(--sx-px, 48px) - 24px - 44px);
-          min-width: 170px;
-          max-width: 240px;
+          --photo: clamp(88px, 29vw, 190px);
+          width: calc(var(--sheet-w, 335px) - var(--sx-px, 48px) - 24px - var(--photo) - 24px);
+          max-width: 300px;
           text-align: left;
           padding: 0;
         }
 
         a.route-card:hover {
           transform: translateX(3px);
+        }
+
+        .route-photo {
+          --photo: clamp(88px, 29vw, 190px);
+          left: calc(var(--sheet-w, 335px) - var(--sx-px, 48px) - var(--photo) - 14px);
+          bottom: auto;
+          top: -20px;
+          width: var(--photo);
+          transform: rotate(var(--r, -2deg));
+        }
+
+        .route-print {
+          padding: 5px 5px 7px;
+          transform-origin: -60% 30%;
+        }
+
+        .motion .route-stop.is-now .route-print {
+          transform: scale(1.05);
+        }
+
+        @media (max-width: 359px) {
+          .route-sheet {
+            height: calc(1360px * var(--route-scale, 1));
+          }
+
+          .route-photo,
+          .route-card {
+            --photo: 80px;
+          }
+
+          .route-card {
+            width: calc(var(--sheet-w, 288px) - var(--sx-px, 48px) - 24px - var(--photo) - 19px);
+          }
+
+          .route-stop-title {
+            font-size: 12.5px;
+          }
+
+          .route-detail,
+          .route-period {
+            font-size: 11.5px;
+          }
         }
 
         .route-year {
@@ -4802,6 +5150,7 @@
 
       /* The whole album: every photo, by chapter, in even rows */
       .album {
+        position: relative;
         max-width: 1320px;
         margin: 76px auto 0;
         padding: 0 5vw;
@@ -4871,11 +5220,14 @@
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
-        transition: opacity 0.16s ease;
       }
 
-      .album-grid.is-leaving {
-        opacity: 0;
+      /* A photo on its way back to its tab */
+      .album-pic.album-ghost {
+        position: absolute;
+        max-width: none;
+        z-index: 2;
+        pointer-events: none;
       }
 
       /* Keeps the last row from stretching */
@@ -5189,6 +5541,7 @@
       <div id="marquee" class="band marquee-band" data-section="hero"></div>
       <section id="statement" class="statement" data-section="hello"></section>
       <section id="hello" class="sec" data-section="hello"></section>
+      <section id="film" class="sec" data-section="film" hidden></section>
       <section id="partners" class="band partners-band" data-section="partners"></section>
       <section id="route" class="sec" data-section="route"></section>
       <section id="work" class="sec" data-section="work"></section>
@@ -5234,6 +5587,7 @@
           'journey',
           'contact',
           'moments',
+          'film',
         ];
 
         const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -5764,11 +6118,111 @@
             const list = views[view].photos;
             const count = open ? list.length : Math.min(firstFew(), list.length);
             if (from) grid.insertAdjacentHTML('beforeend', list.slice(from, count).map((p, k) => item(p, from + k)).join(''));
-            else grid.innerHTML = list.slice(0, count).map(item).join('');
+            else {
+              // Photos that stay keep their element, so nothing loads or flashes twice
+              const kept = new Map([...grid.children].map((el) => [el._src, el]));
+              const box = document.createElement('template');
+              grid.replaceChildren(
+                ...list.slice(0, count).map((p, n) => {
+                  const old = kept.get(p.src);
+                  if (old) {
+                    old.dataset.n = n;
+                    return old;
+                  }
+                  box.innerHTML = item(p, n);
+                  return box.content.firstElementChild;
+                })
+              );
+            }
+            [...grid.children].forEach((el, n) => { el._src = list[n].src; });
             grid.querySelectorAll('.is-dealt:not(.is-visible)').forEach((el) => dealt.observe(el));
             more.parentElement.hidden = list.length <= firstFew();
             more.textContent = open ? `${album.less_label || t('Show fewer')} ↑` : `${album.more_label || t('Show all photos')} (${list.length}) ↓`;
             more.setAttribute('aria-expanded', String(open));
+          };
+
+          // Changing chapter: photos in both chapters glide to their new place, the others go back
+          // to the tab they belong to, and new ones come out of theirs. Only what is on screen moves.
+          const chapterOf = new Map(chapters.flatMap((c, i) => c.photos.map((p) => [p.src, i + 1])));
+          const glide = (render) => {
+            if (prefersReducedMotion() || !grid.animate) {
+              render();
+              grid.querySelectorAll('.is-dealt').forEach((el) => el.classList.remove('is-dealt'));
+              return;
+            }
+            const vh = window.innerHeight;
+            const vw = document.documentElement.clientWidth;
+            const seenNow = (r) => r.bottom > -40 && r.top < vh + 40;
+            host.querySelectorAll('.album-ghost').forEach((el) => el.remove());
+            const before = new Map();
+            [...grid.children].forEach((el) => {
+              const r = el.getBoundingClientRect();
+              if (seenNow(r)) before.set(el._src, { el, r, shown: !el.classList.contains('is-dealt') || el.classList.contains('is-visible') });
+            });
+            grid.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+            render();
+
+            // Read every place first, then start all the moves together
+            const tabAt = tabs.map((el) => {
+              const r = el.getBoundingClientRect();
+              return { x: Math.max(20, Math.min(vw - 20, r.left + r.width / 2)), y: Math.max(-60, r.top + r.height / 2) };
+            });
+            const base = host.getBoundingClientRect();
+            const moves = [];
+            const arrive = [];
+            [...grid.children].forEach((el) => {
+              const r = el.getBoundingClientRect();
+              const was = before.get(el._src);
+              before.delete(el._src);
+              if (!seenNow(r)) {
+                if (was) el.classList.remove('is-dealt', 'is-visible');
+                return;
+              }
+              if (was && was.shown) moves.push([el, was.r, r]);
+              else arrive.push([el, r]);
+            });
+            const soft = 'cubic-bezier(0.3, 1.18, 0.36, 1)';
+            moves.forEach(([el, o, r]) => {
+              el.classList.remove('is-dealt', 'is-visible');
+              el.style.zIndex = 3;
+              el.animate(
+                [
+                  { transform: `translate(${(o.left + o.width / 2 - r.left - r.width / 2).toFixed(1)}px, ${(o.top + o.height / 2 - r.top - r.height / 2).toFixed(1)}px) scale(${(o.width / r.width).toFixed(4)})` },
+                  { transform: 'none' },
+                ],
+                { duration: 720, easing: soft }
+              ).finished.catch(() => {}).then(() => { el.style.zIndex = ''; });
+            });
+            arrive.forEach(([el, r], i) => {
+              dealt.unobserve(el);
+              el.classList.remove('is-dealt', 'is-visible');
+              const from = tabAt[chapterOf.get(el._src)] || tabAt[view];
+              el.animate(
+                [
+                  { opacity: 0, transform: `translate(${(from.x - r.left - r.width / 2).toFixed(1)}px, ${(from.y - r.top - r.height / 2).toFixed(1)}px) rotate(${[-9, 7, -5, 10][i % 4]}deg) scale(0.16)` },
+                  { opacity: 1, offset: 0.35 },
+                  { opacity: 1, transform: 'none' },
+                ],
+                { duration: 680, delay: 50 + Math.min(i, 14) * 24, easing: soft, fill: 'backwards' }
+              );
+            });
+            before.forEach(({ el, r, shown }, src) => {
+              if (!shown) return;
+              el.classList.add('album-ghost');
+              el.classList.remove('is-dealt', 'is-visible');
+              el.setAttribute('aria-hidden', 'true');
+              el.tabIndex = -1;
+              el.style.cssText += `;left:${(r.left - base.left).toFixed(1)}px;top:${(r.top - base.top).toFixed(1)}px;width:${r.width.toFixed(1)}px`;
+              host.appendChild(el);
+              const to = tabAt[chapterOf.get(src)] || tabAt[0];
+              el.animate(
+                [
+                  { opacity: 1, transform: 'none' },
+                  { opacity: 0, transform: `translate(${((to.x - r.left - r.width / 2) * 0.55).toFixed(1)}px, ${((to.y - r.top - r.height / 2) * 0.55).toFixed(1)}px) scale(0.3)` },
+                ],
+                { duration: 300, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }
+              ).finished.catch(() => {}).then(() => el.remove());
+            });
           };
 
           host.querySelector('.album-tabs').addEventListener('click', (e) => {
@@ -5778,12 +6232,8 @@
             open = view > 0;
             tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === view)));
             const strip = tab.parentElement;
+            glide(() => show(0));
             strip.scrollTo({ left: tab.offsetLeft - strip.clientWidth / 2 + tab.offsetWidth / 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-            grid.classList.add('is-leaving');
-            setTimeout(() => {
-              show(0);
-              grid.classList.remove('is-leaving');
-            }, prefersReducedMotion() ? 0 : 160);
           });
           more.addEventListener('click', () => {
             const had = grid.children.length;
@@ -5799,6 +6249,92 @@
             if (pic) openLightbox(views[view].photos, Number(pic.dataset.n));
           });
           show(0);
+        };
+
+        // Short video (#film). Only the cover picture loads with the page; the video itself
+        // is fetched when someone presses play, in the page language and the shape of the screen.
+        const buildFilm = (film) => {
+          const section = document.getElementById('film');
+          if (!section) return;
+          const tallScreen = window.matchMedia('(max-width: 760px)');
+          const pick = (tall) => {
+            const shape = tall ? 'tall' : 'wide';
+            return {
+              video: safeUrl(film?.[`${shape}_${LANG}`] || film?.[`${shape}_en`]),
+              cover: film?.[`cover_${shape}_${LANG}`] || film?.[`cover_${shape}_en`],
+            };
+          };
+          if (!pick(false).video || !pick(true).video) {
+            section.innerHTML = '';
+            section.hidden = true;
+            return;
+          }
+          section.innerHTML = `
+            <div class="sec-head reveal">
+              ${film.title ? `<h2 class="h">${esc(film.title)}</h2>` : ''}
+              ${film.note ? `<p class="sec-note">${esc(film.note)}</p>` : ''}
+            </div>
+            <div class="film-card reveal">
+              <span class="film-tape" aria-hidden="true"></span>
+              <span class="film-tape is-right" aria-hidden="true"></span>
+              <div class="film-screen"></div>
+            </div>`;
+          section.hidden = false;
+          const card = section.querySelector('.film-card');
+          const screen = section.querySelector('.film-screen');
+          let video = null;
+
+          const showCover = (again) => {
+            video = null;
+            card.classList.remove('is-playing');
+            const { cover } = pick(tallScreen.matches);
+            screen.innerHTML = `
+              <button type="button" class="film-play" aria-label="${esc(film.button || t('Play the video'))}">
+                ${renderImg(cover, '', { sizes: '(max-width: 760px) 88vw, 1080px' })}
+                <span class="film-go" aria-hidden="true">
+                  <span class="film-disc"><svg viewBox="0 0 24 24" width="34" height="34">${again ? '<path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3.6 4.4v6h6z" fill="currentColor"/>' : '<path d="M7 4.2v15.6L20 12z" fill="currentColor"/>'}</svg></span>
+                  <span class="film-label">${esc(again ? t('Watch again') : film.button || t('Play the video'))}</span>
+                </span>
+              </button>`;
+            screen.querySelector('.film-play').addEventListener('click', play);
+          };
+
+          const play = () => {
+            const tall = tallScreen.matches;
+            const { video: src, cover } = pick(tall);
+            video = document.createElement('video');
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = 'auto';
+            video.poster = safeUrl(cover);
+            video.setAttribute('aria-label', film.title || '');
+            const el = video;
+            el.addEventListener('ended', () => {
+              const isFull = document.fullscreenElement === el || el.webkitDisplayingFullscreen;
+              if (video === el && !isFull) {
+                showCover(true);
+                screen.querySelector('.film-play').focus({ preventScroll: true });
+              }
+            });
+            el.addEventListener('error', () => {
+              if (video !== el) return;
+              showCover(false);
+              screen.querySelector('.film-label').textContent = t('The video did not load. Try again');
+            });
+            el.src = src;
+            screen.replaceChildren(el);
+            card.classList.add('is-playing');
+            el.play().catch(() => {});
+            el.focus({ preventScroll: true });
+          };
+
+          showCover(false);
+          // Turning a tablet changes the cover, but never interrupts a video that is playing
+          tallScreen.addEventListener('change', () => { if (!video) showCover(false); });
+          new IntersectionObserver(([entry]) => {
+            const small = document.pictureInPictureElement === video || document.fullscreenElement === video;
+            if (video && !entry.isIntersecting && !video.paused && !small) video.pause();
+          }).observe(card);
         };
 
         const buildMoments = (moments, work, hello) => {
@@ -5918,7 +6454,7 @@
           const rest = new IntersectionObserver((entries) => {
             entries.forEach((e) => e.target.classList.toggle('is-resting', !e.isIntersecting));
           }, { rootMargin: '120px' });
-          document.querySelectorAll('.marquee-strip, .partners-rows, .moments').forEach((el) => rest.observe(el));
+          document.querySelectorAll('.marquee-strip, .partners-rows, .moments, .film-card').forEach((el) => rest.observe(el));
         };
 
         const buildTestimonial = (testimonial) => {
@@ -7274,6 +7810,16 @@
           const title = route.title || '';
           const note = route.note || '';
 
+          // Stops without a photo get a small drawing instead
+          const photoHtml = (s, i) => {
+            const tilt = `--r:${[-2.4, 1.8, -1.4, 2.4, -2][i % 5]}deg`;
+            if (!s.image || !safeUrl(s.image)) {
+              return `<div class="route-photo is-note" style="${tilt}" aria-hidden="true"><span class="route-print"><svg class="route-drawing" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 98H146"/><path d="M26 98V66L48 46L70 66V98"/><path d="M42 98V80H54V98"/><path d="M90 98V58L114 36L138 58V98"/><path d="M107 98V78H121V98"/><path d="M104 62H124"/><path d="M80 98V80"/><path d="M80 80C70 76 71 62 80 60C89 62 90 76 80 80Z"/><path d="M30 30C34 24 42 25 44 30C50 29 53 36 47 38H28C22 37 24 30 30 30Z"/></svg></span></div>`;
+            }
+            const img = renderImg(s.image, '', { sizes: '(max-width: 760px) 30vw, 180px', style: `object-position:${/^[\d.% ]+$/.test(s.image_focus || '') ? s.image_focus : '50% 50%'}` }).replace(' decoding="async"', '');
+            return `<button type="button" class="route-photo" data-route-photo="${i}" style="${tilt}" aria-label="${t('Open photo')}: ${esc(s.title || '')}"><span class="route-print">${img}</span></button>`;
+          };
+
           section.innerHTML = `
             <div class="sec-head reveal">
               ${title ? `<h2 class="h route-title">${esc(title)}</h2>` : ''}
@@ -7305,6 +7851,7 @@
                       return `
                         <li class="route-stop" data-stop="${i}" style="--stop-color:${esc(color)}">
                           <span class="route-dot" aria-hidden="true"></span>
+                          ${photoHtml(s, i)}
                           ${content}
                         </li>`;
                     })
@@ -7317,6 +7864,14 @@
           const sheet = section.querySelector('#route-sheet');
           const svg = section.querySelector('#route-svg');
           const stopEls = Array.from(section.querySelectorAll('.route-stop'));
+
+          const routePhotos = stops.filter((s) => s.image && safeUrl(s.image));
+          section.querySelectorAll('[data-route-photo]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const at = routePhotos.indexOf(stops[Number(btn.dataset.routePhoto)]);
+              openLightbox(routePhotos.map((s) => ({ src: s.image, title: [s.title, s.detail].filter(Boolean).join(' · '), meta: '' })), Math.max(0, at));
+            });
+          });
 
           // Link click -> scroll to target folder's uncovered natural flow top + 1s highlight on matching Work tab
           section.querySelectorAll('a[data-work-target]').forEach((link) => {
@@ -7358,24 +7913,27 @@
           let planeGroup = null;
           let totalLen = 0;
 
+          // Each row has its photos above the line and its words below
+          const ROW_1 = 0.285;
+          const ROW_2 = 0.765;
           const computeStops = (mobile) => {
             const count = stops.length;
             if (mobile) {
               return stops.map((_, i) => ({
                 fx: (i % 2 === 0 ? 37 : 57) / (sheet.clientWidth || 335),
-                fy: ((0.055 + i * 0.122) * 8) / Math.max(8, count),
+                fy: ((0.05 + i * 0.119) * 8) / Math.max(8, count),
               }));
             }
             if (count === 8) {
               return [
-                { fx: 0.13, fy: 0.17 },
-                { fx: 0.38, fy: 0.17 },
-                { fx: 0.63, fy: 0.17 },
-                { fx: 0.87, fy: 0.17 },
-                { fx: 0.87, fy: 0.64 },
-                { fx: 0.63, fy: 0.64 },
-                { fx: 0.38, fy: 0.64 },
-                { fx: 0.13, fy: 0.64 },
+                { fx: 0.13, fy: ROW_1 },
+                { fx: 0.38, fy: ROW_1 },
+                { fx: 0.63, fy: ROW_1 },
+                { fx: 0.87, fy: ROW_1 },
+                { fx: 0.87, fy: ROW_2 },
+                { fx: 0.63, fy: ROW_2 },
+                { fx: 0.38, fy: ROW_2 },
+                { fx: 0.13, fy: ROW_2 },
               ];
             }
             // Evenly spread across two rows
@@ -7384,11 +7942,11 @@
             const res = [];
             for (let i = 0; i < topCount; i++) {
               const t = topCount === 1 ? 0.5 : i / (topCount - 1);
-              res.push({ fx: 0.13 + t * 0.74, fy: 0.17 });
+              res.push({ fx: 0.13 + t * 0.74, fy: ROW_1 });
             }
             for (let i = 0; i < botCount; i++) {
               const t = botCount === 1 ? 0.5 : i / (botCount - 1);
-              res.push({ fx: 0.87 - t * 0.74, fy: 0.64 });
+              res.push({ fx: 0.87 - t * 0.74, fy: ROW_2 });
             }
             return res;
           };
@@ -7411,7 +7969,9 @@
               const b = pts[i + 1];
               if (i === topCount - 1) {
                 // Round turn on the right between row 1 and row 2
-                d += ` C ${(a.x + 150).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x + 150).toFixed(1)} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+                const side = Math.max(a.x, b.x) + 134;
+                const mid = (a.y + b.y) / 2;
+                d += ` C ${(a.x + 84).toFixed(1)} ${a.y.toFixed(1)}, ${side.toFixed(1)} ${(a.y + 50).toFixed(1)}, ${side.toFixed(1)} ${mid.toFixed(1)} C ${side.toFixed(1)} ${(b.y - 26).toFixed(1)}, ${(b.x + 112).toFixed(1)} ${(b.y + 4).toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
               } else {
                 const wave = i % 2 === 0 ? -34 : 34;
                 const cp1x = a.x + (b.x - a.x) * 0.35;
@@ -7449,10 +8009,23 @@
               const y = (a.y + (b.y - a.y) * f) * k;
               planeGroup.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${a.deg.toFixed(1)}deg)`;
             }
+            // The stops the arrow has passed, and the one it is at now
+            let reached = -1;
+            while (reached + 1 < stopAt.length && p >= stopAt[reached + 1]) reached++;
+            if (reached !== lastReached) {
+              lastReached = reached;
+              const now = prefersReducedMotion() ? -1 : reached;
+              stopEls.forEach((li, i) => {
+                li.classList.toggle('is-reached', i <= reached);
+                li.classList.toggle('is-now', i === now);
+              });
+            }
           };
 
           let lastDash = -1;
           let routePoints = [];
+          let stopAt = [];
+          let lastReached = -2;
           let routeScale = 1;
           let currentMode = null;
           const renderRouteGeometry = () => {
@@ -7503,6 +8076,18 @@
               const ptB = maskPathEl.getPointAtLength(Math.min(totalLen, dist + 2));
               routePoints.push({ x: pt.x, y: pt.y, deg: (Math.atan2(ptB.y - ptA.y, ptB.x - ptA.x) * 180) / Math.PI });
             }
+            // How far along the line each stop sits; photos come out just before the arrow lands
+            let from = 0;
+            stopAt = pts.map((pt) => {
+              let best = from;
+              let near = Infinity;
+              for (let n = from; n < routePoints.length; n++) {
+                const d2 = (routePoints[n].x - pt.x) ** 2 + (routePoints[n].y - pt.y) ** 2;
+                if (d2 < near) { near = d2; best = n; }
+              }
+              from = best;
+              return Math.max(0.004, best / (routePoints.length - 1) - 0.012);
+            });
             updateRouteProgress();
           };
 
@@ -9355,6 +9940,7 @@
           buildHeroAndMarquee(data.site, data.hero);
           buildStatementAndHello(data.site, data.hello, data.skills);
           buildPartners(data.site, data.partners);
+          buildFilm(data.film);
           buildRoute(data.route);
           buildWork(data.site, data.work);
           buildCv(data.cv);
